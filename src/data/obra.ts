@@ -1,3 +1,7 @@
+import gra_punta_seca_1 from "@/assets/punta-seca-1.jpg.asset.json";
+import gra_punta_seca_2 from "@/assets/punta-seca-2.jpg.asset.json";
+import gra_punta_seca_3 from "@/assets/punta-seca-3.jpg.asset.json";
+import gra_confinamiento_1 from "@/assets/confinamiento-1.jpg.asset.json";
 import gra_a_jawlensky from "@/assets/a-jawlensky.jpg.asset.json";
 import gra_juego_de_la_oca from "@/assets/juego-de-la-oca.jpg.asset.json";
 import gra_a_robert_harvey from "@/assets/a-robert-harvey.jpg.asset.json";
@@ -891,6 +895,38 @@ export const series: Serie[] = [
         imagen: gra_linoleo_3.url,
         anio: "2005",
         tecnica: "Linóleo",
+      },
+      {
+        id: "punta-seca-1",
+        titulo: "Punta seca 1",
+        descripcion: "",
+        alt: "Punta seca coloreada de un rostro femenino amarillo con melena rojiza sobre fondo azul",
+        imagen: gra_punta_seca_1.url,
+        tecnica: "Punta seca",
+      },
+      {
+        id: "punta-seca-2",
+        titulo: "Punta seca 2",
+        descripcion: "",
+        alt: "Punta seca en negro del busto de un joven de pelo corto y rizado, de tres cuartos",
+        imagen: gra_punta_seca_2.url,
+        tecnica: "Punta seca",
+      },
+      {
+        id: "punta-seca-3",
+        titulo: "Punta seca 3",
+        descripcion: "",
+        alt: "Punta seca en negro de un ave erguida sobre un capitel, junto a un perfil",
+        imagen: gra_punta_seca_3.url,
+        tecnica: "Punta seca",
+      },
+      {
+        id: "confinamiento-1",
+        titulo: "Dibujos en el confinamiento",
+        descripcion: "",
+        alt: "Retrato en acrílico sobre papiro español, serie Dibujos en el confinamiento",
+        imagen: gra_confinamiento_1.url,
+        material: "Acrílico sobre papiro español",
       },
     ],
   },
