@@ -53,7 +53,7 @@ function Trayectoria() {
       <div className="space-y-16 md:space-y-20">
         {trayectoria.map((s) => (
           <section key={s.titulo} className="grid gap-8 md:grid-cols-12 md:gap-10">
-            <Reveal className="md:col-span-4"><h2 className="max-w-sm text-xl leading-snug">{s.titulo}</h2></Reveal>
+            <Reveal className="md:col-span-4"><h2 className="display-lg max-w-sm">{s.titulo}</h2></Reveal>
             <div className="min-w-0 md:col-span-8">
               <div className="space-y-6 text-base leading-relaxed">
                 {s.parrafos.map((p, i) => <p key={i}>{p}</p>)}

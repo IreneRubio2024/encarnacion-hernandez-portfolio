@@ -14,12 +14,13 @@ function Dato({ k, v }: { k: string; v?: string | undefined }) {
   );
 }
 
-export function MasonryGallery({ items }: { items: GalleryItem[] }) {
+export function MasonryGallery({ items, tone = "light" }: { items: GalleryItem[]; tone?: "light" | "dark" }) {
+  const tile = tone === "dark" ? "bg-tile-dark" : "bg-tile-light";
   const [sel, setSel] = useState<GalleryItem | null>(null);
   const opener = useRef<HTMLButtonElement | null>(null);
   return (
     <Dialog open={!!sel} onOpenChange={(o) => !o && setSel(null)}>
-      <ul className="masonry">
+      <ul className="grid grid-cols-2 gap-x-6 gap-y-10 md:gap-x-8 lg:grid-cols-4">
         {items.map((it) => {
           const p = it.pieza;
           return (
@@ -27,7 +28,7 @@ export function MasonryGallery({ items }: { items: GalleryItem[] }) {
               <DialogTrigger asChild>
                 <Button variant="gallery" size="gallery" onClick={(e) => { opener.current = e.currentTarget; setSel(it); }} aria-label={`Ver detalle de ${p.titulo}`}>
                   {p.imagen
-                    ? <span className="work-frame block"><img src={p.imagen} alt={p.alt ?? `${p.titulo}. ${p.descripcion}`} loading="lazy" className="h-auto w-full" /></span>
+                    ? <span className={`work-frame flex aspect-[4/5] items-center justify-center p-4 ${tile}`}><img src={p.imagen} alt={p.alt ?? `${p.titulo}. ${p.descripcion}`} loading="lazy" className="h-full w-full object-contain" /></span>
                     : <WorkImage p={p} className="aspect-[4/5]" />}
                   <span className="mt-3 block whitespace-normal text-sm text-foreground group-hover:text-primary">
                     {p.titulo}{p.anio && <span className="text-muted-foreground">, {p.anio}</span>}
@@ -46,7 +47,7 @@ export function MasonryGallery({ items }: { items: GalleryItem[] }) {
               : <WorkImage p={p} className="aspect-[4/5]" />}
             <div>
               <p className="eyebrow mb-2">{sel.serie}</p>
-              <DialogTitle className="text-2xl font-normal">{p.titulo}</DialogTitle>
+              <DialogTitle className="signature text-3xl tracking-normal">{p.titulo}</DialogTitle>
               <DialogDescription className={p.descripcion ? "mt-4 text-base" : "sr-only"}>{p.descripcion || p.alt || p.titulo}</DialogDescription>
               <dl className="mt-6">
                 {(p.anio || p.placeholder) && <Dato k="Año" v={p.anio} />}
