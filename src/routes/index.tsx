@@ -47,7 +47,7 @@ function Index() {
           {series.map((s, i) => (
             <Reveal key={s.slug} delay={i * 90}>
               <Link to="/obra/$serie" params={{ serie: s.slug }} className="group block">
-                <WorkImage p={s.piezas[0]!} className="aspect-[3/4]" />
+                <WorkImage p={s.piezas[0]!} className="aspect-[3/4] [&_img]:object-cover" />
                 <h3 className="mt-5 text-2xl transition-colors group-hover:text-primary">{s.nombre}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{s.intro}</p>
               </Link>
