@@ -26,19 +26,19 @@ export const Route = createFileRoute("/")({
 function Index() {
   return (
     <div className="container-site">
-      <header className="mb-20">
-        <h1 className="motto text-5xl leading-tight md:text-7xl">clásica modernidad</h1>
+      <header className="intro mb-10">
+        <h1 className="motto text-5xl leading-tight text-primary md:text-7xl">clásica modernidad</h1>
         <p className="mt-3 text-lg text-muted-foreground">Escultora, orfebre y pintora</p>
       </header>
 
       <section aria-labelledby="la-obra">
-        <h2 id="la-obra" className="display-lg mb-8">La obra</h2>
-        <ul className="grid grid-cols-2 gap-x-6 gap-y-10 md:gap-x-8 lg:grid-cols-4">
-          {series.map((s) => {
+        <h2 id="la-obra" className="eyebrow intro mb-4" style={{ animationDelay: "300ms" }}>La obra</h2>
+        <ul className="grid grid-cols-2 gap-x-6 gap-y-10 md:gap-x-8 md:grid-cols-4">
+          {series.map((s, i) => {
             const p = s.piezas.find((x) => x.id === portada[s.slug]) ?? s.piezas[0];
             if (!p?.imagen) return null;
             return (
-              <li key={s.slug}>
+              <li key={s.slug} className="intro" style={{ animationDelay: `${500 + i * 180}ms` }}>
                 <Link to="/obra/$serie" params={{ serie: s.slug }} className="group block">
                   <span className={`work-frame flex aspect-[4/5] items-center justify-center p-4 ${s.slug === "joyas-de-autor" ? "bg-tile-dark" : "bg-tile-light"}`}>
                     <img src={p.imagen} alt={p.alt ?? p.titulo} loading="lazy" className="h-full w-full object-contain" />
