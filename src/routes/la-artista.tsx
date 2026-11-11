@@ -49,7 +49,7 @@ function Artista() {
     </div>
     <section aria-labelledby="taller" className="container-site pt-24">
       <Reveal>
-        <h2 id="taller" className="mb-3 text-xl">El taller</h2>
+        <h2 id="taller" className="display-lg mb-3">El taller</h2>
         <p className="mb-10 max-w-2xl">Abrir el horno. Acabar la pieza fundida. Romper el molde: el único momento en que se ve si ha salido.</p>
       </Reveal>
       <div className="grid gap-10 sm:grid-cols-3">

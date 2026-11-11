@@ -18,7 +18,7 @@ export const Route = createFileRoute("/obra")({
 function ObraLayout() {
   return (
     <div className="container-site">
-      <h1 className="display-xl mb-4">Obra</h1>
+      <h1 className="eyebrow mb-1">Obra</h1>
       <nav aria-label="Series de obra" className="mb-10 flex flex-wrap gap-x-6">
         {series.map((s) => (
           <Link key={s.slug} to="/obra/$serie" params={{ serie: s.slug }} className="nav-link">{s.nombre}</Link>

@@ -16,7 +16,7 @@ export const Route = createFileRoute("/obra/")({
 
 function ObraIndex() {
   return (
-    <ul className="masonry">
+    <ul className="grid grid-cols-2 gap-x-6 gap-y-10 md:gap-x-8 lg:grid-cols-4">
       {series.map((s) => {
         const pieza = s.piezas[0];
         if (!pieza) return null;
@@ -24,9 +24,9 @@ function ObraIndex() {
           <li key={s.slug}>
             <Link to="/obra/$serie" params={{ serie: s.slug }} className="group block">
               {pieza.imagen
-                ? <span className="work-frame block"><img src={pieza.imagen} alt={pieza.alt ?? pieza.titulo} loading="lazy" className="h-auto w-full" /></span>
+                ? <span className={`work-frame flex aspect-[4/5] items-center justify-center p-4 ${s.slug === "joyas-de-autor" ? "bg-tile-dark" : "bg-tile-light"}`}><img src={pieza.imagen} alt={pieza.alt ?? pieza.titulo} loading="lazy" className="h-full w-full object-contain" /></span>
                 : <WorkImage p={pieza} className="aspect-[4/5]" />}
-              <h2 className="mt-3 text-base group-hover:text-primary">{s.nombre}</h2>
+              <h2 className="signature mt-3 text-2xl tracking-normal group-hover:text-primary">{s.nombre}</h2>
               <p className="mt-1 text-sm text-muted-foreground">{s.intro}</p>
             </Link>
           </li>

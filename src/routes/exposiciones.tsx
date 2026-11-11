@@ -53,18 +53,18 @@ function Exposiciones() {
         </Reveal>
         <Reveal className="md:col-span-6" delay={150}>
           <h2 id="destacada" className="eyebrow mb-3">Exposición destacada</h2>
-          <p className="mb-2 text-2xl leading-snug">Exposición retrospectiva en el Rectorado de la Universidad de Málaga</p>
+          <p className="display-lg mb-2">Exposición retrospectiva en el Rectorado de la Universidad de Málaga</p>
           <p className="mb-6 text-muted-foreground">julio de 2008</p>
           <p className="leading-relaxed">Exposición individual retrospectiva con pintura, escultura en bronce y vidrio, y joyas de autor en plata. Un hito en su trayectoria artística.</p>
           <blockquote className="mt-6">
-            <p className="text-lg italic">«La artista nos ofrece la posibilidad de pensar al sujeto desde diversos ángulos»</p>
+            <p className="signature text-2xl italic tracking-normal">«La artista nos ofrece la posibilidad de pensar al sujeto desde diversos ángulos»</p>
             <footer className="mt-3 text-sm text-muted-foreground">El Punto de las Artes, agosto de 2008</footer>
           </blockquote>
         </Reveal>
       </section>
 
       <section aria-labelledby="recientes" className="pt-24">
-        <Reveal><h2 id="recientes" className="mb-6 text-xl">Exposiciones recientes</h2></Reveal>
+        <Reveal><h2 id="recientes" className="display-lg mb-6">Exposiciones recientes</h2></Reveal>
         <ul>
           {recientes.map((e) => (
             <li key={e.titulo} className="grid gap-x-6 gap-y-1 py-3 sm:grid-cols-[7rem_minmax(0,1fr)_minmax(0,1fr)]">
@@ -77,7 +77,7 @@ function Exposiciones() {
       </section>
 
       <section aria-labelledby="vistas" className="pt-24">
-        <Reveal><h2 id="vistas" className="mb-6 text-xl">Vistas de sala</h2></Reveal>
+        <Reveal><h2 id="vistas" className="display-lg mb-6">Vistas de sala</h2></Reveal>
         <Dialog open={!!sel} onOpenChange={(o) => !o && setSel(null)}>
           <div className="masonry">
             {vistas.map((src, i) => (
