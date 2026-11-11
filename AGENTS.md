@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Keep the reviewed career content in a browser-safe data module and derive exhibition decades from entry years; this preserves the source text while keeping chronology consistent.

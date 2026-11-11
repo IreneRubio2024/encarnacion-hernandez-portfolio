@@ -1,5 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Reveal } from "@/components/site/Reveal";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { agruparPorDecada, trayectoria, type FilaTrayectoria } from "@/data/trayectoria";
 
 export const Route = createFileRoute("/trayectoria")({
   head: () => ({
@@ -15,33 +17,61 @@ export const Route = createFileRoute("/trayectoria")({
   component: Trayectoria,
 });
 
-const secciones: { titulo: string; filas: { anio: string; texto: string; pendiente?: boolean }[] }[] = [
-  { titulo: "Formación", filas: [
-    { anio: "1977", texto: "Licenciatura en Escultura, Facultad de Bellas Artes de San Fernando, Madrid" },
-    { anio: "—", texto: "Doctorado: tesis «La joya como escultura» (año por añadir)" },
-    { anio: "—", texto: "Vidrio, Real Fábrica de Cristales de La Granja (año por añadir)" },
-  ] },
-  { titulo: "Premios", filas: [1, 2, 3].map((n) => ({ anio: "Año", texto: `Premio pendiente ${n} — por añadir`, pendiente: true })) },
-  { titulo: "Exposiciones individuales", filas: [1, 2, 3].map((n) => ({ anio: "Año", texto: `Exposición individual pendiente ${n} — título, lugar y ciudad por añadir`, pendiente: true })) },
-  { titulo: "Exposiciones colectivas", filas: [1, 2, 3].map((n) => ({ anio: "Año", texto: `Exposición colectiva pendiente ${n} — título, lugar y ciudad por añadir`, pendiente: true })) },
-];
+function Filas({ filas }: { filas: FilaTrayectoria[] }) {
+  return (
+    <ul>
+      {filas.map((fila, i) => (
+        <li key={i} className="grid gap-x-6 gap-y-2 border-t border-border py-5 text-base leading-relaxed sm:grid-cols-[7rem_minmax(0,1fr)]">
+          {fila.anio && <span className="font-normal text-primary">{fila.anio}:</span>}
+          <span className={fila.anio ? "min-w-0" : "min-w-0 sm:col-span-2"}>{fila.texto}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function Exposiciones({ filas }: { filas: FilaTrayectoria[] }) {
+  const decadas = agruparPorDecada(filas);
+  return (
+    <Accordion type="multiple" defaultValue={decadas.slice(0, 1).map(({ decada }) => String(decada))} className="border-t border-border">
+      {decadas.map(({ decada, filas: entradas }) => (
+        <AccordionItem key={decada} value={String(decada)}>
+          <AccordionTrigger className="py-6 text-base font-light tracking-[0.12em] text-foreground hover:text-primary hover:no-underline focus-visible:outline-primary">
+            {decada}–{decada + 9}
+          </AccordionTrigger>
+          <AccordionContent className="pb-4"><Filas filas={entradas} /></AccordionContent>
+        </AccordionItem>
+      ))}
+    </Accordion>
+  );
+}
 
 function Trayectoria() {
   return (
     <div className="container-site pt-16 md:pt-24">
       <h1 className="display-xl mb-20">Trayectoria</h1>
-      <div className="space-y-20">
-        {secciones.map((s) => (
-          <Reveal key={s.titulo} className="grid gap-6 md:grid-cols-12">
-            <h2 className="text-3xl md:col-span-4">{s.titulo}</h2>
-            <ul className="md:col-span-8">
-              {s.filas.map((f, i) => (
-                <li key={i} className={`grid grid-cols-[5rem_1fr] gap-6 border-t border-border py-4 ${f.pendiente ? "text-muted-foreground italic" : ""}`}>
-                  <span className="text-primary not-italic">{f.anio}</span><span>{f.texto}</span>
-                </li>
-              ))}
-            </ul>
-          </Reveal>
+      <div className="space-y-20 md:space-y-28">
+        {trayectoria.map((s) => (
+          <section key={s.titulo} className="grid gap-8 md:grid-cols-12 md:gap-10">
+            <Reveal className="md:col-span-4"><h2 className="max-w-sm text-3xl leading-tight md:text-4xl">{s.titulo}</h2></Reveal>
+            <div className="min-w-0 md:col-span-8">
+              <div className="space-y-6 text-base leading-relaxed md:text-lg">
+                {s.parrafos.map((p, i) => <p key={i}>{p}</p>)}
+              </div>
+              {s.titulo.startsWith("Exposiciones") ? <Exposiciones filas={s.filas} /> : <Filas filas={s.filas} />}
+              {s.etapas.length > 0 && <div className="space-y-10">
+                {s.etapas.map((etapa) => (
+                  <div key={etapa.titulo} className={s.parrafos.length ? "mt-10" : ""}>
+                    <h3 className="mb-5 text-2xl text-primary md:text-3xl">{etapa.titulo}</h3>
+                    <div className="space-y-6 text-base leading-relaxed md:text-lg">
+                      {etapa.parrafos.map((p, i) => <p key={i}>{p}</p>)}
+                    </div>
+                    <Filas filas={etapa.filas} />
+                  </div>
+                ))}
+              </div>}
+            </div>
+          </section>
         ))}
       </div>
     </div>
