@@ -87,6 +87,7 @@ import esc_naufragio from "@/assets/naufragio.jpg.asset.json";
 import baco from "@/assets/baco.jpg.asset.json";
 import pulsera from "@/assets/pulsera-2.jpg.asset.json";
 import copa from "@/assets/la-copa-de-baco.jpg.asset.json";
+import gra_confinamiento_4 from "@/assets/confinamiento-4-horizontal.jpg.asset.json";
 import xilo from "@/assets/xilografia-1.jpg.asset.json";
 
 export type Pieza = {
@@ -927,6 +928,13 @@ export const series: Serie[] = [
         alt: "Retrato en acrílico sobre papiro español, serie Dibujos en el confinamiento",
         imagen: gra_confinamiento_1.url,
         material: "Acrílico sobre papiro español",
+      },
+      {
+        id: "confinamiento-4-horizontal",
+        titulo: "Dibujos en el confinamiento",
+        descripcion: "",
+        alt: "Dibujo de la serie «Dibujos en el confinamiento»",
+        imagen: gra_confinamiento_4.url,
       },
     ],
   },

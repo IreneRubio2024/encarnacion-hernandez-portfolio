@@ -17,19 +17,18 @@ export const Route = createFileRoute("/contacto")({
 
 function Contacto() {
   return (
-    <div className="container-site pt-16 md:pt-24">
+    <div className="container-site">
       <Reveal>
-        <p className="eyebrow mb-6">Contacto</p>
-        <h1 className="display-xl mb-14">Hablemos</h1>
-        <a href="mailto:ehrozas@gmail.com" className="font-display text-3xl underline decoration-primary decoration-1 underline-offset-8 transition-colors hover:text-primary md:text-6xl break-all">ehrozas@gmail.com</a>
+                <h1 className="display-xl mb-8">Hablemos</h1>
+        <a href="mailto:ehrozas@gmail.com" className="nav-link break-all text-2xl md:text-3xl">ehrozas@gmail.com</a>
       </Reveal>
-      <Reveal className="mt-20 grid gap-10 border-t border-border pt-10 sm:grid-cols-2" delay={150}>
-        <div><p className="eyebrow mb-3">Ubicación</p><p className="text-lg">Majadahonda, Madrid, España</p></div>
+      <Reveal className="mt-14 grid gap-10 sm:grid-cols-2" delay={150}>
+        <div><p className="eyebrow mb-2">Ubicación</p><p>Majadahonda, Madrid, España</p></div>
         <div>
-          <p className="eyebrow mb-3">Redes</p>
-          <div className="flex flex-col gap-2 text-lg">
-            <a className="nav-link w-fit text-lg" href="https://www.linkedin.com/encarnacion-hernandez-rozas" target="_blank" rel="noreferrer">LinkedIn</a>
-            <a className="nav-link w-fit text-lg" href="https://www.facebook.com/encarnacion.hernandezrozas" target="_blank" rel="noreferrer">Facebook</a>
+          <p className="eyebrow mb-2">Redes</p>
+          <div className="flex flex-col">
+            <a className="nav-link w-fit" href="https://www.linkedin.com/encarnacion-hernandez-rozas" target="_blank" rel="noreferrer">LinkedIn</a>
+            <a className="nav-link w-fit" href="https://www.facebook.com/encarnacion.hernandezrozas" target="_blank" rel="noreferrer">Facebook</a>
           </div>
         </div>
       </Reveal>

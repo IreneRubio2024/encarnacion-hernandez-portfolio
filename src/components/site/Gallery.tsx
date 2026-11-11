@@ -1,0 +1,63 @@
+import { useRef, useState } from "react";
+import type { Pieza } from "@/data/obra";
+import { WorkImage } from "@/components/site/WorkCard";
+import { Dialog, DialogContent, DialogTitle, DialogDescription, DialogTrigger } from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
+
+export type GalleryItem = { pieza: Pieza; serie: string };
+
+function Dato({ k, v }: { k: string; v?: string | undefined }) {
+  return (
+    <div className="grid grid-cols-[7rem_1fr] gap-4 py-2 text-sm">
+      <dt className="text-muted-foreground">{k}</dt><dd>{v ?? "Por añadir"}</dd>
+    </div>
+  );
+}
+
+export function MasonryGallery({ items }: { items: GalleryItem[] }) {
+  const [sel, setSel] = useState<GalleryItem | null>(null);
+  const opener = useRef<HTMLButtonElement | null>(null);
+  return (
+    <Dialog open={!!sel} onOpenChange={(o) => !o && setSel(null)}>
+      <ul className="masonry">
+        {items.map((it) => {
+          const p = it.pieza;
+          return (
+            <li key={p.id}>
+              <DialogTrigger asChild>
+                <Button variant="gallery" size="gallery" onClick={(e) => { opener.current = e.currentTarget; setSel(it); }} aria-label={`Ver detalle de ${p.titulo}`}>
+                  {p.imagen
+                    ? <span className="work-frame block"><img src={p.imagen} alt={p.alt ?? `${p.titulo}. ${p.descripcion}`} loading="lazy" className="h-auto w-full" /></span>
+                    : <WorkImage p={p} className="aspect-[4/5]" />}
+                  <span className="mt-3 block whitespace-normal text-sm text-foreground group-hover:text-primary">
+                    {p.titulo}{p.anio && <span className="text-muted-foreground">, {p.anio}</span>}
+                  </span>
+                </Button>
+              </DialogTrigger>
+            </li>
+          );
+        })}
+      </ul>
+      <DialogContent onCloseAutoFocus={(e) => { e.preventDefault(); opener.current?.focus(); }} className="max-h-[92dvh] max-w-5xl overflow-y-auto pt-16">
+        {sel && (() => { const p = sel.pieza; return (
+          <div className="grid gap-8 md:grid-cols-[3fr_2fr]">
+            {p.imagen
+              ? <img src={p.imagen} alt={p.alt ?? `${p.titulo}. ${p.descripcion}`} className="max-h-[78dvh] w-full object-contain" />
+              : <WorkImage p={p} className="aspect-[4/5]" />}
+            <div>
+              <p className="eyebrow mb-2">{sel.serie}</p>
+              <DialogTitle className="text-2xl font-normal">{p.titulo}</DialogTitle>
+              <DialogDescription className={p.descripcion ? "mt-4 text-base" : "sr-only"}>{p.descripcion || p.alt || p.titulo}</DialogDescription>
+              <dl className="mt-6">
+                {(p.anio || p.placeholder) && <Dato k="Año" v={p.anio} />}
+                {(p.material || p.placeholder) && <Dato k="Material" v={p.material} />}
+                {p.tecnica && <Dato k="Técnica" v={p.tecnica} />}
+                {(p.medidas || p.placeholder) && <Dato k="Medidas" v={p.medidas} />}
+              </dl>
+            </div>
+          </div>
+        ); })()}
+      </DialogContent>
+    </Dialog>
+  );
+}
