@@ -57,17 +57,17 @@ export function Header() {
           <img src={logo.url} alt="" className="logo-mark h-6 w-auto shrink-0 sm:h-8 lg:h-12" />
           <span className="min-w-0 font-display text-lg leading-tight sm:text-2xl lg:truncate lg:text-3xl">Encarnación Hernández</span>
         </Link>
-        <nav aria-label="Navegación principal" className="hidden items-center gap-4 lg:flex xl:gap-7">
+        <nav aria-label="Navegación principal" className="hidden items-center gap-7 xl:flex">
           {nav.map((n) => (
             <Link key={n.to} to={n.to} className="nav-link" activeOptions={{ exact: n.to === "/" }}>{n.label}</Link>
           ))}
           <ThemeToggle />
         </nav>
-        <Button ref={menuButton} variant="site" className="lg:hidden" onClick={() => setOpen(!open)} aria-label="Menú principal" aria-controls="menu-movil" aria-expanded={open}>
+        <Button ref={menuButton} variant="site" className="xl:hidden" onClick={() => setOpen(!open)} aria-label="Menú principal" aria-controls="menu-movil" aria-expanded={open}>
           {open ? "Cerrar" : "Menú"}
         </Button>
       </div>
-        <nav id="menu-movil" hidden={!open} aria-label="Navegación móvil" className={`container-site flex-col gap-4 border-t border-border py-6 lg:hidden ${open ? "flex" : "hidden"}`}>
+        <nav id="menu-movil" hidden={!open} aria-label="Navegación móvil" className={`container-site flex-col gap-4 border-t border-border py-6 xl:hidden ${open ? "flex" : "hidden"}`}>
           {nav.map((n) => (
             <Link key={n.to} to={n.to} className="flex min-h-11 items-center font-display text-3xl" activeOptions={{ exact: n.to === "/" }}
               activeProps={{ className: "text-primary" }} onClick={() => setOpen(false)}>{n.label}</Link>
