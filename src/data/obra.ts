@@ -1,3 +1,13 @@
+import esc_cabeza_naranja from "@/assets/cabeza-naranja.jpg.asset.json";
+import esc_hombre_mediterraneo from "@/assets/hombre-mediterraneo.jpg.asset.json";
+import esc_cabeza_en_vidrio_laminado from "@/assets/cabeza-en-vidrio-laminado.jpg.asset.json";
+import esc_poseidon_en_vidrio from "@/assets/poseidon-en-vidrio.jpg.asset.json";
+import esc_la_esperanza from "@/assets/la-esperanza.jpg.asset.json";
+import esc_a_larra from "@/assets/a-larra.jpg.asset.json";
+import esc_reina_de_la_pia from "@/assets/reina-de-la-pia.jpg.asset.json";
+import esc_renacimiento from "@/assets/renacimiento.jpg.asset.json";
+import esc_a_leonardo from "@/assets/a-leonardo.jpg.asset.json";
+import esc_a_joaquin_lobato from "@/assets/a-joaquin-lobato.jpg.asset.json";
 import esc_nueva from "@/assets/nueva.jpg.asset.json";
 import esc_cabeza_amarilla from "@/assets/cabeza-amarilla.jpg.asset.json";
 import esc_mujer_con_laureles from "@/assets/mujer-con-laureles.jpg.asset.json";
@@ -247,6 +257,99 @@ export const series: Serie[] = [
         imagen: esc_efebo.url,
         material: "Bronce",
         medidas: "35 × 20 × 20 cm",
+      },
+      {
+        id: "cabeza-naranja",
+        titulo: "Cabeza naranja",
+        descripcion: "",
+        alt: "Cabeza de bronce con pátina anaranjada sobre peana plana",
+        imagen: esc_cabeza_naranja.url,
+        material: "Bronce",
+        medidas: "13 × 9 × 10 cm",
+      },
+      {
+        id: "hombre-mediterraneo",
+        titulo: "Hombre mediterráneo",
+        descripcion: "",
+        alt: "Cabeza masculina de bronce con pátina clara y cabello rizado, de perfil",
+        imagen: esc_hombre_mediterraneo.url,
+        material: "Bronce",
+        medidas: "23 × 14 × 19 cm",
+      },
+      {
+        id: "cabeza-en-vidrio-laminado",
+        titulo: "Cabeza en vidrio laminado",
+        descripcion: "",
+        alt: "Cabeza de vidrio laminado verde, ovalada y translúcida",
+        imagen: esc_cabeza_en_vidrio_laminado.url,
+        material: "Vidrio",
+        medidas: "35 × 20 × 8 cm",
+      },
+      {
+        id: "poseidon-en-vidrio",
+        titulo: "Poseidón en vidrio",
+        descripcion: "",
+        alt: "Rostro barbado de vidrio translúcido",
+        imagen: esc_poseidon_en_vidrio.url,
+        anio: "2003",
+        material: "Vidrio",
+        medidas: "40 × 26 × 8 cm",
+      },
+      {
+        id: "la-esperanza",
+        titulo: "La Esperanza",
+        descripcion: "",
+        alt: "Cabeza de bronce con pátina clara y rostro de dos planos, sobre un pedestal",
+        imagen: esc_la_esperanza.url,
+        material: "Bronce",
+        medidas: "23 × 11 × 14 cm",
+      },
+      {
+        id: "a-larra",
+        titulo: "A Larra",
+        descripcion: "",
+        alt: "Cabeza de bronce con pátina verde y cabello rugoso oscuro",
+        imagen: esc_a_larra.url,
+        material: "Bronce",
+        medidas: "15 × 11 × 10 cm",
+      },
+      {
+        id: "reina-de-la-pia",
+        titulo: "Reina de la pía",
+        descripcion: "",
+        alt: "Cabeza de bronce con pátina anaranjada y cabello rizado, de perfil, sobre base de piedra",
+        imagen: esc_reina_de_la_pia.url,
+        material: "Bronce",
+        medidas: "16 × 12 × 13 cm",
+      },
+      {
+        id: "renacimiento",
+        titulo: "Renacimiento",
+        descripcion: "",
+        alt: "Máscara de bronce negro pulido con cabello rizado verdoso",
+        imagen: esc_renacimiento.url,
+        material: "Bronce",
+        medidas: "12 × 10 × 6 cm",
+      },
+      {
+        id: "a-leonardo",
+        titulo: "A Leonardo",
+        descripcion: "",
+        alt: "Cabeza de bronce marrón de rostro alargado y cabello recogido",
+        imagen: esc_a_leonardo.url,
+        anio: "2006",
+        material: "Bronce",
+        medidas: "20 × 12 × 12 cm",
+      },
+      {
+        id: "a-joaquin-lobato",
+        titulo: "A Joaquín Lobato",
+        descripcion: "",
+        alt: "Máscara de bronce oscuro, mitad en sombra, sobre soporte metálico",
+        imagen: esc_a_joaquin_lobato.url,
+        anio: "2006",
+        material: "Bronce",
+        medidas: "25 × 15 × 10 cm",
       },
     ],
   },
