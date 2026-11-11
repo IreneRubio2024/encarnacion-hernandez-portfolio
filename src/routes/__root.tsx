@@ -112,7 +112,7 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang="es" className="dark" suppressHydrationWarning>
       <head>
         <HeadContent />
-        <script dangerouslySetInnerHTML={{ __html: `try{if(localStorage.getItem("tema")!=="claro")document.documentElement.classList.add("dark")}catch(e){}` }} />
+        <script dangerouslySetInnerHTML={{ __html: `try{document.documentElement.classList.toggle("dark",localStorage.getItem("tema")!=="claro")}catch(e){}` }} />
       </head>
       <body>
         {children}
