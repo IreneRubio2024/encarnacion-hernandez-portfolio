@@ -94,7 +94,7 @@
   --input: oklch(0.88 0.01 70);
   --ring: oklch(0.52 0.12 50);
   --frame: oklch(0.945 0.008 80);
-  --logo-filter: invert(1);
+  --logo-filter: none;
 }
 
 .dark {
@@ -116,7 +116,7 @@
   --input: oklch(1 0 0 / 15%);
   --ring: oklch(0.7 0.12 55);
   --frame: oklch(0.2 0.008 55);
-  --logo-filter: none;
+  --logo-filter: invert(1);
 }
 
 @theme inline {
