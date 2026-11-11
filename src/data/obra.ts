@@ -1,3 +1,13 @@
+import esc_primera_escultura from "@/assets/primera-escultura.jpg.asset.json";
+import esc_a_julio_gonzalez from "@/assets/a-julio-gonzalez.jpg.asset.json";
+import esc_torso_femenino from "@/assets/torso-femenino.jpg.asset.json";
+import esc_a_mariano_s_a_del_manzano from "@/assets/a-mariano-s-a-del-manzano.jpg.asset.json";
+import esc_la_clave_del_agua from "@/assets/la-clave-del-agua.jpg.asset.json";
+import esc_mascara_iii from "@/assets/mascara-iii.jpg.asset.json";
+import esc_dama_con_mantilla from "@/assets/dama-con-mantilla.jpg.asset.json";
+import esc_jano from "@/assets/jano.jpg.asset.json";
+import esc_mujer_jirafa from "@/assets/mujer-jirafa.jpg.asset.json";
+import esc_naufragio from "@/assets/naufragio.jpg.asset.json";
 import baco from "@/assets/baco.jpg.asset.json";
 import pulsera from "@/assets/pulsera-2.jpg.asset.json";
 import copa from "@/assets/la-copa-de-baco.jpg.asset.json";
@@ -13,6 +23,7 @@ export type Pieza = {
   material?: string;
   tecnica?: string;
   medidas?: string;
+  nota?: string;
   placeholder?: boolean;
 };
 
@@ -46,8 +57,97 @@ export const series: Serie[] = [
         tecnica: "Fundición a la cera perdida",
         medidas: "40 × 35 × 15 cm",
       },
-      pendiente("escultura", 1),
-      pendiente("escultura", 2),
+      {
+        id: "primera-escultura",
+        titulo: "Primera escultura",
+        descripcion: "",
+        alt: "Cabeza de bronce de cuello alargado con pátina rojiza, de perfil",
+        imagen: esc_primera_escultura.url,
+        material: "Bronce",
+        medidas: "24 × 12 × 20 cm",
+      },
+      {
+        id: "a-julio-gonzalez",
+        titulo: "A Julio González",
+        descripcion: "",
+        alt: "Cabeza de bronce con pátina verde azulada y rostro alargado",
+        imagen: esc_a_julio_gonzalez.url,
+        material: "Bronce",
+        medidas: "36 × 17 × 30 cm",
+      },
+      {
+        id: "torso-femenino",
+        titulo: "Torso femenino",
+        descripcion: "",
+        alt: "Torso femenino de bronce oscuro visto de espaldas, sobre peana clara",
+        imagen: esc_torso_femenino.url,
+        material: "Bronce",
+        medidas: "25 × 10 × 8 cm",
+      },
+      {
+        id: "a-mariano-s-a-del-manzano",
+        titulo: "A Mariano S. A. del Manzano",
+        descripcion: "",
+        alt: "Cabeza femenina de bronce con pátina verdosa y cabello recogido, de perfil",
+        imagen: esc_a_mariano_s_a_del_manzano.url,
+        material: "Bronce",
+        medidas: "44 × 32 × 24 cm",
+      },
+      {
+        id: "la-clave-del-agua",
+        titulo: "La clave del agua",
+        descripcion: "",
+        alt: "Cabeza de bronce oscuro de rasgos serenos sobre peana cúbica",
+        imagen: esc_la_clave_del_agua.url,
+        material: "Bronce",
+        medidas: "29 × 16 × 16 cm",
+      },
+      {
+        id: "mascara-iii",
+        titulo: "Máscara III",
+        descripcion: "Premio Casarrubuelos, 1988",
+        alt: "Máscara de bronce de rostro alargado con el borde superior rugoso",
+        imagen: esc_mascara_iii.url,
+        material: "Bronce",
+        medidas: "21 × 14 × 5 cm",
+        nota: "Premio Casarrubuelos, 1988",
+      },
+      {
+        id: "dama-con-mantilla",
+        titulo: "Dama con mantilla",
+        descripcion: "",
+        alt: "Figura femenina de bronce de superficie muy rugosa, con el busto marcado y la cabeza pequeña",
+        imagen: esc_dama_con_mantilla.url,
+        material: "Bronce",
+        medidas: "62 × 38 × 35 cm",
+      },
+      {
+        id: "jano",
+        titulo: "Jano",
+        descripcion: "",
+        alt: "Dos cabezas de bronce enfrentadas sobre peanas rojizas",
+        imagen: esc_jano.url,
+        material: "Bronce",
+        medidas: "43 × 40 × 20 cm",
+      },
+      {
+        id: "mujer-jirafa",
+        titulo: "Mujer jirafa",
+        descripcion: "",
+        alt: "Cabeza de bronce pulido, de perfil, con una cresta rugosa",
+        imagen: esc_mujer_jirafa.url,
+        material: "Bronce",
+        medidas: "70 × 55 × 30 cm",
+      },
+      {
+        id: "naufragio",
+        titulo: "Naufragio",
+        descripcion: "",
+        alt: "Rostro de bronce con pátina verdosa, mitad liso y mitad rugoso",
+        imagen: esc_naufragio.url,
+        material: "Bronce",
+        medidas: "39 × 30 × 24 cm",
+      },
     ],
   },
   {
