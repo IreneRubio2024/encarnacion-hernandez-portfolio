@@ -26,7 +26,7 @@ const layout = [
 ];
 
 function Index() {
-  const destacadas = series.map((s) => ({ serie: s, p: s.piezas[0] }));
+  const destacadas = series.map((s) => ({ serie: s, p: s.piezas[0]! }));
   return (
     <>
       <section>
