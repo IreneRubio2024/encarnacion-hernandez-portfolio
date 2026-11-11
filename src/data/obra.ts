@@ -7,6 +7,7 @@ export type Pieza = {
   id: string;
   titulo: string;
   descripcion: string;
+  alt?: string;
   imagen?: string;
   anio?: string;
   material?: string;
@@ -39,6 +40,7 @@ export const series: Serie[] = [
         id: "baco",
         titulo: "Baco",
         descripcion: "Bronce adquirido por el Museo del Vino de Peñafiel (Valladolid) en 2000.",
+        alt: "Baco, escultura en bronce de Encarnación Hernández, 40 × 35 × 15 cm.",
         imagen: baco.url,
         material: "Bronce",
         tecnica: "Fundición a la cera perdida",
@@ -57,6 +59,7 @@ export const series: Serie[] = [
         id: "pulsera-2",
         titulo: "Pulsera 2",
         descripcion: "Pulsera de plata con rostros y espirales fundidos; cada eslabón, una pequeña escultura.",
+        alt: "Pulsera 2, pulsera de plata con rostros y espirales fundidos; cada eslabón, una pequeña escultura.",
         imagen: pulsera.url,
         material: "Plata",
         tecnica: "Fundición",
@@ -74,6 +77,7 @@ export const series: Serie[] = [
         id: "la-copa-de-baco",
         titulo: "La copa de Baco",
         descripcion: "Acrílico sobre lienzo.",
+        alt: "La copa de Baco, pintura acrílica sobre lienzo de Encarnación Hernández, 43 × 43 cm.",
         imagen: copa.url,
         material: "Acrílico sobre lienzo",
         medidas: "43 × 43 cm",
@@ -91,6 +95,7 @@ export const series: Serie[] = [
         id: "xilografia-1",
         titulo: "Xilografía 1",
         descripcion: "Grabado en madera.",
+        alt: "Xilografía 1, grabado en madera de Encarnación Hernández.",
         imagen: xilo.url,
         tecnica: "Xilografía",
       },

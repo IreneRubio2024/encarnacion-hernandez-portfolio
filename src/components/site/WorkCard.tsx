@@ -16,7 +16,7 @@ export function WorkImage({ p, className = "" }: { p: Pieza; className?: string 
   }
   return (
     <div className={`work-frame ${className}`}>
-      <img src={p.imagen} alt={p.titulo} loading="lazy" className="h-full w-full object-contain" />
+      <img src={p.imagen} alt={p.alt ?? `${p.titulo}. ${p.descripcion}`} loading="lazy" className="h-full w-full object-contain" />
     </div>
   );
 }
