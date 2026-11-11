@@ -11,22 +11,6 @@ const nav = [
   { to: "/contacto", label: "Contacto" },
 ] as const;
 
-function ThemeToggle() {
-  const [dark, setDark] = useState(false);
-  useEffect(() => setDark(document.documentElement.classList.contains("dark")), []);
-  const toggle = () => {
-    const next = !dark;
-    setDark(next);
-    document.documentElement.classList.toggle("dark", next);
-    try { localStorage.setItem("tema", next ? "oscuro" : "claro"); } catch {}
-  };
-  return (
-    <Button variant="site" className="h-auto px-0" onClick={toggle} aria-label={dark ? "Modo claro — desactivar modo oscuro" : "Modo oscuro — activar modo oscuro"} aria-pressed={dark}>
-      {dark ? "Modo claro" : "Modo oscuro"}
-    </Button>
-  );
-}
-
 function Menu({ onNavigate }: { onNavigate?: () => void }) {
   return (
     <ul className="flex flex-col">
@@ -43,7 +27,6 @@ function Menu({ onNavigate }: { onNavigate?: () => void }) {
       {nav.map((n) => (
         <li key={n.to}><Link to={n.to} className="nav-link" onClick={onNavigate}>{n.label}</Link></li>
       ))}
-      <li className="mt-4"><ThemeToggle /></li>
     </ul>
   );
 }
