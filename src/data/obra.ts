@@ -1,3 +1,10 @@
+import pin_perfil_griego from "@/assets/perfil-griego.jpg.asset.json";
+import pin_brazos_cruzados from "@/assets/brazos-cruzados.jpg.asset.json";
+import pin_canelita from "@/assets/canelita.jpg.asset.json";
+import pin_a_adriana from "@/assets/a-adriana.jpg.asset.json";
+import pin_paisaje_primavera from "@/assets/paisaje-primavera.jpg.asset.json";
+import pin_paisaje_verano from "@/assets/paisaje-verano.jpg.asset.json";
+import pin_paisaje_otono from "@/assets/paisaje-otono.jpg.asset.json";
 import joy_broche_4 from "@/assets/broche-4.jpg.asset.json";
 import joy_colgante_1 from "@/assets/colgante-1.jpg.asset.json";
 import joy_colgante_2 from "@/assets/colgante-2.jpg.asset.json";
@@ -643,8 +650,69 @@ export const series: Serie[] = [
         material: "Acrílico sobre lienzo",
         medidas: "43 × 43 cm",
       },
-      pendiente("pintura", 1),
-      pendiente("pintura", 2),
+      {
+        id: "perfil-griego",
+        titulo: "Perfil griego",
+        descripcion: "",
+        alt: "Rostro de perfil de cabello dorado, en tonos anaranjados",
+        imagen: pin_perfil_griego.url,
+        material: "Técnica mixta sobre cartón",
+        medidas: "92 × 62 cm",
+      },
+      {
+        id: "brazos-cruzados",
+        titulo: "Brazos cruzados",
+        descripcion: "",
+        alt: "Figura femenina de rostro alargado con los brazos cruzados, en trazos negros y verdes sobre papel claro",
+        imagen: pin_brazos_cruzados.url,
+        material: "Técnica mixta sobre cartón",
+        medidas: "102 × 58 cm",
+      },
+      {
+        id: "canelita",
+        titulo: "Canelita",
+        descripcion: "",
+        alt: "Retrato frontal de mujer con velo gris, en tonos ocres",
+        imagen: pin_canelita.url,
+        material: "Técnica mixta sobre tabla",
+        medidas: "80 × 80 cm",
+      },
+      {
+        id: "a-adriana",
+        titulo: "A Adriana",
+        descripcion: "",
+        alt: "Retrato frontal de mujer con turbante verde sobre fondo azul",
+        imagen: pin_a_adriana.url,
+        material: "Acrílico sobre lienzo",
+        medidas: "76 × 71 cm",
+      },
+      {
+        id: "paisaje-primavera",
+        titulo: "Paisaje «Primavera»",
+        descripcion: "",
+        alt: "Paisaje apaisado de colinas verdes y una arboleda bajo un cielo azul",
+        imagen: pin_paisaje_primavera.url,
+        material: "Acrílico sobre cartón pluma",
+        medidas: "20 × 60 cm",
+      },
+      {
+        id: "paisaje-verano",
+        titulo: "Paisaje «Verano»",
+        descripcion: "",
+        alt: "Paisaje apaisado de campos amarillos y verdes bajo un cielo claro",
+        imagen: pin_paisaje_verano.url,
+        material: "Acrílico sobre cartón pluma",
+        medidas: "20 × 60 cm",
+      },
+      {
+        id: "paisaje-otono",
+        titulo: "Paisaje «Otoño»",
+        descripcion: "",
+        alt: "Paisaje apaisado de colinas ocres con una hilera de árboles verdes",
+        imagen: pin_paisaje_otono.url,
+        material: "Acrílico sobre cartón pluma",
+        medidas: "20 × 60 cm",
+      },
     ],
   },
   {
