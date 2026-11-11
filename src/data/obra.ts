@@ -1,3 +1,23 @@
+import joy_broche_4 from "@/assets/broche-4.jpg.asset.json";
+import joy_colgante_1 from "@/assets/colgante-1.jpg.asset.json";
+import joy_colgante_2 from "@/assets/colgante-2.jpg.asset.json";
+import joy_gemelos_1 from "@/assets/gemelos-1.jpg.asset.json";
+import joy_pendientes_1 from "@/assets/pendientes-1.jpg.asset.json";
+import joy_pendientes_2 from "@/assets/pendientes-2.jpg.asset.json";
+import joy_pendientes_4 from "@/assets/pendientes-4.jpg.asset.json";
+import joy_pendientes_5 from "@/assets/pendientes-5.jpg.asset.json";
+import joy_pendientes_6 from "@/assets/pendientes-6.jpg.asset.json";
+import joy_pulsera_1 from "@/assets/pulsera-1.jpg.asset.json";
+import joy_anillo_1 from "@/assets/anillo-1.jpg.asset.json";
+import joy_anillo_2 from "@/assets/anillo-2.jpg.asset.json";
+import joy_anillo_3 from "@/assets/anillo-3.jpg.asset.json";
+import joy_anillo_5 from "@/assets/anillo-5.jpg.asset.json";
+import joy_anillo_6 from "@/assets/anillo-6.jpg.asset.json";
+import joy_anillo_9 from "@/assets/anillo-9.jpg.asset.json";
+import joy_anillo_10 from "@/assets/anillo-10.jpg.asset.json";
+import joy_broche_1 from "@/assets/broche-1.jpg.asset.json";
+import joy_broche_2 from "@/assets/broche-2.jpg.asset.json";
+import joy_broche_3 from "@/assets/broche-3.jpg.asset.json";
 import esc_paz from "@/assets/paz.jpg.asset.json";
 import esc_serenidad from "@/assets/serenidad.jpg.asset.json";
 import esc_doctor from "@/assets/doctor.jpg.asset.json";
@@ -447,8 +467,166 @@ export const series: Serie[] = [
         material: "Plata",
         tecnica: "Fundición",
       },
-      pendiente("joyas de autor", 1),
-      pendiente("joyas de autor", 2),
+      {
+        id: "anillo-1",
+        titulo: "Anillo 1",
+        descripcion: "",
+        alt: "Anillo de plata con un rostro de perfil de superficie rugosa",
+        imagen: joy_anillo_1.url,
+        material: "Plata",
+      },
+      {
+        id: "anillo-2",
+        titulo: "Anillo 2",
+        descripcion: "",
+        alt: "Anillo de plata con un rostro ladeado y cabello ondulado",
+        imagen: joy_anillo_2.url,
+        material: "Plata",
+      },
+      {
+        id: "anillo-3",
+        titulo: "Anillo 3",
+        descripcion: "",
+        alt: "Anillo de plata de aro ancho con un rostro frontal y cabello ondulado",
+        imagen: joy_anillo_3.url,
+        material: "Plata",
+      },
+      {
+        id: "anillo-5",
+        titulo: "Anillo 4",
+        descripcion: "",
+        alt: "Anillo de plata con un rostro alargado dividido en dos planos y aro texturado",
+        imagen: joy_anillo_5.url,
+        material: "Plata",
+      },
+      {
+        id: "anillo-6",
+        titulo: "Anillo 5",
+        descripcion: "",
+        alt: "Anillo de plata con un rostro estrecho de cabello abultado",
+        imagen: joy_anillo_6.url,
+        material: "Plata",
+      },
+      {
+        id: "anillo-9",
+        titulo: "Anillo 6",
+        descripcion: "",
+        alt: "Anillo de plata fino con un pequeño rostro de perfil",
+        imagen: joy_anillo_9.url,
+        material: "Plata",
+      },
+      {
+        id: "anillo-10",
+        titulo: "Anillo 7",
+        descripcion: "",
+        alt: "Anillo de plata con sello redondo y un rostro de pelo rizado en relieve",
+        imagen: joy_anillo_10.url,
+        material: "Plata",
+      },
+      {
+        id: "broche-1",
+        titulo: "Broche 1",
+        descripcion: "",
+        alt: "Broche de plata con una cabeza de melena lisa sobre una base rugosa de formas florales",
+        imagen: joy_broche_1.url,
+        material: "Plata",
+      },
+      {
+        id: "broche-2",
+        titulo: "Broche 2",
+        descripcion: "",
+        alt: "Broche de plata con un rostro estrecho y cabello rizado",
+        imagen: joy_broche_2.url,
+        material: "Plata",
+      },
+      {
+        id: "broche-3",
+        titulo: "Broche 3",
+        descripcion: "",
+        alt: "Broche de plata con un rostro de perfil y la melena al viento",
+        imagen: joy_broche_3.url,
+        material: "Plata",
+      },
+      {
+        id: "broche-4",
+        titulo: "Broche 4",
+        descripcion: "",
+        alt: "Broche rectangular de plata con un rostro de perfil y melena larga en relieve",
+        imagen: joy_broche_4.url,
+        material: "Plata",
+      },
+      {
+        id: "colgante-1",
+        titulo: "Colgante 1",
+        descripcion: "",
+        alt: "Colgante redondo de plata con un rostro en relieve, en un collar de cable",
+        imagen: joy_colgante_1.url,
+        material: "Plata",
+      },
+      {
+        id: "colgante-2",
+        titulo: "Colgante 2",
+        descripcion: "",
+        alt: "Colgante rectangular de plata con un rostro de mujer dibujado en línea, en un collar de cable",
+        imagen: joy_colgante_2.url,
+        material: "Plata",
+      },
+      {
+        id: "gemelos-1",
+        titulo: "Gemelos 1",
+        descripcion: "",
+        alt: "Par de gemelos ovalados de plata con un rostro grabado",
+        imagen: joy_gemelos_1.url,
+        material: "Plata",
+      },
+      {
+        id: "pendientes-1",
+        titulo: "Pendientes 1",
+        descripcion: "",
+        alt: "Pendientes de plata con dos rostros de cabello corto y ondulado",
+        imagen: joy_pendientes_1.url,
+        material: "Plata",
+      },
+      {
+        id: "pendientes-2",
+        titulo: "Pendientes 2",
+        descripcion: "",
+        alt: "Pendientes de plata con dos rostros anchos de cabello ondulado",
+        imagen: joy_pendientes_2.url,
+        material: "Plata",
+      },
+      {
+        id: "pendientes-4",
+        titulo: "Pendientes 3",
+        descripcion: "",
+        alt: "Pendientes de plata con dos rostros coronados de flores",
+        imagen: joy_pendientes_4.url,
+        material: "Plata",
+      },
+      {
+        id: "pendientes-5",
+        titulo: "Pendientes 4",
+        descripcion: "",
+        alt: "Pendientes de plata con dos rostros muy alargados divididos en dos planos",
+        imagen: joy_pendientes_5.url,
+        material: "Plata",
+      },
+      {
+        id: "pendientes-6",
+        titulo: "Pendientes 5",
+        descripcion: "",
+        alt: "Pendientes planos de plata con dos rostros grabados y cabello en espirales",
+        imagen: joy_pendientes_6.url,
+        material: "Plata",
+      },
+      {
+        id: "pulsera-1",
+        titulo: "Pulsera 1",
+        descripcion: "",
+        alt: "Pulsera de plata de eslabones redondos con rostros en relieve",
+        imagen: joy_pulsera_1.url,
+        material: "Plata",
+      },
     ],
   },
   {
