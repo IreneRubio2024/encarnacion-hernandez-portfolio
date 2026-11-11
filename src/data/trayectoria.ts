@@ -568,6 +568,6 @@ export function agruparPorDecada(filas: FilaTrayectoria[]) {
     .sort(([a], [b]) => b - a)
     .map(([decada, entradas]) => ({
       decada,
-      filas: entradas.toSorted((a, b) => Number(b.anio) - Number(a.anio)),
+      filas: [...entradas].sort((a, b) => Number(b.anio) - Number(a.anio)),
     }));
 }
