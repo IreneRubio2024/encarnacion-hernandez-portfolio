@@ -128,8 +128,9 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+      <a href="#contenido" className="skip-link">Saltar al contenido</a>
       <Header />
-      <main><Outlet /></main>
+      <main id="contenido" tabIndex={-1}><Outlet /></main>
       <Footer />
     </QueryClientProvider>
   );

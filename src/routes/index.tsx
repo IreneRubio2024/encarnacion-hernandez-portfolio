@@ -13,6 +13,8 @@ export const Route = createFileRoute("/")({
       { property: "og:description", content: "Modernidad clásica. Cada pieza se funde una sola vez." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:image", content: hero.url },
+      { name: "twitter:image", content: hero.url },
     ],
   }),
   component: Index,
@@ -21,11 +23,11 @@ export const Route = createFileRoute("/")({
 function Index() {
   return (
     <>
-      <section className="relative -mt-[73px] flex min-h-[100svh] items-end overflow-hidden">
+      <section id="inicio-hero" className="relative -mt-[76px] flex min-h-dvh items-end overflow-hidden">
         <img src={hero.url} alt="Dibujo de la serie «Dibujos en el confinamiento»" className="hero-img absolute inset-0 h-full w-full object-cover" />
         <div className="hero-veil absolute inset-0" aria-hidden />
         <div className="container-site relative pb-16 pt-40 md:pb-24">
-          <Reveal className="max-w-2xl">
+          <div className="hero-headline max-w-2xl">
             <p className="eyebrow mb-6">Escultora · Orfebre · Pintora</p>
             <h1 className="display-xl">Clásica<br /><em className="italic text-primary">modernidad</em></h1>
             <p className="mt-8 max-w-lg text-lg leading-relaxed text-muted-foreground">
@@ -33,7 +35,7 @@ function Index() {
               Cada pieza se funde una sola vez y no existe una segunda versión.
             </p>
             <div className="mt-10"><Link to="/obra" className="btn-primary">Ver obra <span aria-hidden>→</span></Link></div>
-          </Reveal>
+          </div>
           <p className="mt-16 text-xs tracking-[0.18em] uppercase text-muted-foreground">De la serie «Dibujos en el confinamiento»</p>
         </div>
       </section>
@@ -44,15 +46,18 @@ function Index() {
           <Link to="/obra" className="nav-link">Ver todo</Link>
         </Reveal>
         <div className="grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-4">
-          {series.map((s, i) => (
+          {series.map((s, i) => {
+            const pieza = s.piezas[0];
+            if (!pieza) return null;
+            return (
             <Reveal key={s.slug} delay={i * 90}>
               <Link to="/obra/$serie" params={{ serie: s.slug }} className="group block">
-                <WorkImage p={s.piezas[0]!} className="aspect-[3/4] [&_img]:object-cover" />
+                <WorkImage p={pieza} className="aspect-[3/4] [&_img]:object-cover" />
                 <h3 className="mt-5 text-2xl transition-colors group-hover:text-primary">{s.nombre}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{s.intro}</p>
               </Link>
             </Reveal>
-          ))}
+          ); })}
         </div>
       </section>
 
