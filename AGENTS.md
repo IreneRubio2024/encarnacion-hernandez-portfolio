@@ -30,3 +30,5 @@ use the editor.
 <!-- LOVABLE:END -->
 
 - Keep the reviewed career content in a browser-safe data module and derive exhibition decades from entry years; this preserves the source text while keeping chronology consistent.
+- Use Radix dialog primitives for gallery focus trapping and explicit opener restoration; multiple artwork triggers must return focus to the exact activated artwork.
+- Centralize motion and reduced-motion overrides in the global stylesheet, and keep reveal content visible before hydration; keyboard and no-script access must not depend on animation.

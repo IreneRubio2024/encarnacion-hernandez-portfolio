@@ -11,6 +11,8 @@ export const Route = createFileRoute("/la-artista")({
       { property: "og:description", content: "Bronce, barro, piedra, vidrio y joyas de autor." },
       { property: "og:type", content: "profile" },
       { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:image", content: retrato.url },
+      { name: "twitter:image", content: retrato.url },
     ],
   }),
   component: Artista,

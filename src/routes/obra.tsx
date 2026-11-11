@@ -19,7 +19,7 @@ function ObraLayout() {
   return (
     <div className="container-site pt-16 md:pt-24">
       <h1 className="display-xl mb-10">Obra</h1>
-      <nav className="mb-16 flex flex-wrap gap-x-8 gap-y-3 border-b border-border pb-6">
+      <nav aria-label="Series de obra" className="mb-16 flex flex-wrap gap-x-8 gap-y-3 border-b border-border pb-6">
         {series.map((s) => (
           <Link key={s.slug} to="/obra/$serie" params={{ serie: s.slug }} className="nav-link text-base">{s.nombre}</Link>
         ))}

@@ -1,9 +1,10 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { getSerie, type Pieza } from "@/data/obra";
 import { Reveal } from "@/components/site/Reveal";
 import { Tags, WorkImage } from "@/components/site/WorkCard";
-import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogTitle, DialogDescription, DialogTrigger } from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/obra/$serie")({
   loader: ({ params }) => {
@@ -38,29 +39,32 @@ function Dato({ k, v }: { k: string; v?: string | undefined }) {
 
 function SeriePage() {
   const { slug } = Route.useLoaderData();
-  const serie = getSerie(slug)!;
+  const serie = getSerie(slug);
   const [sel, setSel] = useState<Pieza | null>(null);
+  const opener = useRef<HTMLButtonElement | null>(null);
+  if (!serie) return null;
   return (
-    <>
+    <Dialog open={!!sel} onOpenChange={(o) => !o && setSel(null)}>
       <p className="mb-12 max-w-xl text-lg text-muted-foreground">{serie.intro}</p>
       <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-3">
         {serie.piezas.map((p, i) => (
           <Reveal key={p.id} delay={i * 80}>
-            <button onClick={() => setSel(p)} className="group block w-full text-left">
+            <DialogTrigger asChild>
+            <Button variant="gallery" size="gallery" onClick={(event) => { opener.current = event.currentTarget; setSel(p); }} aria-label={`Ver detalle de ${p.titulo}`}>
               <WorkImage p={p} className="aspect-[4/5]" />
-              <h2 className="mt-5 text-2xl group-hover:text-primary">{p.titulo}</h2>
+              <h2 className="mt-5 whitespace-normal text-2xl group-hover:text-primary">{p.titulo}</h2>
               {p.placeholder && <p className="mt-1 text-sm text-muted-foreground">Marcador provisional</p>}
               <div className="mt-3"><Tags p={p} /></div>
-            </button>
+            </Button>
+            </DialogTrigger>
           </Reveal>
         ))}
       </div>
-      <Dialog open={!!sel} onOpenChange={(o) => !o && setSel(null)}>
-        <DialogContent className="max-h-[92vh] max-w-5xl overflow-y-auto">
+        <DialogContent onCloseAutoFocus={(event) => { event.preventDefault(); opener.current?.focus(); }} className="max-h-[92dvh] max-w-5xl overflow-y-auto pt-16">
           {sel && (
             <div className="grid gap-8 md:grid-cols-[3fr_2fr]">
               {sel.imagen
-                ? <img src={sel.imagen} alt={sel.titulo} className="max-h-[78vh] w-full object-contain" />
+                ? <img src={sel.imagen} alt={sel.alt ?? `${sel.titulo}. ${sel.descripcion}`} className="max-h-[78dvh] w-full object-contain" />
                 : <WorkImage p={sel} className="aspect-[4/5]" />}
               <div>
                 <p className="eyebrow mb-3">{serie.nombre}</p>
@@ -76,7 +80,6 @@ function SeriePage() {
             </div>
           )}
         </DialogContent>
-      </Dialog>
-    </>
+    </Dialog>
   );
 }
