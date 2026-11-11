@@ -122,6 +122,7 @@
 
 @theme inline {
   --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-light: "Jost", system-ui, sans-serif;
   --font-display: "Instrument Sans", system-ui, sans-serif;
   --font-sans: "Instrument Sans", system-ui, sans-serif;
   --color-overlay: var(--overlay);
@@ -176,3 +177,6 @@
   .reveal, .reveal.reveal-ready { opacity: 1; transform: none; }
   .group:hover .work-frame img, .group:focus-visible .work-frame img { transform: none; }
 }
+
+@utility motto { font-family: var(--font-light); font-weight: 300; letter-spacing: .04em; text-transform: lowercase; }
+header .nav-link, header [data-slot="button"] { font-family: var(--font-light); font-weight: 300; letter-spacing: .02em; }
