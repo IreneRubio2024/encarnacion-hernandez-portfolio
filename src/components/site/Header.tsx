@@ -64,7 +64,7 @@ export function Header() {
       <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-5 py-3 lg:block lg:px-10 lg:py-12">
         <Link to="/" aria-label="Encarnación Hernández – Inicio" className="flex min-h-11 min-w-0 items-center gap-3 lg:flex-col lg:items-start lg:gap-5" onClick={() => setOpen(false)}>
           <img src={logo.url} alt="" className="logo-mark h-8 w-auto shrink-0 lg:h-auto lg:w-44" />
-          <span className="flex min-w-0 flex-col leading-tight"><span className="motto text-lg sm:text-xl lg:text-[1.375rem]">clásica modernidad</span><span className="mt-1 text-xs text-muted-foreground">Encarnación Hernández</span></span>
+          <span className="signature min-w-0 text-lg leading-tight sm:text-xl lg:text-2xl">Encarnación Hernández</span>
         </Link>
         <nav aria-label="Navegación principal" className="mt-12 hidden lg:block"><Menu /></nav>
         <Button ref={menuButton} variant="site" className="h-auto px-0 lg:hidden" onClick={() => setOpen(!open)} aria-label="Menú principal" aria-controls="menu-movil" aria-expanded={open}>
