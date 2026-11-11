@@ -27,7 +27,7 @@ function Index() {
   return (
     <div className="container-site">
       <header className="mb-20">
-        <h1 className="display-xl">Encarnación Hernández</h1>
+        <h1 className="motto text-5xl leading-tight md:text-7xl">clásica modernidad</h1>
         <p className="mt-3 text-lg text-muted-foreground">Escultora, orfebre y pintora</p>
       </header>
 
