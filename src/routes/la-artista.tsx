@@ -1,5 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import retrato from "@/assets/retrato.jpg.asset.json";
+import horno from "@/assets/abriendo-el-horno.jpg.asset.json";
+import acabado from "@/assets/acabado.jpg.asset.json";
+import molde from "@/assets/rompiendo-el-molde.jpg.asset.json";
 import { Reveal } from "@/components/site/Reveal";
 
 export const Route = createFileRoute("/la-artista")({
@@ -18,8 +21,15 @@ export const Route = createFileRoute("/la-artista")({
   component: Artista,
 });
 
+const taller = [
+  { src: horno.url, cap: "Abriendo el horno", alt: "Abriendo el horno de fundición a la cera perdida" },
+  { src: acabado.url, cap: "Acabado", alt: "Acabado de una pieza recién fundida" },
+  { src: molde.url, cap: "Rompiendo el molde", alt: "Rompiendo el molde para liberar la pieza fundida" },
+];
+
 function Artista() {
   return (
+    <>
     <div className="container-site grid gap-14 pt-16 md:grid-cols-12 md:pt-24">
       <Reveal className="md:col-span-5">
         <figure>
@@ -38,5 +48,22 @@ function Artista() {
         </div>
       </Reveal>
     </div>
+    <section aria-labelledby="taller" className="container-site pt-24 md:pt-32">
+      <Reveal>
+        <h2 id="taller" className="mb-4 text-4xl">El taller</h2>
+        <p className="mb-12 max-w-2xl text-lg text-muted-foreground">Abrir el horno. Acabar la pieza fundida. Romper el molde: el único momento en que se ve si ha salido.</p>
+      </Reveal>
+      <div className="grid gap-10 sm:grid-cols-3">
+        {taller.map((t, i) => (
+          <Reveal key={t.cap} delay={i * 80}>
+            <figure>
+              <img src={t.src} alt={t.alt} loading="lazy" className="h-auto w-full object-contain" />
+              <figcaption className="mt-3 text-sm text-muted-foreground">{t.cap}</figcaption>
+            </figure>
+          </Reveal>
+        ))}
+      </div>
+    </section>
+    </>
   );
 }
