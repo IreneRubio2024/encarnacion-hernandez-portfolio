@@ -44,7 +44,7 @@ function Index() {
           <p className="text-2xl leading-snug">Exposición retrospectiva en el Rectorado de la Universidad de Málaga</p>
           <p className="mt-2 text-muted-foreground">julio de 2008</p>
           <blockquote className="mt-6">
-            <p className="text-lg">«La artista nos ofrece la posibilidad de pensar al sujeto desde diversos ángulos»</p>
+            <p className="text-lg italic">«La artista nos ofrece la posibilidad de pensar al sujeto desde diversos ángulos»</p>
             <footer className="mt-2 text-sm text-muted-foreground">El Punto de las Artes, agosto de 2008</footer>
           </blockquote>
           <p className="mt-4"><Link to="/exposiciones" className="nav-link">Ver exposiciones</Link></p>
