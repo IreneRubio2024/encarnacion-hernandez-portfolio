@@ -1,3 +1,11 @@
+import gra_a_jawlensky from "@/assets/a-jawlensky.jpg.asset.json";
+import gra_juego_de_la_oca from "@/assets/juego-de-la-oca.jpg.asset.json";
+import gra_a_robert_harvey from "@/assets/a-robert-harvey.jpg.asset.json";
+import gra_xilografia_2 from "@/assets/xilografia-2.jpg.asset.json";
+import gra_litografia_1 from "@/assets/litografia-1.jpg.asset.json";
+import gra_fauno_tell from "@/assets/fauno-tell.jpg.asset.json";
+import gra_linoleo_1 from "@/assets/linoleo-1.jpg.asset.json";
+import gra_linoleo_3 from "@/assets/linoleo-3.jpg.asset.json";
 import pin_paisaje_invierno from "@/assets/paisaje-invierno.jpg.asset.json";
 import pin_a_irene from "@/assets/a-irene.jpg.asset.json";
 import pin_4_paisajes_apaisados from "@/assets/4-paisajes-apaisados.jpg.asset.json";
@@ -820,8 +828,77 @@ export const series: Serie[] = [
         imagen: xilo.url,
         tecnica: "Xilografía",
       },
-      pendiente("obra gráfica", 1),
-      pendiente("obra gráfica", 2),
+      {
+        id: "a-jawlensky",
+        titulo: "A Jawlensky",
+        descripcion: "",
+        alt: "Aguafuerte en negro de un rostro femenino frontal con el pelo recogido y hojas a la altura de los hombros",
+        imagen: gra_a_jawlensky.url,
+        anio: "2001",
+        tecnica: "Aguafuerte",
+        medidas: "50 × 46 cm",
+      },
+      {
+        id: "juego-de-la-oca",
+        titulo: "Juego de la Oca nº 48",
+        descripcion: "",
+        alt: "Aguafuerte en tono ocre de un rostro femenino de frente con pendientes en espiral y el número 48 en la esquina",
+        imagen: gra_juego_de_la_oca.url,
+        anio: "2006",
+        tecnica: "Aguafuerte",
+        medidas: "40 × 40 cm",
+      },
+      {
+        id: "a-robert-harvey",
+        titulo: "A Robert Harvey",
+        descripcion: "",
+        alt: "Serigrafía de una joven de pelo rizado con sombrero naranja y jersey azul sobre fondo gris",
+        imagen: gra_a_robert_harvey.url,
+        tecnica: "Serigrafía",
+        medidas: "20 × 27 cm",
+      },
+      {
+        id: "xilografia-2",
+        titulo: "Xilografía 2",
+        descripcion: "",
+        alt: "Xilografía en rojo y crema de un rostro femenino frontal con un pendiente de aro",
+        imagen: gra_xilografia_2.url,
+        tecnica: "Xilografía",
+      },
+      {
+        id: "litografia-1",
+        titulo: "Litografía 1",
+        descripcion: "",
+        alt: "Litografía de una mujer de melena oscura y rizada, pensativa, con la mano junto a la boca",
+        imagen: gra_litografia_1.url,
+        tecnica: "Litografía",
+      },
+      {
+        id: "fauno-tell",
+        titulo: "Fauno Tell",
+        descripcion: "",
+        alt: "Litografía en relieve blanco de la cabeza de un fauno con una manzana amarilla sobre el pelo",
+        imagen: gra_fauno_tell.url,
+        tecnica: "Litografía",
+      },
+      {
+        id: "linoleo-1",
+        titulo: "Linóleo 1",
+        descripcion: "",
+        alt: "Linóleo en negro con línea blanca de un rostro femenino de frente con melena larga",
+        imagen: gra_linoleo_1.url,
+        anio: "2005",
+        tecnica: "Linóleo",
+      },
+      {
+        id: "linoleo-3",
+        titulo: "Linóleo 3",
+        descripcion: "",
+        alt: "Linóleo en azul de un rostro femenino de frente con el pelo trenzado y un pendiente",
+        imagen: gra_linoleo_3.url,
+        anio: "2005",
+        tecnica: "Linóleo",
+      },
     ],
   },
 ];
