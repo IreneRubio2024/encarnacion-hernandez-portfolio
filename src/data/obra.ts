@@ -1,3 +1,11 @@
+import esc_paz from "@/assets/paz.jpg.asset.json";
+import esc_serenidad from "@/assets/serenidad.jpg.asset.json";
+import esc_doctor from "@/assets/doctor.jpg.asset.json";
+import esc_mascara_2 from "@/assets/mascara-2.jpg.asset.json";
+import esc_descanso_en_verano from "@/assets/descanso-en-verano.jpg.asset.json";
+import esc_los_besos_congelados from "@/assets/los-besos-congelados.jpg.asset.json";
+import esc_cabeza_de_cuello_largo from "@/assets/cabeza-de-cuello-largo.jpg.asset.json";
+import esc_zeus from "@/assets/zeus.jpg.asset.json";
 import esc_cabeza_naranja from "@/assets/cabeza-naranja.jpg.asset.json";
 import esc_hombre_mediterraneo from "@/assets/hombre-mediterraneo.jpg.asset.json";
 import esc_cabeza_en_vidrio_laminado from "@/assets/cabeza-en-vidrio-laminado.jpg.asset.json";
@@ -350,6 +358,78 @@ export const series: Serie[] = [
         anio: "2006",
         material: "Bronce",
         medidas: "25 × 15 × 10 cm",
+      },
+      {
+        id: "paz",
+        titulo: "Paz",
+        descripcion: "",
+        alt: "Cabeza de bronce con pátina clara y cabello ondulado",
+        imagen: esc_paz.url,
+        material: "Bronce",
+        medidas: "9 × 6 × 7 cm",
+      },
+      {
+        id: "serenidad",
+        titulo: "Serenidad",
+        descripcion: "",
+        alt: "Cabeza de bronce con pátina azulada y cabello ondulado, de tres cuartos",
+        imagen: esc_serenidad.url,
+        material: "Bronce",
+        medidas: "10 × 6 × 7 cm",
+      },
+      {
+        id: "doctor",
+        titulo: "Doctor",
+        descripcion: "",
+        alt: "Cabeza de bronce de superficie rugosa, de perfil, sobre un soporte metálico inclinado",
+        imagen: esc_doctor.url,
+        material: "Bronce",
+        medidas: "29 × 27 × 25 cm",
+      },
+      {
+        id: "mascara-2",
+        titulo: "Máscara 2",
+        descripcion: "",
+        alt: "Máscara de bronce dorado de rasgos marcados sobre un vástago metálico",
+        imagen: esc_mascara_2.url,
+        material: "Bronce",
+        medidas: "46 × 18,5 × 18 cm",
+      },
+      {
+        id: "descanso-en-verano",
+        titulo: "Descanso en verano",
+        descripcion: "",
+        alt: "Bajorrelieve de bronce verdoso con una figura femenina desnuda sentada",
+        imagen: esc_descanso_en_verano.url,
+        material: "Bajorrelieve de bronce",
+        medidas: "35 × 30 × 0,5 cm",
+      },
+      {
+        id: "los-besos-congelados",
+        titulo: "Los besos congelados",
+        descripcion: "In memoriam Covid-19",
+        alt: "Bloque de vidrio con dos rostros enfrentados en relieve",
+        imagen: esc_los_besos_congelados.url,
+        material: "Vidrio",
+        medidas: "18 × 10 × 10 cm",
+      },
+      {
+        id: "cabeza-de-cuello-largo",
+        titulo: "Cabeza de cuello largo",
+        descripcion: "",
+        alt: "Cabeza de bronce pulido claro y cuello largo, de perfil, sobre fondo oscuro",
+        imagen: esc_cabeza_de_cuello_largo.url,
+        material: "Bronce",
+        medidas: "18 × 8 × 7 cm",
+      },
+      {
+        id: "zeus",
+        titulo: "Zeus",
+        descripcion: "",
+        alt: "Cabeza masculina de bronce con barba y cabello rizado",
+        imagen: esc_zeus.url,
+        material: "Bronce",
+        medidas: "14 × 12 × 4 cm",
       },
     ],
   },
