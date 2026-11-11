@@ -1,5 +1,5 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { getSerie, type Pieza } from "@/data/obra";
 import { Reveal } from "@/components/site/Reveal";
 import { Tags, WorkImage } from "@/components/site/WorkCard";
@@ -41,6 +41,7 @@ function SeriePage() {
   const { slug } = Route.useLoaderData();
   const serie = getSerie(slug);
   const [sel, setSel] = useState<Pieza | null>(null);
+  const opener = useRef<HTMLButtonElement | null>(null);
   if (!serie) return null;
   return (
     <Dialog open={!!sel} onOpenChange={(o) => !o && setSel(null)}>
@@ -49,7 +50,7 @@ function SeriePage() {
         {serie.piezas.map((p, i) => (
           <Reveal key={p.id} delay={i * 80}>
             <DialogTrigger asChild>
-            <Button variant="gallery" size="gallery" onClick={() => setSel(p)} aria-label={`Ver detalle de ${p.titulo}`}>
+            <Button variant="gallery" size="gallery" onClick={(event) => { opener.current = event.currentTarget; setSel(p); }} aria-label={`Ver detalle de ${p.titulo}`}>
               <WorkImage p={p} className="aspect-[4/5]" />
               <h2 className="mt-5 whitespace-normal text-2xl group-hover:text-primary">{p.titulo}</h2>
               {p.placeholder && <p className="mt-1 text-sm text-muted-foreground">Marcador provisional</p>}
@@ -59,7 +60,7 @@ function SeriePage() {
           </Reveal>
         ))}
       </div>
-        <DialogContent className="max-h-[92dvh] max-w-5xl overflow-y-auto pt-16">
+        <DialogContent onCloseAutoFocus={(event) => { event.preventDefault(); opener.current?.focus(); }} className="max-h-[92dvh] max-w-5xl overflow-y-auto pt-16">
           {sel && (
             <div className="grid gap-8 md:grid-cols-[3fr_2fr]">
               {sel.imagen
