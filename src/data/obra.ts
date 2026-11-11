@@ -106,13 +106,6 @@ export type Serie = {
   piezas: Pieza[];
 };
 
-const pendiente = (serie: string, n: number): Pieza => ({
-  id: `pendiente-${n}`,
-  titulo: `Obra pendiente ${n}`,
-  descripcion: `Espacio reservado para una próxima pieza de ${serie}. Imagen y datos por añadir.`,
-  placeholder: true,
-});
-
 export const series: Serie[] = [
   {
     slug: "escultura",
