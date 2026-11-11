@@ -69,12 +69,12 @@ function SeriePage() {
               <div>
                 <p className="eyebrow mb-3">{serie.nombre}</p>
                 <DialogTitle className="font-display text-4xl">{sel.titulo}</DialogTitle>
-                <DialogDescription className="mt-4 text-base">{sel.descripcion}</DialogDescription>
+                <DialogDescription className={sel.descripcion ? "mt-4 text-base" : "sr-only"}>{sel.descripcion || sel.alt || sel.titulo}</DialogDescription>
                 <dl className="mt-8">
-                  <Dato k="Año" v={sel.anio} />
-                  <Dato k="Material" v={sel.material} />
+                  {(sel.anio || sel.placeholder) && <Dato k="Año" v={sel.anio} />}
+                  {(sel.material || sel.placeholder) && <Dato k="Material" v={sel.material} />}
                   {sel.tecnica && <Dato k="Técnica" v={sel.tecnica} />}
-                  <Dato k="Medidas" v={sel.medidas} />
+                  {(sel.medidas || sel.placeholder) && <Dato k="Medidas" v={sel.medidas} />}
                 </dl>
               </div>
             </div>
