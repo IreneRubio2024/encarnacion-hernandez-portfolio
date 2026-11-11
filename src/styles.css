@@ -73,54 +73,57 @@
 }
 
 :root {
-  --radius: 0.25rem;
-  --background: oklch(0.975 0.006 80);
-  --foreground: oklch(0.18 0.01 60);
-  --card: oklch(0.955 0.008 80);
-  --card-foreground: oklch(0.18 0.01 60);
-  --popover: oklch(0.975 0.006 80);
-  --popover-foreground: oklch(0.18 0.01 60);
-  --primary: oklch(0.52 0.12 50);
-  --primary-foreground: oklch(0.98 0.005 80);
-  --secondary: oklch(0.93 0.01 80);
-  --secondary-foreground: oklch(0.18 0.01 60);
-  --muted: oklch(0.93 0.01 80);
-  --muted-foreground: oklch(0.45 0.015 60);
-  --accent: oklch(0.93 0.02 60);
-  --accent-foreground: oklch(0.18 0.01 60);
+  --radius: 0;
+  --background: oklch(0.965 0.012 85);
+  --foreground: oklch(0.22 0.008 60);
+  --card: oklch(0.945 0.014 82);
+  --card-foreground: oklch(0.22 0.008 60);
+  --popover: oklch(0.965 0.012 85);
+  --popover-foreground: oklch(0.22 0.008 60);
+  --primary: oklch(0.58 0.11 68);
+  --primary-foreground: oklch(0.98 0.006 85);
+  --secondary: oklch(0.93 0.014 82);
+  --secondary-foreground: oklch(0.22 0.008 60);
+  --muted: oklch(0.93 0.014 82);
+  --muted-foreground: oklch(0.46 0.012 60);
+  --accent: oklch(0.92 0.03 75);
+  --accent-foreground: oklch(0.22 0.008 60);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.98 0 0);
-  --border: oklch(0.88 0.01 70);
-  --input: oklch(0.88 0.01 70);
-  --ring: oklch(0.52 0.12 50);
-  --frame: oklch(0.945 0.008 80);
+  --border: oklch(0.22 0.008 60 / 12%);
+  --input: oklch(0.22 0.008 60 / 15%);
+  --ring: oklch(0.58 0.11 68);
+  --frame: oklch(0.94 0.012 82);
   --logo-filter: none;
+  --hero-img-filter: none;
+  --hero-veil: linear-gradient(to top, var(--background) 4%, color-mix(in oklab, var(--background) 70%, transparent) 38%, transparent 72%), radial-gradient(ellipse at 60% 40%, transparent 35%, color-mix(in oklab, var(--background) 85%, transparent) 100%);
 }
 
 .dark {
   --background: oklch(0.16 0.008 55);
-  --foreground: oklch(0.94 0.008 80);
-  --card: oklch(0.2 0.008 55);
-  --card-foreground: oklch(0.94 0.008 80);
-  --popover: oklch(0.2 0.008 55);
-  --popover-foreground: oklch(0.94 0.008 80);
-  --primary: oklch(0.7 0.12 55);
+  --foreground: oklch(0.95 0.006 80);
+  --card: oklch(0.19 0.008 55);
+  --card-foreground: oklch(0.95 0.006 80);
+  --popover: oklch(0.19 0.008 55);
+  --popover-foreground: oklch(0.95 0.006 80);
+  --primary: oklch(0.72 0.11 68);
   --primary-foreground: oklch(0.16 0.008 55);
-  --secondary: oklch(0.24 0.008 55);
-  --secondary-foreground: oklch(0.94 0.008 80);
-  --muted: oklch(0.24 0.008 55);
-  --muted-foreground: oklch(0.72 0.012 70);
-  --accent: oklch(0.26 0.02 55);
-  --accent-foreground: oklch(0.94 0.008 80);
-  --border: oklch(1 0 0 / 12%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.7 0.12 55);
-  --frame: oklch(0.2 0.008 55);
+  --secondary: oklch(0.22 0.008 55);
+  --secondary-foreground: oklch(0.95 0.006 80);
+  --muted: oklch(0.22 0.008 55);
+  --muted-foreground: oklch(0.7 0.012 70);
+  --accent: oklch(0.24 0.02 60);
+  --accent-foreground: oklch(0.95 0.006 80);
+  --border: oklch(1 0 0 / 8%);
+  --input: oklch(1 0 0 / 12%);
+  --ring: oklch(0.72 0.11 68);
+  --frame: oklch(0.19 0.008 55);
   --logo-filter: invert(1);
+  --hero-img-filter: invert(1) sepia(0.25) brightness(0.8);
 }
 
 @theme inline {
-  --font-display: "Fraunces", Georgia, serif;
+  --font-display: "Instrument Serif", Georgia, serif;
   --font-sans: "Hanken Grotesk", system-ui, sans-serif;
   --color-frame: var(--frame);
 }
@@ -132,36 +135,36 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
-    -webkit-font-smoothing: antialiased;
+    -webkit-font-smoothing: antialiased; font-weight: 300;
     transition: background-color .4s, color .4s;
   }
-  h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.02em; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.01em; }
 }
 
 @utility container-site { width: 100%; max-width: 88rem; margin-inline: auto; padding-inline: 1.25rem; @media (min-width: 768px) { padding-inline: 2.5rem; } }
 @utility logo-mark { filter: var(--logo-filter); }
-@utility eyebrow { font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; color: var(--color-primary); font-weight: 600; }
-@utility display-xl { font-family: var(--font-display); font-weight: 600; line-height: .92; font-size: clamp(3rem, 9vw, 8.5rem); letter-spacing: -0.035em; }
-@utility display-lg { font-family: var(--font-display); font-weight: 600; line-height: 1; font-size: clamp(2.5rem, 6vw, 5.5rem); letter-spacing: -0.03em; }
+@utility eyebrow { font-size: .75rem; letter-spacing: .22em; text-transform: uppercase; color: var(--color-primary); font-weight: 500; }
+@utility display-xl { font-family: var(--font-display); font-weight: 400; line-height: .95; font-size: clamp(3.25rem, 9vw, 8.5rem); letter-spacing: -0.02em; }
+@utility display-lg { font-family: var(--font-display); font-weight: 400; line-height: 1; font-size: clamp(2.5rem, 6vw, 5.5rem); letter-spacing: -0.015em; }
 @utility nav-link {
-  font-size: .9rem; position: relative; color: var(--color-foreground); transition: color .2s;
+  font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; font-weight: 400; position: relative; color: var(--color-foreground); transition: color .2s;
   &::after { content: ""; position: absolute; left: 0; bottom: -4px; height: 1px; width: 100%; background: var(--color-primary); transform: scaleX(0); transform-origin: left; transition: transform .3s; }
   &:hover { color: var(--color-primary); }
   &:hover::after, &[data-status="active"]::after { transform: scaleX(1); }
   &[data-status="active"] { color: var(--color-primary); }
 }
 @utility btn-primary {
-  display: inline-flex; align-items: center; gap: .75rem; padding: 1rem 1.75rem; border-radius: 999px;
-  background: var(--color-primary); color: var(--color-primary-foreground); font-weight: 600; letter-spacing: .02em;
+  display: inline-flex; align-items: center; gap: .75rem; padding: 1rem 1.75rem; border-radius: 0; border: 1px solid var(--color-primary);
+  background: transparent; color: var(--color-foreground); font-size: .75rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase;
   transition: transform .25s, box-shadow .25s;
-  &:hover { transform: translateY(-2px); box-shadow: 0 12px 30px -12px var(--color-primary); }
+  &:hover { background: var(--color-primary); color: var(--color-primary-foreground); }
 }
 @utility btn-ghost-sm {
-  font-size: .8rem; padding: .45rem .9rem; border: 1px solid var(--color-border); border-radius: 999px; transition: border-color .2s, color .2s;
+  font-size: .68rem; letter-spacing: .18em; text-transform: uppercase; padding: .45rem .9rem; border: 1px solid var(--color-border); border-radius: 0; transition: border-color .2s, color .2s;
   &:hover { border-color: var(--color-primary); color: var(--color-primary); }
 }
-@utility tag { font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; padding: .3rem .7rem; border: 1px solid var(--color-border); border-radius: 999px; color: var(--color-muted-foreground); }
-@utility work-frame { background: var(--color-frame); padding: clamp(1rem, 3vw, 2.5rem); overflow: hidden; & img { transition: transform .8s cubic-bezier(.2,.7,.2,1); } }
+@utility tag { font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; padding: .3rem .7rem; border: 1px solid var(--color-border); border-radius: 0; color: var(--color-muted-foreground); }
+@utility work-frame { background: var(--color-frame); padding: 0; overflow: hidden; & img { transition: transform .8s cubic-bezier(.2,.7,.2,1); } }
 @utility placeholder-box {
   display: grid; place-items: center; background: repeating-linear-gradient(135deg, var(--color-frame) 0 12px, var(--color-background) 12px 24px);
   border: 1px dashed var(--color-border); color: var(--color-muted-foreground); font-size: .8rem; letter-spacing: .15em; text-transform: uppercase;
@@ -170,3 +173,5 @@
 @utility reveal-in { opacity: 1; transform: none; }
 .group:hover .work-frame img { transform: scale(1.03); }
 @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } }
+@utility hero-img { filter: var(--hero-img-filter); }
+@utility hero-veil { background: var(--hero-veil, linear-gradient(to top, var(--background) 4%, color-mix(in oklab, var(--background) 75%, transparent) 40%, transparent 75%)), radial-gradient(ellipse at 60% 40%, transparent 30%, var(--background) 100%); }

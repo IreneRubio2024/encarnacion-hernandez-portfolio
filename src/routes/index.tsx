@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import hero from "@/assets/confinamiento-4-horizontal.jpg.asset.json";
 import { series } from "@/data/obra";
 import { Reveal } from "@/components/site/Reveal";
-import { Tags, WorkImage } from "@/components/site/WorkCard";
+import { WorkImage } from "@/components/site/WorkCard";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -18,52 +18,50 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const layout = [
-  "md:col-span-7",
-  "md:col-span-5 md:mt-40",
-  "md:col-span-5 md:col-start-2",
-  "md:col-span-5 md:col-start-8 md:mt-24",
-];
-
 function Index() {
-  const destacadas = series.map((s) => ({ serie: s, p: s.piezas[0]! }));
   return (
     <>
-      <section>
-        <img src={hero.url} alt="Dibujo de la serie «Dibujos en el confinamiento»" className="block h-auto w-full" />
-        <figcaption className="container-site pt-3 text-xs text-muted-foreground">De la serie «Dibujos en el confinamiento»</figcaption>
-      </section>
-      <section className="container-site grid gap-10 pt-16 md:grid-cols-12 md:pt-24">
-        <Reveal className="md:col-span-8">
-          <p className="eyebrow mb-6">Escultora · Orfebre · Pintora</p>
-          <h1 className="display-xl">Encarnación<br />Hernández</h1>
-        </Reveal>
-        <Reveal className="flex flex-col justify-end gap-8 md:col-span-4" delay={150}>
-          <p className="text-lg leading-relaxed text-muted-foreground">
-            Escultura en bronce a la cera perdida, vidrio, joyas de autor, pintura y grabado desde una modernidad clásica.
-            La materia como forma de expresión: cada pieza se funde una sola vez y no existe una segunda versión.
-          </p>
-          <div><Link to="/obra" className="btn-primary">Ver obra <span aria-hidden>→</span></Link></div>
-        </Reveal>
+      <section className="relative -mt-[73px] flex min-h-[100svh] items-end overflow-hidden">
+        <img src={hero.url} alt="Dibujo de la serie «Dibujos en el confinamiento»" className="hero-img absolute inset-0 h-full w-full object-cover" />
+        <div className="hero-veil absolute inset-0" aria-hidden />
+        <div className="container-site relative pb-16 pt-40 md:pb-24">
+          <Reveal className="max-w-2xl">
+            <p className="eyebrow mb-6">Escultora · Orfebre · Pintora</p>
+            <h1 className="display-xl">Clásica<br /><em className="italic text-primary">modernidad</em></h1>
+            <p className="mt-8 max-w-lg text-lg leading-relaxed text-muted-foreground">
+              Escultura en bronce a la cera perdida, vidrio, joyas de autor, pintura y grabado.
+              Cada pieza se funde una sola vez y no existe una segunda versión.
+            </p>
+            <div className="mt-10"><Link to="/obra" className="btn-primary">Ver obra <span aria-hidden>→</span></Link></div>
+          </Reveal>
+          <p className="mt-16 text-xs tracking-[0.18em] uppercase text-muted-foreground">De la serie «Dibujos en el confinamiento»</p>
+        </div>
       </section>
 
-      <section className="container-site pt-32">
-        <Reveal><h2 className="display-lg mb-16">Obra destacada</h2></Reveal>
-        <div className="grid gap-20 md:grid-cols-12 md:gap-x-10">
-          {destacadas.map(({ serie, p }, i) => (
-            <Reveal key={serie.slug} className={layout[i] ?? ""}>
-              <Link to="/obra/$serie" params={{ serie: serie.slug }} className="group block">
-                <WorkImage p={p} className="aspect-[4/5]" />
-                <div className="mt-6 flex flex-col gap-3">
-                  <p className="eyebrow">{serie.nombre}</p>
-                  <h3 className="text-3xl font-semibold transition-colors group-hover:text-primary md:text-4xl">{p.titulo}</h3>
-                  <p className="max-w-md text-muted-foreground">{p.descripcion}</p>
-                  <Tags p={p} />
-                </div>
+      <section className="container-site pt-28">
+        <Reveal className="mb-12 flex items-end justify-between border-b border-border pb-6">
+          <h2 className="text-4xl md:text-5xl">Obra</h2>
+          <Link to="/obra" className="nav-link">Ver todo</Link>
+        </Reveal>
+        <div className="grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-4">
+          {series.map((s, i) => (
+            <Reveal key={s.slug} delay={i * 90}>
+              <Link to="/obra/$serie" params={{ serie: s.slug }} className="group block">
+                <WorkImage p={s.piezas[0]!} className="aspect-[3/4] [&_img]:object-cover" />
+                <h3 className="mt-5 text-2xl transition-colors group-hover:text-primary">{s.nombre}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{s.intro}</p>
               </Link>
             </Reveal>
           ))}
         </div>
+      </section>
+
+      <section className="container-site grid gap-10 pt-32 md:grid-cols-2">
+        <Reveal><h2 className="display-lg">La materia como forma <em className="italic text-primary">de expresión</em></h2></Reveal>
+        <Reveal delay={150} className="flex flex-col justify-end gap-6 text-lg leading-relaxed text-muted-foreground">
+          <p>Desde una modernidad clásica, Encarnación Hernández trabaja el bronce, el vidrio, el metal precioso y el papel con la misma atención al gesto y al oficio.</p>
+          <div><Link to="/la-artista" className="nav-link">Conocer a la artista</Link></div>
+        </Reveal>
       </section>
     </>
   );

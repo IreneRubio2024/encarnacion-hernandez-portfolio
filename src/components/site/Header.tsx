@@ -29,11 +29,11 @@ function ThemeToggle() {
 export function Header() {
   const [open, setOpen] = useState(false);
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-border bg-background/70 backdrop-blur-md">
       <div className="container-site grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 py-4">
         <Link to="/" className="flex min-w-0 items-center gap-3" onClick={() => setOpen(false)}>
           <img src={logo.url} alt="Isotipo de Encarnación Hernández" className="logo-mark h-8 w-auto shrink-0" />
-          <span className="truncate font-display text-lg font-semibold tracking-tight">Encarnación Hernández</span>
+          <span className="truncate font-display text-xl">Encarnación Hernández</span>
         </Link>
         <nav className="hidden items-center gap-7 lg:flex">
           {nav.map((n) => (
