@@ -1,3 +1,12 @@
+import pin_paisaje_invierno from "@/assets/paisaje-invierno.jpg.asset.json";
+import pin_a_irene from "@/assets/a-irene.jpg.asset.json";
+import pin_4_paisajes_apaisados from "@/assets/4-paisajes-apaisados.jpg.asset.json";
+import pin_el_trovador from "@/assets/el-trovador.jpg.asset.json";
+import pin_el_angel from "@/assets/el-angel.jpg.asset.json";
+import pin_fauno from "@/assets/fauno.jpg.asset.json";
+import pin_pensamiento_triste from "@/assets/pensamiento-triste.jpg.asset.json";
+import pin_sofia from "@/assets/sofia.jpg.asset.json";
+import pin_cabeza_intensa from "@/assets/cabeza-intensa.jpg.asset.json";
 import pin_perfil_griego from "@/assets/perfil-griego.jpg.asset.json";
 import pin_brazos_cruzados from "@/assets/brazos-cruzados.jpg.asset.json";
 import pin_canelita from "@/assets/canelita.jpg.asset.json";
@@ -712,6 +721,89 @@ export const series: Serie[] = [
         imagen: pin_paisaje_otono.url,
         material: "Acrílico sobre cartón pluma",
         medidas: "20 × 60 cm",
+      },
+      {
+        id: "paisaje-invierno",
+        titulo: "Paisaje «Invierno»",
+        descripcion: "",
+        alt: "Paisaje apaisado de tonos fríos, violetas y verdes, con unos árboles a lo lejos",
+        imagen: pin_paisaje_invierno.url,
+        material: "Acrílico sobre cartón pluma",
+        medidas: "20 × 60 cm",
+      },
+      {
+        id: "a-irene",
+        titulo: "A Irene",
+        descripcion: "",
+        alt: "Retrato frontal de mujer con toca gris sobre fondo azul y verde",
+        imagen: pin_a_irene.url,
+        material: "Técnica mixta sobre tabla",
+        medidas: "80 × 80 cm",
+      },
+      {
+        id: "4-paisajes-apaisados",
+        titulo: "4 Paisajes apaisados",
+        descripcion: "",
+        alt: "Paisaje apaisado de árboles verdes reflejados en el agua",
+        imagen: pin_4_paisajes_apaisados.url,
+        material: "Técnica mixta sobre tabla",
+        medidas: "75 × 23 cm",
+      },
+      {
+        id: "el-trovador",
+        titulo: "El Trovador",
+        descripcion: "",
+        alt: "Retrato de joven con sombrero naranja sobre fondo verde",
+        imagen: pin_el_trovador.url,
+        material: "Técnica mixta sobre lienzo",
+        medidas: "41 × 33 cm",
+      },
+      {
+        id: "el-angel",
+        titulo: "El Ángel",
+        descripcion: "",
+        alt: "Ángel de alas abiertas señalando con el dedo, sobre fondo rojo oscuro",
+        imagen: pin_el_angel.url,
+        anio: "2008",
+        material: "Grafito sobre cartulina",
+        medidas: "81 × 70 cm",
+      },
+      {
+        id: "fauno",
+        titulo: "Fauno",
+        descripcion: "",
+        alt: "Rostro con cuernos, mitad negro, con ojos y boca rojos sobre fondo claro",
+        imagen: pin_fauno.url,
+        material: "Acrílico sobre lienzo",
+        medidas: "41 × 33 cm",
+      },
+      {
+        id: "pensamiento-triste",
+        titulo: "Pensamiento triste",
+        descripcion: "",
+        alt: "Retrato de mujer con sombrero azul, en tonos ocres",
+        imagen: pin_pensamiento_triste.url,
+        anio: "2008",
+        material: "Técnica mixta sobre lienzo",
+        medidas: "81 × 81 cm",
+      },
+      {
+        id: "sofia",
+        titulo: "Sofía",
+        descripcion: "",
+        alt: "Retrato de mujer de rasgos oscuros y cabello gris plateado",
+        imagen: pin_sofia.url,
+        material: "Técnica mixta sobre tabla",
+        medidas: "75 × 23 cm",
+      },
+      {
+        id: "cabeza-intensa",
+        titulo: "Cabeza intensa",
+        descripcion: "",
+        alt: "Cabeza frontal de líneas ocres y rojas sobre un fondo azul grisáceo",
+        imagen: pin_cabeza_intensa.url,
+        material: "Pastel sobre lija",
+        medidas: "65,5 × 74 cm",
       },
     ],
   },
