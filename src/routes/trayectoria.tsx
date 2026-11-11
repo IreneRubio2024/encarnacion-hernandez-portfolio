@@ -33,7 +33,7 @@ function Trayectoria() {
       <div className="space-y-20">
         {secciones.map((s) => (
           <Reveal key={s.titulo} className="grid gap-6 md:grid-cols-12">
-            <h2 className="text-3xl font-semibold md:col-span-4">{s.titulo}</h2>
+            <h2 className="text-3xl md:col-span-4">{s.titulo}</h2>
             <ul className="md:col-span-8">
               {s.filas.map((f, i) => (
                 <li key={i} className={`grid grid-cols-[5rem_1fr] gap-6 border-t border-border py-4 ${f.pendiente ? "text-muted-foreground italic" : ""}`}>

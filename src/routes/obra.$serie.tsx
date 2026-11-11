@@ -48,7 +48,7 @@ function SeriePage() {
           <Reveal key={p.id} delay={i * 80}>
             <button onClick={() => setSel(p)} className="group block w-full text-left">
               <WorkImage p={p} className="aspect-[4/5]" />
-              <h2 className="mt-5 text-2xl font-semibold group-hover:text-primary">{p.titulo}</h2>
+              <h2 className="mt-5 text-2xl group-hover:text-primary">{p.titulo}</h2>
               {p.placeholder && <p className="mt-1 text-sm text-muted-foreground">Marcador provisional</p>}
               <div className="mt-3"><Tags p={p} /></div>
             </button>
@@ -64,7 +64,7 @@ function SeriePage() {
                 : <WorkImage p={sel} className="aspect-[4/5]" />}
               <div>
                 <p className="eyebrow mb-3">{serie.nombre}</p>
-                <DialogTitle className="font-display text-4xl font-semibold">{sel.titulo}</DialogTitle>
+                <DialogTitle className="font-display text-4xl">{sel.titulo}</DialogTitle>
                 <DialogDescription className="mt-4 text-base">{sel.descripcion}</DialogDescription>
                 <dl className="mt-8">
                   <Dato k="Año" v={sel.anio} />

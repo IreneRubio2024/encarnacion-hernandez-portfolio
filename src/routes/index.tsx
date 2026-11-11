@@ -56,7 +56,7 @@ function Index() {
                 <WorkImage p={p} className="aspect-[4/5]" />
                 <div className="mt-6 flex flex-col gap-3">
                   <p className="eyebrow">{serie.nombre}</p>
-                  <h3 className="text-3xl font-semibold transition-colors group-hover:text-primary md:text-4xl">{p.titulo}</h3>
+                  <h3 className="text-3xl transition-colors group-hover:text-primary md:text-4xl">{p.titulo}</h3>
                   <p className="max-w-md text-muted-foreground">{p.descripcion}</p>
                   <Tags p={p} />
                 </div>

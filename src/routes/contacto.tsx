@@ -21,7 +21,7 @@ function Contacto() {
       <Reveal>
         <p className="eyebrow mb-6">Contacto</p>
         <h1 className="display-xl mb-14">Hablemos</h1>
-        <a href="mailto:ehrozas@gmail.com" className="font-display text-3xl font-semibold underline decoration-primary decoration-1 underline-offset-8 transition-colors hover:text-primary md:text-6xl break-all">ehrozas@gmail.com</a>
+        <a href="mailto:ehrozas@gmail.com" className="font-display text-3xl underline decoration-primary decoration-1 underline-offset-8 transition-colors hover:text-primary md:text-6xl break-all">ehrozas@gmail.com</a>
       </Reveal>
       <Reveal className="mt-20 grid gap-10 border-t border-border pt-10 sm:grid-cols-2" delay={150}>
         <div><p className="eyebrow mb-3">Ubicación</p><p className="text-lg">Majadahonda, Madrid, España</p></div>

@@ -12,7 +12,7 @@ function ObraIndex() {
         <Reveal key={s.slug} delay={i * 80} className={i % 2 ? "sm:mt-24" : ""}>
           <Link to="/obra/$serie" params={{ serie: s.slug }} className="group block">
             <WorkImage p={s.piezas[0]!} className="aspect-square" />
-            <h2 className="mt-6 text-4xl font-semibold group-hover:text-primary">{s.nombre}</h2>
+            <h2 className="mt-6 text-4xl group-hover:text-primary">{s.nombre}</h2>
             <p className="mt-2 text-muted-foreground">{s.intro}</p>
           </Link>
         </Reveal>
