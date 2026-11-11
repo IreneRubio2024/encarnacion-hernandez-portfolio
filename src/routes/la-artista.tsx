@@ -30,7 +30,7 @@ const taller = [
 function Artista() {
   return (
     <>
-    <div className="container-site grid gap-14 pt-16 md:grid-cols-12 md:pt-24">
+    <div className="container-site grid gap-12 md:grid-cols-12">
       <Reveal className="md:col-span-5">
         <figure>
           <img src={retrato.url} alt="Encarnación Hernández trabajando en un relieve clásico durante su formación en Madrid" className="w-full grayscale" />
@@ -38,9 +38,8 @@ function Artista() {
         </figure>
       </Reveal>
       <Reveal className="md:col-span-6 md:col-start-7" delay={150}>
-        <p className="eyebrow mb-6">La artista</p>
-        <h1 className="display-lg mb-10">La materia como forma de expresión</h1>
-        <div className="space-y-6 text-lg leading-relaxed text-muted-foreground">
+                <h1 className="display-xl mb-8">La materia como forma de expresión</h1>
+        <div className="space-y-5 leading-relaxed">
           <p>Nacida en Casillas de Flores (Salamanca), se licenció en Escultura en 1977 por la Facultad de Bellas Artes de San Fernando de Madrid.</p>
           <p>Trabaja el bronce mediante la fundición a la cera perdida, el barro y la piedra. Desde el año 2000 trabaja también el vidrio, oficio que aprendió en la Real Fábrica de Cristales de La Granja.</p>
           <p>Sus joyas de autor nacen de su tesis doctoral, «La joya como escultura»: cada joya es una escultura hecha para llevarse puesta.</p>
@@ -48,10 +47,10 @@ function Artista() {
         </div>
       </Reveal>
     </div>
-    <section aria-labelledby="taller" className="container-site pt-24 md:pt-32">
+    <section aria-labelledby="taller" className="container-site pt-24">
       <Reveal>
-        <h2 id="taller" className="mb-4 text-4xl">El taller</h2>
-        <p className="mb-12 max-w-2xl text-lg text-muted-foreground">Abrir el horno. Acabar la pieza fundida. Romper el molde: el único momento en que se ve si ha salido.</p>
+        <h2 id="taller" className="mb-3 text-xl">El taller</h2>
+        <p className="mb-10 max-w-2xl">Abrir el horno. Acabar la pieza fundida. Romper el molde: el único momento en que se ve si ha salido.</p>
       </Reveal>
       <div className="grid gap-10 sm:grid-cols-3">
         {taller.map((t, i) => (

@@ -42,44 +42,44 @@ function Exposiciones() {
   const [sel, setSel] = useState<string | null>(null);
   const opener = useRef<HTMLButtonElement | null>(null);
   return (
-    <div className="container-site pt-16 md:pt-24">
-      <h1 className="display-xl mb-20">Exposiciones</h1>
+    <div className="container-site">
+      <h1 className="display-xl mb-12">Exposiciones</h1>
 
       <section aria-labelledby="destacada" className="grid gap-10 md:grid-cols-12">
         <Reveal className="md:col-span-6">
-          <div role="img" aria-label="Foto de la exposición pendiente" className="flex aspect-[4/3] items-center justify-center border border-dashed border-border bg-muted/30">
-            <span className="eyebrow">Foto de la exposición pendiente</span>
+          <div role="img" aria-label="Foto de la exposición pendiente" className="placeholder-box aspect-[4/3]">
+            <span>Foto de la exposición pendiente</span>
           </div>
         </Reveal>
         <Reveal className="md:col-span-6" delay={150}>
-          <h2 id="destacada" className="eyebrow mb-6">Exposición destacada</h2>
-          <p className="mb-4 text-3xl leading-tight md:text-4xl font-display">Exposición retrospectiva en el Rectorado de la Universidad de Málaga</p>
-          <p className="mb-6 text-primary">julio de 2008</p>
-          <p className="text-lg leading-relaxed text-muted-foreground">Exposición individual retrospectiva con pintura, escultura en bronce y vidrio, y joyas de autor en plata. Un hito en su trayectoria artística.</p>
-          <blockquote className="mt-8 border-l border-primary pl-6">
-            <p className="font-display text-2xl italic">«La artista nos ofrece la posibilidad de pensar al sujeto desde diversos ángulos»</p>
+          <h2 id="destacada" className="eyebrow mb-3">Exposición destacada</h2>
+          <p className="mb-2 text-2xl leading-snug">Exposición retrospectiva en el Rectorado de la Universidad de Málaga</p>
+          <p className="mb-6 text-muted-foreground">julio de 2008</p>
+          <p className="leading-relaxed">Exposición individual retrospectiva con pintura, escultura en bronce y vidrio, y joyas de autor en plata. Un hito en su trayectoria artística.</p>
+          <blockquote className="mt-6">
+            <p className="text-lg italic">«La artista nos ofrece la posibilidad de pensar al sujeto desde diversos ángulos»</p>
             <footer className="mt-3 text-sm text-muted-foreground">El Punto de las Artes, agosto de 2008</footer>
           </blockquote>
         </Reveal>
       </section>
 
-      <section aria-labelledby="recientes" className="pt-28">
-        <Reveal><h2 id="recientes" className="mb-10 text-4xl">Exposiciones recientes</h2></Reveal>
+      <section aria-labelledby="recientes" className="pt-24">
+        <Reveal><h2 id="recientes" className="mb-6 text-xl">Exposiciones recientes</h2></Reveal>
         <ul>
           {recientes.map((e) => (
-            <li key={e.titulo} className="grid gap-x-6 gap-y-1 border-t border-border py-5 sm:grid-cols-[7rem_minmax(0,1fr)_minmax(0,1fr)]">
-              <span className="text-primary">{e.anio}</span>
-              <span className="font-display text-xl">«{e.titulo}»</span>
+            <li key={e.titulo} className="grid gap-x-6 gap-y-1 py-3 sm:grid-cols-[7rem_minmax(0,1fr)_minmax(0,1fr)]">
+              <span className="text-muted-foreground">{e.anio}</span>
+              <span>«{e.titulo}»</span>
               <span className="text-muted-foreground">{e.lugar}</span>
             </li>
           ))}
         </ul>
       </section>
 
-      <section aria-labelledby="vistas" className="pt-28">
-        <Reveal><h2 id="vistas" className="mb-10 text-4xl">Vistas de sala</h2></Reveal>
+      <section aria-labelledby="vistas" className="pt-24">
+        <Reveal><h2 id="vistas" className="mb-6 text-xl">Vistas de sala</h2></Reveal>
         <Dialog open={!!sel} onOpenChange={(o) => !o && setSel(null)}>
-          <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="masonry">
             {vistas.map((src, i) => (
               <Reveal key={src} delay={(i % 3) * 80}>
                 <DialogTrigger asChild>
@@ -101,7 +101,7 @@ function Exposiciones() {
         </Dialog>
       </section>
 
-      <div className="pt-20"><Link to="/trayectoria" className="nav-link">Ver todas las exposiciones desde 1982 <span aria-hidden>→</span></Link></div>
+      <div className="pt-20"><Link to="/trayectoria" className="nav-link">Ver todas las exposiciones desde 1982</Link></div>
     </div>
   );
 }
