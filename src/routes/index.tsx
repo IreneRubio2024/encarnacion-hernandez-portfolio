@@ -61,6 +61,19 @@ function Index() {
         </div>
       </section>
 
+      <section aria-labelledby="destacada-inicio" className="container-site pt-32">
+        <Reveal className="border-t border-border pt-10">
+          <h2 id="destacada-inicio" className="eyebrow mb-6">Exposición destacada</h2>
+          <p className="max-w-3xl font-display text-3xl leading-tight md:text-4xl">Exposición retrospectiva en el Rectorado de la Universidad de Málaga</p>
+          <p className="mt-4 text-primary">julio de 2008</p>
+          <blockquote className="mt-8 max-w-2xl border-l border-primary pl-6">
+            <p className="font-display text-2xl italic">«La artista nos ofrece la posibilidad de pensar al sujeto desde diversos ángulos»</p>
+            <footer className="mt-3 text-sm text-muted-foreground">El Punto de las Artes, agosto de 2008</footer>
+          </blockquote>
+          <div className="mt-8"><Link to="/exposiciones" className="nav-link">Ver exposiciones <span aria-hidden>→</span></Link></div>
+        </Reveal>
+      </section>
+
       <section className="container-site grid gap-10 pt-32 md:grid-cols-2">
         <Reveal><h2 className="display-lg">La materia como forma <em className="italic text-primary">de expresión</em></h2></Reveal>
         <Reveal delay={150} className="flex flex-col justify-end gap-6 text-lg leading-relaxed text-muted-foreground">
