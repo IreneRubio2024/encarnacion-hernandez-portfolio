@@ -21,7 +21,7 @@ function ThemeToggle() {
     try { localStorage.setItem("tema", next ? "oscuro" : "claro"); } catch {}
   };
   return (
-    <Button variant="site" onClick={toggle} aria-label={dark ? "Modo claro — desactivar modo oscuro" : "Modo oscuro — activar modo oscuro"} aria-pressed={dark}>
+    <Button variant="site" className="h-auto px-0" onClick={toggle} aria-label={dark ? "Modo claro — desactivar modo oscuro" : "Modo oscuro — activar modo oscuro"} aria-pressed={dark}>
       {dark ? "Modo claro" : "Modo oscuro"}
     </Button>
   );
@@ -63,11 +63,11 @@ export function Header() {
     <header className="sticky top-0 z-40 bg-background lg:fixed lg:inset-y-0 lg:left-0 lg:w-72 lg:overflow-y-auto">
       <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-5 py-3 lg:block lg:px-10 lg:py-12">
         <Link to="/" aria-label="Encarnación Hernández — Inicio" className="flex min-h-11 min-w-0 items-center gap-3 lg:flex-col lg:items-start lg:gap-5" onClick={() => setOpen(false)}>
-          <img src={logo.url} alt="" className="logo-mark h-10 w-auto shrink-0 lg:h-auto lg:w-44" />
-          <span className="signature min-w-0 truncate text-lg lg:whitespace-normal lg:text-xl">Encarnación Hernández</span>
+          <img src={logo.url} alt="" className="logo-mark h-8 w-auto shrink-0 lg:h-auto lg:w-44" />
+          <span className="signature min-w-0 text-sm leading-tight sm:text-lg lg:text-xl">Encarnación Hernández</span>
         </Link>
         <nav aria-label="Navegación principal" className="mt-12 hidden lg:block"><Menu /></nav>
-        <Button ref={menuButton} variant="site" className="lg:hidden" onClick={() => setOpen(!open)} aria-label="Menú principal" aria-controls="menu-movil" aria-expanded={open}>
+        <Button ref={menuButton} variant="site" className="h-auto px-0 lg:hidden" onClick={() => setOpen(!open)} aria-label="Menú principal" aria-controls="menu-movil" aria-expanded={open}>
           {open ? "Cerrar" : "Menú"}
         </Button>
       </div>
