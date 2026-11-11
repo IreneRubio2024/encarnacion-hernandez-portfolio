@@ -28,7 +28,7 @@ export const Route = createFileRoute("/obra/$serie")({
   component: SeriePage,
 });
 
-function Dato({ k, v }: { k: string; v?: string }) {
+function Dato({ k, v }: { k: string; v?: string | undefined }) {
   return (
     <div className="grid grid-cols-[7rem_1fr] gap-4 border-t border-border py-3 text-sm">
       <dt className="text-muted-foreground">{k}</dt><dd>{v ?? "Por añadir"}</dd>
