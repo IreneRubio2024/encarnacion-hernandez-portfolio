@@ -21,7 +21,7 @@ function ThemeToggle() {
     try { localStorage.setItem("tema", next ? "oscuro" : "claro"); } catch {}
   };
   return (
-    <Button variant="site" onClick={toggle} aria-label="Modo oscuro" aria-pressed={dark}>
+    <Button variant="site" onClick={toggle} aria-label={dark ? "Modo claro — desactivar modo oscuro" : "Modo oscuro — activar modo oscuro"} aria-pressed={dark}>
       {dark ? "Modo claro" : "Modo oscuro"}
     </Button>
   );
@@ -67,15 +67,13 @@ export function Header() {
           {open ? "Cerrar" : "Menú"}
         </Button>
       </div>
-      {open && (
-        <nav id="menu-movil" aria-label="Navegación móvil" className="container-site flex flex-col gap-4 border-t border-border py-6 lg:hidden">
+        <nav id="menu-movil" hidden={!open} aria-label="Navegación móvil" className={`container-site flex-col gap-4 border-t border-border py-6 lg:hidden ${open ? "flex" : "hidden"}`}>
           {nav.map((n) => (
             <Link key={n.to} to={n.to} className="flex min-h-11 items-center font-display text-3xl" activeOptions={{ exact: n.to === "/" }}
               activeProps={{ className: "text-primary" }} onClick={() => setOpen(false)}>{n.label}</Link>
           ))}
           <div><ThemeToggle /></div>
         </nav>
-      )}
     </header>
   );
 }
