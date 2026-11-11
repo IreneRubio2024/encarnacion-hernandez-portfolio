@@ -51,7 +51,7 @@ function Index() {
         <Reveal><h2 className="display-lg mb-16">Obra destacada</h2></Reveal>
         <div className="grid gap-20 md:grid-cols-12 md:gap-x-10">
           {destacadas.map(({ serie, p }, i) => (
-            <Reveal key={serie.slug} className={layout[i]}>
+            <Reveal key={serie.slug} className={layout[i] ?? ""}>
               <Link to="/obra/$serie" params={{ serie: serie.slug }} className="group block">
                 <WorkImage p={p} className="aspect-[4/5]" />
                 <div className="mt-6 flex flex-col gap-3">
