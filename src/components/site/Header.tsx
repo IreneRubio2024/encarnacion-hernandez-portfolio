@@ -54,20 +54,20 @@ export function Header() {
     <header className={`sticky top-0 z-40 border-b transition-[background-color,border-color,backdrop-filter] duration-500 ${floating ? "header-floating border-transparent bg-transparent" : "border-border bg-background/85 backdrop-blur-md"}`}>
       <div className="container-site grid min-h-[76px] grid-cols-[minmax(0,1fr)_auto] items-center gap-4 py-3">
         <Link to="/" aria-label="Encarnación Hernández — Inicio" className="flex min-h-11 min-w-0 items-center gap-3" onClick={() => setOpen(false)}>
-          <img src={logo.url} alt="" className="logo-mark h-8 w-auto shrink-0" />
-          <span className="truncate font-display text-xl">Encarnación Hernández</span>
+          <img src={logo.url} alt="" className="logo-mark h-6 w-auto shrink-0 sm:h-8 lg:h-12" />
+          <span className="min-w-0 font-display text-lg leading-tight sm:text-2xl lg:truncate lg:text-3xl">Encarnación Hernández</span>
         </Link>
-        <nav aria-label="Navegación principal" className="hidden items-center gap-7 lg:flex">
+        <nav aria-label="Navegación principal" className="hidden items-center gap-7 xl:flex">
           {nav.map((n) => (
             <Link key={n.to} to={n.to} className="nav-link" activeOptions={{ exact: n.to === "/" }}>{n.label}</Link>
           ))}
           <ThemeToggle />
         </nav>
-        <Button ref={menuButton} variant="site" className="lg:hidden" onClick={() => setOpen(!open)} aria-label="Menú principal" aria-controls="menu-movil" aria-expanded={open}>
+        <Button ref={menuButton} variant="site" className="xl:hidden" onClick={() => setOpen(!open)} aria-label="Menú principal" aria-controls="menu-movil" aria-expanded={open}>
           {open ? "Cerrar" : "Menú"}
         </Button>
       </div>
-        <nav id="menu-movil" hidden={!open} aria-label="Navegación móvil" className={`container-site flex-col gap-4 border-t border-border py-6 lg:hidden ${open ? "flex" : "hidden"}`}>
+        <nav id="menu-movil" hidden={!open} aria-label="Navegación móvil" className={`container-site flex-col gap-4 border-t border-border py-6 xl:hidden ${open ? "flex" : "hidden"}`}>
           {nav.map((n) => (
             <Link key={n.to} to={n.to} className="flex min-h-11 items-center font-display text-3xl" activeOptions={{ exact: n.to === "/" }}
               activeProps={{ className: "text-primary" }} onClick={() => setOpen(false)}>{n.label}</Link>
