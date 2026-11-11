@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import logo from "@/assets/isotipo.png.asset.json";
 
@@ -28,8 +28,17 @@ function ThemeToggle() {
 
 export function Header() {
   const [open, setOpen] = useState(false);
+  const isHome = useRouterState({ select: (r) => r.location.pathname }) === "/";
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const on = () => setScrolled(window.scrollY > window.innerHeight * 0.85);
+    on();
+    window.addEventListener("scroll", on, { passive: true });
+    return () => window.removeEventListener("scroll", on);
+  }, []);
+  const floating = isHome && !scrolled && !open;
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/70 backdrop-blur-md">
+    <header className={`sticky top-0 z-40 border-b transition-[background-color,border-color,backdrop-filter] duration-500 ${floating ? "header-floating border-transparent bg-transparent" : "border-border bg-background/85 backdrop-blur-md"}`}>
       <div className="container-site grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 py-4">
         <Link to="/" className="flex min-w-0 items-center gap-3" onClick={() => setOpen(false)}>
           <img src={logo.url} alt="Isotipo de Encarnación Hernández" className="logo-mark h-8 w-auto shrink-0" />
