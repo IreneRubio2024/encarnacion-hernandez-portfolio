@@ -1,3 +1,13 @@
+import esc_nueva from "@/assets/nueva.jpg.asset.json";
+import esc_cabeza_amarilla from "@/assets/cabeza-amarilla.jpg.asset.json";
+import esc_mujer_con_laureles from "@/assets/mujer-con-laureles.jpg.asset.json";
+import esc_negroide from "@/assets/negroide.jpg.asset.json";
+import esc_mujer_con_panuelo from "@/assets/mujer-con-panuelo.jpg.asset.json";
+import esc_cabeza_roja from "@/assets/cabeza-roja.jpg.asset.json";
+import esc_etrusca from "@/assets/etrusca.jpg.asset.json";
+import esc_autorretrato_infantil from "@/assets/autorretrato-infantil.jpg.asset.json";
+import esc_oraculo from "@/assets/oraculo.jpg.asset.json";
+import esc_efebo from "@/assets/efebo.jpg.asset.json";
 import esc_primera_escultura from "@/assets/primera-escultura.jpg.asset.json";
 import esc_a_julio_gonzalez from "@/assets/a-julio-gonzalez.jpg.asset.json";
 import esc_torso_femenino from "@/assets/torso-femenino.jpg.asset.json";
@@ -147,6 +157,96 @@ export const series: Serie[] = [
         imagen: esc_naufragio.url,
         material: "Bronce",
         medidas: "39 × 30 × 24 cm",
+      },
+      {
+        id: "nueva",
+        titulo: "Nueva",
+        descripcion: "",
+        alt: "Cabeza de bronce dorado con cabello rugoso, sobre un cuello largo y peana",
+        imagen: esc_nueva.url,
+        material: "Bronce",
+        medidas: "40 × 16 × 20 cm",
+      },
+      {
+        id: "cabeza-amarilla",
+        titulo: "Cabeza amarilla",
+        descripcion: "Museo al Aire Libre de Alcalá de Henares",
+        alt: "Escultura monumental amarilla de cabeza alargada, al aire libre",
+        imagen: esc_cabeza_amarilla.url,
+        material: "Bronce",
+        medidas: "125 × 66 × 25 cm",
+      },
+      {
+        id: "mujer-con-laureles",
+        titulo: "Mujer con laureles",
+        descripcion: "",
+        alt: "Cabeza femenina de bronce, de perfil, con cabello verdoso y una rama de laurel",
+        imagen: esc_mujer_con_laureles.url,
+        material: "Bronce",
+        medidas: "40 × 28 × 26 cm",
+      },
+      {
+        id: "negroide",
+        titulo: "Negroide",
+        descripcion: "",
+        alt: "Cabeza de bronce oscuro de cabello rizado sobre peana",
+        imagen: esc_negroide.url,
+        material: "Bronce",
+        medidas: "23 × 12 × 13 cm",
+      },
+      {
+        id: "mujer-con-panuelo",
+        titulo: "Mujer con pañuelo",
+        descripcion: "",
+        alt: "Cabeza femenina de bronce, de perfil, con un pañuelo de superficie rugosa",
+        imagen: esc_mujer_con_panuelo.url,
+        material: "Bronce",
+        medidas: "13 × 8 × 10 cm",
+      },
+      {
+        id: "cabeza-roja",
+        titulo: "Cabeza roja",
+        descripcion: "",
+        alt: "Cabeza femenina de bronce con pátina rojiza, de frente",
+        imagen: esc_cabeza_roja.url,
+        material: "Bronce",
+        medidas: "30 × 20 × 28 cm",
+      },
+      {
+        id: "etrusca",
+        titulo: "Etrusca",
+        descripcion: "",
+        alt: "Cabeza de bronce con pátina dorada y perfil alargado, sobre un pedestal",
+        imagen: esc_etrusca.url,
+        material: "Bronce",
+        medidas: "24 × 10 × 12 cm",
+      },
+      {
+        id: "autorretrato-infantil",
+        titulo: "Autorretrato infantil",
+        descripcion: "",
+        alt: "Busto infantil de bronce oscuro de pelo rizado",
+        imagen: esc_autorretrato_infantil.url,
+        material: "Bronce",
+        medidas: "18 × 13 × 13 cm",
+      },
+      {
+        id: "oraculo",
+        titulo: "Oráculo",
+        descripcion: "",
+        alt: "Cabeza femenina de bronce sobre un cuello largo y peana clara",
+        imagen: esc_oraculo.url,
+        material: "Bronce",
+        medidas: "31 × 23 × 18 cm",
+      },
+      {
+        id: "efebo",
+        titulo: "Efebo",
+        descripcion: "",
+        alt: "Cabeza masculina de bronce de superficie granulada sobre pedestal oscuro",
+        imagen: esc_efebo.url,
+        material: "Bronce",
+        medidas: "35 × 20 × 20 cm",
       },
     ],
   },
