@@ -31,7 +31,7 @@ export function Header() {
     return () => document.removeEventListener("keydown", escape);
   }, [open]);
   return (
-    <header className="bg-background">
+    <header className="sticky top-0 z-40 bg-background">
       <div className="mx-auto flex max-w-[80rem] items-center justify-between gap-6 px-5 py-5 md:px-16 md:py-8">
         <Link to="/" aria-label="Encarnación Hernández – Inicio" className="flex min-w-0 items-center gap-4" onClick={() => setOpen(false)}>
           <img src={logo.url} alt="" className="intro h-[52px] w-auto shrink-0" />
