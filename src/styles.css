@@ -173,6 +173,8 @@
 @layer base {
   :focus-visible { outline: 2px solid var(--color-primary); outline-offset: 4px; }
   button:focus { outline-color: var(--color-primary); }
+  :focus:not(:focus-visible) { outline: none; }
+  main:focus { outline: none; }
 }
 @keyframes intro-fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @utility intro { animation: intro-fade 900ms ease-out both; }

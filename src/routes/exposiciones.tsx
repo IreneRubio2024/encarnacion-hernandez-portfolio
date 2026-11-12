@@ -43,7 +43,7 @@ function Exposiciones() {
   const opener = useRef<HTMLButtonElement | null>(null);
   return (
     <div className="container-site">
-      <h1 className="mb-12 text-base text-muted-foreground">exposiciones</h1>
+      <h1 className="sr-only">exposiciones</h1>
 
       <section aria-labelledby="destacada" className="grid gap-10 md:grid-cols-12">
         <Reveal className="md:col-span-6">

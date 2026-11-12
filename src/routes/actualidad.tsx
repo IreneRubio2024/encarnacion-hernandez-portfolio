@@ -19,7 +19,7 @@ export const Route = createFileRoute("/actualidad")({
 function Actualidad() {
   return (
     <div className="container-site">
-      <h1 className="mb-12 text-base text-muted-foreground">actualidad</h1>
+      <h1 className="sr-only">actualidad</h1>
       <Reveal>
         <ul className="max-w-4xl">
           {actualidad.map((n, i) => (

@@ -31,8 +31,7 @@ function SeriePage() {
   if (!serie) return null;
   return (
     <>
-      <h2 className="display-lg mb-3">{serie.nombre}</h2>
-      <p className="mb-12 max-w-xl text-muted-foreground">{serie.intro}</p>
+      <h1 className="sr-only">{serie.nombre}</h1>
       <MasonryGallery tone={serie.slug === "joyas-de-autor" ? "dark" : "light"} items={serie.piezas.map((pieza) => ({ pieza, serie: serie.nombre }))} />
     </>
   );

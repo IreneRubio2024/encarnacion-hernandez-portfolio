@@ -1,4 +1,4 @@
-import { createFileRoute, Link, Outlet } from "@tanstack/react-router";
+import { createFileRoute, Link, Outlet, useMatchRoute } from "@tanstack/react-router";
 import { series } from "@/data/obra";
 
 export const Route = createFileRoute("/obra")({
@@ -16,14 +16,15 @@ export const Route = createFileRoute("/obra")({
 });
 
 function ObraLayout() {
+  const enSerie = !!useMatchRoute()({ to: "/obra/$serie", fuzzy: true });
   return (
     <div className="container-site">
-      <h1 className="mb-6 text-base text-muted-foreground">obra</h1>
-      <nav aria-label="Series de obra" className="mb-10 flex flex-wrap gap-x-6">
+      {!enSerie && <h1 className="sr-only">obra</h1>}
+      {enSerie && <nav aria-label="Series de obra" className="mb-10 flex flex-wrap gap-x-6">
         {series.map((s) => (
           <Link key={s.slug} to="/obra/$serie" params={{ serie: s.slug }} className="nav-link">{s.nombre}</Link>
         ))}
-      </nav>
+      </nav>}
       <Outlet />
     </div>
   );

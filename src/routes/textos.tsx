@@ -21,7 +21,7 @@ function Textos() {
   const [open, setOpen] = useState(false);
   return (
     <div className="container-site">
-      <h1 className="mb-12 text-base text-muted-foreground">textos</h1>
+      <h1 className="sr-only">textos</h1>
       <Reveal>
         <blockquote className="max-w-4xl text-[2rem] font-light leading-tight md:text-[48px]">«Es en la escultura donde su voluntad se afirma.»</blockquote>
         <p className="mt-8">{textoPalencia.autora}</p>
