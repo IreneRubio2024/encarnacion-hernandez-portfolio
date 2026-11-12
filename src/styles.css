@@ -190,3 +190,18 @@
 .brand-name { text-transform: uppercase !important; font-size: 20px; @media (min-width: 1280px) { font-size: 24px; } font-weight: 600; letter-spacing: .06em; white-space: nowrap; }
 button, input, textarea { text-transform: inherit; }
 header .nav-link { font-size: 15px; @media (min-width: 1280px) { font-size: 18px; } white-space: nowrap; font-weight: 600; letter-spacing: 0; }
+
+.home-scroll { padding-inline: 20px; }
+.home-section { width: 100%; max-width: 1120px; margin-inline: auto; text-align: center; }
+.home-section + .home-section { margin-top: 96px; }
+.home-statement { font-size: 36px; line-height: 1.2; font-weight: 600; }
+.home-quote { font-size: 26px; line-height: 1.35; font-weight: 600; }
+@media (min-width: 768px) {
+  .home-scroll { padding-inline: 64px; }
+  .home-section + .home-section { margin-top: 160px; }
+  .home-statement { font-size: 60px; }
+  .home-quote { font-size: 38px; }
+}
+@media (min-width: 1280px) {
+  .home-quote { white-space: nowrap; }
+}

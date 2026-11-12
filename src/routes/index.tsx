@@ -4,8 +4,8 @@ import { series } from "@/data/obra";
 import { actualidad } from "@/data/actualidad";
 import { textoPalencia } from "@/data/textos";
 import nunez from "@/assets/a-nunez-sole.png.asset.json";
-import sala from "@/assets/vista-sala-01.jpg.asset.json";
-import horno from "@/assets/abriendo-el-horno.jpg.asset.json";
+import cartel from "@/assets/exposicion-las-rozas-cartel.jpg.asset.json";
+import retrato from "@/assets/retrato.jpg.asset.json";
 import { Reveal } from "@/components/site/Reveal";
 
 export const Route = createFileRoute("/")({
@@ -22,8 +22,8 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const SECTION = "container-site mx-auto pt-24 md:pt-40";
-const CTA = "nav-link mt-10 inline-block text-lg font-semibold";
+const SECTION = "home-section";
+const CTA = "nav-link mt-8 text-xl font-semibold";
 
 function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
@@ -37,20 +37,20 @@ function Section({ id, title, children }: { id: string; title: string; children:
 function Index() {
   const cita = "Es en la escultura donde su voluntad se afirma.";
   return (
-    <div className="pb-24 md:pb-40">
+    <div className="home-scroll">
       <h1 className="sr-only">Encarnación Hernández</h1>
-      <div className="container-site mx-auto flex flex-col items-center pt-4">
+      <div className="home-section flex flex-col items-center pt-4">
         <Link to="/obra/$serie" params={{ serie: "escultura" }} aria-label="A Núñez Solé" className="intro block">
           <img src={nunez.url} alt="A Núñez Solé, cabeza de bronce sobre peana" className="h-[min(600px,55vh)] w-auto object-contain" />
         </Link>
         <span aria-hidden="true" className="intro mt-10 text-xl text-muted-foreground" style={{ animationDelay: "400ms" }}>↓</span>
       </div>
 
-      <section aria-label="Lema" className="container-site mx-auto py-24 text-center md:py-40">
-        <Reveal><p className="text-2xl font-semibold md:text-[32px]">clásica modernidad</p></Reveal>
+      <section aria-label="Lema" className={SECTION}>
+        <Reveal><p className="home-statement">la clásica modernidad<br />de encarnación hernández</p></Reveal>
       </section>
 
-      <section aria-labelledby="h-obra" className="container-site mx-auto">
+      <section aria-labelledby="h-obra" className={SECTION}>
         <h2 id="h-obra" className="sr-only">obra</h2>
         <ul className="grid grid-cols-1 gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-4">
           {series.map((s, i) => {
@@ -59,10 +59,10 @@ function Index() {
               <li key={s.slug}>
                 <Reveal delay={i * 120}>
                   <Link to="/obra/$serie" params={{ serie: s.slug }} className="group block">
-                    <span className="flex aspect-[4/5] items-center justify-center bg-background">
-                      {p?.imagen && <img src={p.imagen} alt={p.alt ?? p.titulo} loading="lazy" className="h-full w-full object-contain transition-opacity duration-300 ease-out group-hover:opacity-80" />}
+                    <span className="block aspect-[4/5] overflow-hidden">
+                      {p?.imagen && <img src={p.imagen} alt={p.alt ?? p.titulo} loading="lazy" className="h-full w-full object-cover transition-opacity duration-300 ease-out group-hover:opacity-80" />}
                     </span>
-                    <span className="mt-4 block text-center text-lg font-semibold group-hover:underline">{s.nombre.toLowerCase()}</span>
+                    <span className="mt-4 block text-center text-xl font-semibold group-hover:underline">{s.nombre.toLowerCase()}</span>
                   </Link>
                 </Reveal>
               </li>
@@ -72,19 +72,19 @@ function Index() {
       </section>
 
       <Section id="h-textos" title="textos">
-        <div className="mx-auto max-w-3xl text-center">
-          <blockquote className="text-2xl font-semibold leading-snug md:text-4xl">«{cita}»</blockquote>
+        <div className="mx-auto max-w-[960px]">
+          <blockquote className="home-quote">«{cita}»</blockquote>
           <p className="mt-6 text-sm text-muted-foreground">{textoPalencia.autora.toLowerCase()}</p>
           <Link to="/textos" className={CTA}>leer textos →</Link>
         </div>
       </Section>
 
       <Section id="h-actualidad" title="actualidad">
-        <div className="mx-auto max-w-3xl">
-          <ul>
+        <div>
+          <ul className="space-y-4 text-xl">
             {actualidad.slice(0, 2).map((a) => (
-              <li key={a.titulo} className="grid gap-1 py-5 sm:grid-cols-[10rem_1fr] sm:gap-8">
-                <span className="text-muted-foreground">{a.fecha}</span>
+              <li key={a.titulo}>
+                <span className="text-muted-foreground">{a.fecha}</span>{" · "}
                 <span className="font-semibold">{a.titulo}</span>
               </li>
             ))}
@@ -94,22 +94,18 @@ function Index() {
       </Section>
 
       <Section id="h-expo" title="exposiciones">
-        <figure className="mx-auto max-w-3xl">
-          <span className="flex aspect-[4/3] items-center justify-center bg-background">
-            <img src={sala.url} alt="Vista de sala de una exposición de Encarnación Hernández con esculturas y pinturas" loading="lazy" className="h-full w-full object-contain" />
-          </span>
-          <figcaption className="mt-4 text-sm text-muted-foreground">vista de sala</figcaption>
+        <figure>
+          <img src={cartel.url} alt="Cartel de la exposición «Esculturas y pinturas» en Las Rozas" loading="lazy" className="mx-auto h-auto w-full max-w-[560px]" />
+          <figcaption className="mt-4 text-sm text-muted-foreground">sala maruja mallo · las rozas (madrid) · 2023</figcaption>
         </figure>
-        <div className="mx-auto max-w-3xl"><Link to="/exposiciones" className={CTA}>ver exposiciones →</Link></div>
+        <Link to="/exposiciones" className={CTA}>ver exposiciones →</Link>
       </Section>
 
       <Section id="h-artista" title="la artista">
-        <div className="grid items-center gap-10 md:grid-cols-2 md:gap-16">
-          <span className="flex aspect-[4/5] items-center justify-center bg-background">
-            <img src={horno.url} alt="Abriendo el horno de fundición a la cera perdida" loading="lazy" className="h-full w-full object-contain" />
-          </span>
-          <div className="leading-relaxed">
-            <p className="font-medium">Nacida en Casillas de Flores (Salamanca), se licenció en Escultura en 1977 por la Facultad de Bellas Artes de San Fernando de Madrid. Trabaja el bronce mediante la fundición a la cera perdida, el barro y la piedra.</p>
+        <div>
+          <img src={retrato.url} alt="Encarnación Hernández trabajando en un relieve clásico durante su formación en Madrid" loading="lazy" className="mx-auto h-auto w-full max-w-[360px] grayscale" />
+          <div className="mx-auto mt-8 max-w-[640px] text-xl leading-relaxed">
+            <p className="font-medium lowercase">Nacida en Casillas de Flores (Salamanca), se licenció en Escultura en 1977 por la Facultad de Bellas Artes de San Fernando de Madrid. Trabaja el bronce mediante la fundición a la cera perdida, el barro y la piedra.</p>
             <Link to="/la-artista" className={CTA}>conocer a la artista →</Link>
           </div>
         </div>
@@ -117,7 +113,7 @@ function Index() {
 
       <Section id="h-contacto" title="contacto">
         <div className="text-center">
-          <a href="mailto:ehrozas@gmail.com" className="nav-link break-all text-2xl font-semibold md:text-3xl">ehrozas@gmail.com</a>
+          <a href="mailto:ehrozas@gmail.com" className="nav-link break-all text-xl font-semibold">ehrozas@gmail.com</a>
         </div>
       </Section>
     </div>
