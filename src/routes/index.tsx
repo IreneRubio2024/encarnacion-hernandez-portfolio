@@ -4,6 +4,7 @@ import { series } from "@/data/obra";
 import { actualidad } from "@/data/actualidad";
 import { textoPalencia } from "@/data/textos";
 import nunez from "@/assets/a-nunez-sole.png.asset.json";
+import nunezOscuro from "@/assets/a-nunez-sole-sin-fondo.png.asset.json";
 import cartel from "@/assets/exposicion-las-rozas-cartel.jpg.asset.json";
 import malagaCartel from "@/assets/exposicion-vuelvo-a-malaga-cartel.jpg.asset.json";
 import mitosCartel from "@/assets/exposicion-mitos-cartel.jpg.asset.json";
@@ -48,7 +49,8 @@ function Index() {
       <h1 className="sr-only">Encarnación Hernández</h1>
       <div className="home-section flex flex-col items-center pt-4">
         <Link to="/obra/$serie" params={{ serie: "escultura" }} aria-label="A Núñez Solé" className="intro block">
-          <img src={nunez.url} alt="A Núñez Solé, cabeza de bronce sobre peana" className="h-[min(600px,55vh)] w-auto object-contain" />
+          <img src={nunez.url} alt="A Núñez Solé, cabeza de bronce sobre peana" className="dark:hidden h-[min(600px,55vh)] w-auto object-contain" />
+          <img src={nunezOscuro.url} alt="A Núñez Solé, cabeza de bronce sobre peana" className="hidden h-[min(600px,55vh)] w-auto object-contain dark:block" />
         </Link>
         <span aria-hidden="true" className="intro mt-10 text-xl text-muted-foreground" style={{ animationDelay: "400ms" }}>↓</span>
       </div>
