@@ -1,4 +1,6 @@
 # Accessibility and motion
+- [x] Center the text-only featured exhibition and reduce its title and description.
+- [ ] Replace the Mitos poster wherever used — waiting for exposicion-mitos-cuadrado.jpg, absent from the attachments.
 - [x] Match the scrolling home page to the supplied references and verify desktop, mobile, links and reduced motion.
 - [x] Improve landmarks, headings, skip navigation, artwork alternatives and keyboard controls.
 - [x] Verify contrast and focus visibility in both themes.

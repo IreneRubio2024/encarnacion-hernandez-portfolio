@@ -39,17 +39,12 @@ function Exposiciones() {
     <div className="container-site">
       <h1 className="sr-only">exposiciones</h1>
 
-      <section aria-labelledby="destacada" className="grid gap-10 md:grid-cols-12">
-        <Reveal className="md:col-span-6">
-          <div role="img" aria-label="Foto de la exposición pendiente" className="placeholder-box aspect-[4/3]">
-            <span>Foto de la exposición pendiente</span>
-          </div>
-        </Reveal>
-        <Reveal className="md:col-span-6" delay={150}>
+      <section aria-labelledby="destacada" className="mx-auto max-w-[760px] text-center">
+        <Reveal>
           <h2 id="destacada" className="eyebrow mb-3">Exposición destacada</h2>
-          <p className="display-lg mb-2">Exposición retrospectiva en el Rectorado de la Universidad de Málaga</p>
+          <p className="mb-2 text-[32px] font-semibold leading-[1.15] md:text-[36px]">Exposición retrospectiva en el Rectorado<br className="hidden md:block" /> de la Universidad de Málaga</p>
           <p className="mb-6 text-muted-foreground">julio de 2008</p>
-          <p className="leading-relaxed">Exposición individual retrospectiva con pintura, escultura en bronce y vidrio, y joyas de autor en plata. Un hito en su trayectoria artística.</p>
+          <p className="leading-relaxed">exposición individual retrospectiva con pintura, escultura en bronce y vidrio, y joyas de autor en plata.</p>
           <blockquote className="mt-6">
             <p className="signature text-2xl italic tracking-normal">«La artista nos ofrece la posibilidad de pensar al sujeto desde diversos ángulos»</p>
             <footer className="mt-3 text-sm text-muted-foreground">El Punto de las Artes, agosto de 2008</footer>
