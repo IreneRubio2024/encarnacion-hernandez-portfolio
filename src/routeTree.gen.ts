@@ -10,10 +10,12 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ActualidadRouteImport } from './routes/actualidad'
 import { Route as ContactoRouteImport } from './routes/contacto'
 import { Route as ExposicionesRouteImport } from './routes/exposiciones'
 import { Route as LaArtistaRouteImport } from './routes/la-artista'
 import { Route as ObraRouteImport } from './routes/obra'
+import { Route as TextosRouteImport } from './routes/textos'
 import { Route as TrayectoriaRouteImport } from './routes/trayectoria'
 import { Route as ObraIndexRouteImport } from './routes/obra.index'
 import { Route as ObraSerieRouteImport } from './routes/obra.$serie'
@@ -21,6 +23,11 @@ import { Route as ObraSerieRouteImport } from './routes/obra.$serie'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ActualidadRoute = ActualidadRouteImport.update({
+  id: '/actualidad',
+  path: '/actualidad',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactoRoute = ContactoRouteImport.update({
@@ -43,6 +50,11 @@ const ObraRoute = ObraRouteImport.update({
   path: '/obra',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TextosRoute = TextosRouteImport.update({
+  id: '/textos',
+  path: '/textos',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TrayectoriaRoute = TrayectoriaRouteImport.update({
   id: '/trayectoria',
   path: '/trayectoria',
@@ -61,19 +73,23 @@ const ObraSerieRoute = ObraSerieRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/actualidad': typeof ActualidadRoute
   '/contacto': typeof ContactoRoute
   '/exposiciones': typeof ExposicionesRoute
   '/la-artista': typeof LaArtistaRoute
   '/obra': typeof ObraRouteWithChildren
+  '/textos': typeof TextosRoute
   '/trayectoria': typeof TrayectoriaRoute
   '/obra/$serie': typeof ObraSerieRoute
   '/obra/': typeof ObraIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/actualidad': typeof ActualidadRoute
   '/contacto': typeof ContactoRoute
   '/exposiciones': typeof ExposicionesRoute
   '/la-artista': typeof LaArtistaRoute
+  '/textos': typeof TextosRoute
   '/trayectoria': typeof TrayectoriaRoute
   '/obra/$serie': typeof ObraSerieRoute
   '/obra': typeof ObraIndexRoute
@@ -81,10 +97,12 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/actualidad': typeof ActualidadRoute
   '/contacto': typeof ContactoRoute
   '/exposiciones': typeof ExposicionesRoute
   '/la-artista': typeof LaArtistaRoute
   '/obra': typeof ObraRouteWithChildren
+  '/textos': typeof TextosRoute
   '/trayectoria': typeof TrayectoriaRoute
   '/obra/$serie': typeof ObraSerieRoute
   '/obra/': typeof ObraIndexRoute
@@ -93,29 +111,35 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/actualidad'
     | '/contacto'
     | '/exposiciones'
     | '/la-artista'
     | '/obra'
+    | '/textos'
     | '/trayectoria'
     | '/obra/$serie'
     | '/obra/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/actualidad'
     | '/contacto'
     | '/exposiciones'
     | '/la-artista'
+    | '/textos'
     | '/trayectoria'
     | '/obra/$serie'
     | '/obra'
   id:
     | '__root__'
     | '/'
+    | '/actualidad'
     | '/contacto'
     | '/exposiciones'
     | '/la-artista'
     | '/obra'
+    | '/textos'
     | '/trayectoria'
     | '/obra/$serie'
     | '/obra/'
@@ -123,10 +147,12 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ActualidadRoute: typeof ActualidadRoute
   ContactoRoute: typeof ContactoRoute
   ExposicionesRoute: typeof ExposicionesRoute
   LaArtistaRoute: typeof LaArtistaRoute
   ObraRoute: typeof ObraRouteWithChildren
+  TextosRoute: typeof TextosRoute
   TrayectoriaRoute: typeof TrayectoriaRoute
 }
 
@@ -137,6 +163,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/actualidad': {
+      id: '/actualidad'
+      path: '/actualidad'
+      fullPath: '/actualidad'
+      preLoaderRoute: typeof ActualidadRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contacto': {
@@ -165,6 +198,13 @@ declare module '@tanstack/react-router' {
       path: '/obra'
       fullPath: '/obra'
       preLoaderRoute: typeof ObraRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/textos': {
+      id: '/textos'
+      path: '/textos'
+      fullPath: '/textos'
+      preLoaderRoute: typeof TextosRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/trayectoria': {
@@ -205,10 +245,12 @@ const ObraRouteWithChildren = ObraRoute._addFileChildren(ObraRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ActualidadRoute: ActualidadRoute,
   ContactoRoute: ContactoRoute,
   ExposicionesRoute: ExposicionesRoute,
   LaArtistaRoute: LaArtistaRoute,
   ObraRoute: ObraRouteWithChildren,
+  TextosRoute: TextosRoute,
   TrayectoriaRoute: TrayectoriaRoute,
 }
 export const routeTree = rootRouteImport

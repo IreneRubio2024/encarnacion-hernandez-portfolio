@@ -6,6 +6,8 @@ import { series } from "@/data/obra";
 
 const nav = [
   { to: "/exposiciones", label: "Exposiciones" },
+  { to: "/textos", label: "Textos" },
+  { to: "/actualidad", label: "Actualidad" },
   { to: "/la-artista", label: "La artista" },
   { to: "/trayectoria", label: "Trayectoria" },
   { to: "/contacto", label: "Contacto" },
