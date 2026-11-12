@@ -27,7 +27,7 @@ export const ui = {
     h1: "Encarnación Hernández", heroLabel: "A Núñez Solé", heroAlt: "A Núñez Solé, cabeza de bronce sobre peana",
     lema: "Lema", statement: ["la clásica modernidad", "de encarnación hernández"],
     obra: "obra", textos: "textos", actualidad: "actualidad", expo: "exposiciones", artista: "la artista",
-    cita: "Es en la escultura donde su voluntad se afirma.",
+    cita: "Es en la escultura donde su voluntad se afirma.", citaOriginal: "",
     leerTextos: "leer textos →", verActualidad: "ver toda la actualidad →", verExpos: "ver exposiciones →", conocer: "conocer a la artista →",
     cartelAlt: (t: string) => `Cartel de la exposición «${t}»`,
     carteles: [
@@ -71,7 +71,7 @@ export const ui = {
   },
   textos: {
     h1: "textos", palenciaCargo: "presidenta de la Real Academia de Bellas Artes de San Telmo, Málaga · texto para la exposición de Palencia, 2025",
-    abrir: "leer texto completo", cerrar: "cerrar texto", original: "",
+    abrir: "leer texto completo", cerrar: "cerrar texto", original: "", traduccion: "", leerTraduccion: "", cerrarTraduccion: "",
   },
   actualidad: { h1: "actualidad" },
   artista: {

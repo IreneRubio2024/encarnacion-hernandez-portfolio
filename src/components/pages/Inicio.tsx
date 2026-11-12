@@ -96,9 +96,10 @@ export function Inicio() {
 
       <Section id="h-textos" title={t.textos}>
         <div className="mx-auto max-w-[960px]">
-          <blockquote className="home-quote" lang="es">
+          <blockquote className="home-quote" lang={t.citaOriginal ? "en" : "es"}>
             «{t.cita}»
           </blockquote>
+          {t.citaOriginal && <p lang="es" className="mt-4 text-sm text-muted-foreground">{t.citaOriginal}</p>}
           <p className="mt-6 text-sm text-muted-foreground">{textoPalencia.autora.toLowerCase()}</p>
           <Link to={r.textos} className={CTA}>
             {t.leerTextos}

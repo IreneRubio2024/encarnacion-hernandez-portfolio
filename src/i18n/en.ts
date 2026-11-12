@@ -1,6 +1,6 @@
 // English texts. Everything visitors read in English is here, so it can be reviewed in one place.
 // Not translated on purpose: artwork titles, names of venues, institutions and exhibitions,
-// and the critical texts and poems on the Textos page (kept in their original Spanish).
+// The critical texts and poems keep their Spanish originals; their English translations live in ./textos.en.ts.
 import type { Ui } from "./es";
 import type { SeccionTrayectoria } from "@/data/trayectoria";
 
@@ -27,7 +27,7 @@ export const ui: Ui = {
     h1: "Encarnación Hernández", heroLabel: "A Núñez Solé", heroAlt: "A Núñez Solé, bronze head on a plinth",
     lema: "Motto", statement: ["the classical modernity", "of encarnación hernández"],
     obra: "work", textos: "texts", actualidad: "news", expo: "exhibitions", artista: "the artist",
-    cita: "Es en la escultura donde su voluntad se afirma.",
+    cita: "It is in sculpture that her will asserts itself.", citaOriginal: "«Es en la escultura donde su voluntad se afirma.»",
     leerTextos: "read texts →", verActualidad: "see all news →", verExpos: "see exhibitions →", conocer: "meet the artist →",
     cartelAlt: (t: string) => `Poster for the exhibition «${t}»`,
     carteles: [
@@ -71,7 +71,7 @@ export const ui: Ui = {
   },
   textos: {
     h1: "texts", palenciaCargo: "president of the Real Academia de Bellas Artes de San Telmo, Málaga · text for the Palencia exhibition, 2025",
-    abrir: "read full text", cerrar: "close text", original: "original text in Spanish",
+    abrir: "read full text", cerrar: "close text", original: "original text in Spanish", traduccion: "English translation", leerTraduccion: "read English translation", cerrarTraduccion: "hide English translation",
   },
   actualidad: { h1: "news" },
   artista: {
