@@ -137,11 +137,12 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
-    -webkit-font-smoothing: antialiased; font-weight: 600; text-transform: lowercase;
+    -webkit-font-smoothing: antialiased; font-weight: 400; text-transform: lowercase;
+    letter-spacing: .01em; line-height: 1.6;
     transition: background-color .4s, color .4s;
   }
   h1, h2, h3 { font-family: var(--font-sans); font-weight: 600; letter-spacing: 0; }
-  p { font-weight: 500; }
+  p { font-weight: 400; }
   article, article p, article h2 { text-transform: none; }
   blockquote, blockquote p { text-transform: none; font-weight: 600; }
   * { box-shadow: none !important; }
@@ -150,12 +151,12 @@
 
 @utility container-site { width: 100%; margin-inline: auto; max-width: 80rem; padding-inline: 1.25rem; @media (min-width: 768px) { padding-inline: 4rem; } }
 @utility logo-mark { filter: var(--logo-filter); }
-@utility eyebrow { font-size: .875rem; color: var(--color-muted-foreground); font-weight: 400; }
+@utility eyebrow { font-size: 1rem; color: var(--color-muted-foreground); font-weight: 400; letter-spacing: .01em; line-height: 1.6; }
 @utility display-xl { font-family: var(--font-serif); font-weight: 600; line-height: 1.05; font-size: 2.75rem; @media (min-width: 768px) { font-size: 4rem; } }
 @utility display-lg { font-family: var(--font-serif); font-weight: 600; line-height: 1.15; font-size: 2rem; @media (min-width: 768px) { font-size: 3rem; } }
 @utility signature { font-family: var(--font-serif); font-weight: 600; letter-spacing: 0; }
 @utility nav-link {
-  display: inline-flex; align-items: center; min-height: 44px; color: var(--color-foreground); text-decoration: none; text-underline-offset: 4px; transition: color 300ms ease-out;
+  display: inline-flex; align-items: center; min-height: 44px; color: var(--color-foreground); font-weight: 600; letter-spacing: 0; text-decoration: none; text-underline-offset: 4px; transition: color 300ms ease-out;
   &:hover, &:focus-visible { color: var(--color-primary); text-decoration: underline; }
   &[data-status="active"] { text-decoration: underline; text-decoration-thickness: 1px; }
 }
@@ -204,4 +205,21 @@ header .nav-link { font-size: 15px; @media (min-width: 1280px) { font-size: 18px
 }
 @media (min-width: 1280px) {
   .home-quote { white-space: nowrap; }
+}
+
+/* Reading roles take precedence over inherited interface weights. */
+main :is(.text-xs, .text-sm, .text-\[15px\]), footer .text-sm {
+  font-size: 16px; font-weight: 400; letter-spacing: .01em; line-height: 1.6;
+}
+main :is(.text-lg, .text-xl, .text-\[17px\]), main :is(.text-lg, .text-xl, .text-\[17px\]) p {
+  font-weight: 500;
+}
+main .text-muted-foreground, main :is(figcaption, time, dl), footer, footer .nav-link {
+  font-weight: 400; letter-spacing: .01em; line-height: 1.6;
+}
+main :is(article p, .reading-text, .reading-text p) {
+  font-weight: 400; letter-spacing: .01em; line-height: 1.6;
+}
+main :is(h1, h2, h3, h4, blockquote, blockquote p, .signature, .display-lg, .display-xl, .home-statement, .home-quote, .nav-link, .font-semibold) {
+  font-weight: 600; letter-spacing: 0;
 }

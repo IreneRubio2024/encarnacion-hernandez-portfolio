@@ -1,4 +1,5 @@
 # Accessibility and motion
+- [x] Load three Chillax weights and distinguish display, medium and reading text without restructuring pages.
 - [x] Replace only the home exhibition section with three equal square frames, captions and centered link.
 - [ ] Use the supplied square home posters — waiting for exposicion-vuelvo-a-malaga-cuadrado.jpg and exposicion-mitos-cuadrado.jpg; only a reference screenshot was attached.
 - [x] Restore the original featured exhibition placeholder, title size, layout and full description.

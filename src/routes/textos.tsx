@@ -29,7 +29,7 @@ function Textos() {
         <button type="button" className="btn-ghost-sm mt-6 cursor-pointer" aria-expanded={open} aria-controls="texto-completo" onClick={() => setOpen(!open)}>
           {open ? "cerrar texto" : "leer texto completo"}
         </button>
-        <article id="texto-completo" hidden={!open} className="mt-10 max-w-[720px] text-[17px] font-medium leading-relaxed">
+        <article id="texto-completo" hidden={!open} className="reading-text mt-10 max-w-[720px] text-[17px] leading-relaxed">
           <h2 className="mb-6 text-2xl">{textoPalencia.titulo}</h2>
           {textoPalencia.parrafos.map((p, i) => <p key={i} className="mb-5">{p}</p>)}
           <p className="mt-8">{textoPalencia.autora}</p>
@@ -51,7 +51,7 @@ function Entrada({ t, id }: { t: TextoCritico; id: string }) {
       <button type="button" className="btn-ghost-sm mt-6 cursor-pointer" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}>
         {open ? "cerrar texto" : "leer texto completo"}
       </button>
-      <article id={id} hidden={!open} className="mt-10 max-w-[720px] text-[17px] font-medium leading-relaxed">
+      <article id={id} hidden={!open} className="reading-text mt-10 max-w-[720px] text-[17px] leading-relaxed">
         <h2 className="mb-6 text-2xl">{t.titulo}</h2>
         {t.parrafos.map((p, i) => <p key={i} className={t.poema ? "mb-5 whitespace-pre-line" : "mb-5"}>{p}</p>)}
         <p className="mt-8">{t.autor}</p>
