@@ -85,6 +85,10 @@ import esc_jano from "@/assets/jano.jpg.asset.json";
 import esc_mujer_jirafa from "@/assets/mujer-jirafa.jpg.asset.json";
 import esc_naufragio from "@/assets/naufragio.jpg.asset.json";
 import baco from "@/assets/baco.jpg.asset.json";
+import esc_al_andalus from "@/assets/al-andalus.jpg.asset.json";
+import esc_cabeza_clasica from "@/assets/cabeza-clasica.jpg.asset.json";
+import esc_desde_uppsala from "@/assets/desde-uppsala.jpg.asset.json";
+import esc_polifemo from "@/assets/polifemo.jpg.asset.json";
 import pulsera from "@/assets/pulsera-2.jpg.asset.json";
 import copa from "@/assets/la-copa-de-baco.jpg.asset.json";
 import gra_confinamiento_4 from "@/assets/confinamiento-4-horizontal.jpg.asset.json";
@@ -472,6 +476,34 @@ export const series: Serie[] = [
         imagen: esc_zeus.url,
         material: "Bronce",
         medidas: "14 × 12 × 4 cm",
+      },
+      {
+        id: "al-andalus",
+        titulo: "Al-Ándalus",
+        descripcion: "",
+        alt: "Cabeza femenina de bronce de rostro sereno junto a una rama de bronce con frutos abiertos",
+        imagen: esc_al_andalus.url,
+      },
+      {
+        id: "cabeza-clasica",
+        titulo: "Cabeza clásica",
+        descripcion: "",
+        alt: "Cabeza femenina de bronce de perfil, con el cabello recogido, sobre un muro blanco",
+        imagen: esc_cabeza_clasica.url,
+      },
+      {
+        id: "desde-uppsala",
+        titulo: "Desde Uppsala",
+        descripcion: "",
+        alt: "Cabeza femenina de bronce de pátina verde, de perfil, con diadema, sobre peana de madera",
+        imagen: esc_desde_uppsala.url,
+      },
+      {
+        id: "polifemo",
+        titulo: "Polifemo",
+        descripcion: "",
+        alt: "Cabeza masculina de perfil y cuello alargado, de superficie rugosa pintada de azul",
+        imagen: esc_polifemo.url,
       },
     ],
   },
