@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import retrato from "@/assets/retrato.jpg.asset.json";
+import estudio from "@/assets/taller-estudio-2008.jpg.asset.json";
 import horno from "@/assets/abriendo-el-horno.jpg.asset.json";
 import acabado from "@/assets/acabado.jpg.asset.json";
 import molde from "@/assets/rompiendo-el-molde.jpg.asset.json";
@@ -51,6 +52,7 @@ function Artista() {
       <Reveal>
         <h2 id="taller" className="display-lg mb-3">El taller</h2>
         <p className="mb-10 max-w-2xl">Abrir el horno. Acabar la pieza fundida. Romper el molde: el único momento en que se ve si ha salido.</p>
+        <img src={estudio.url} alt="Encarnación Hernández trabajando en una cabeza de escayola en su estudio, 2008" loading="lazy" className="mx-auto mb-10 h-auto w-full max-w-[495px]" />
       </Reveal>
       <div className="grid gap-10 sm:grid-cols-3">
         {taller.map((t, i) => (

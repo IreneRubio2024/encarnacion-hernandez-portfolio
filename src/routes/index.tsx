@@ -8,7 +8,7 @@ import nunezOscuro from "@/assets/a-nunez-sole-sin-fondo.png.asset.json";
 import cartel from "@/assets/exposicion-las-rozas-cartel.jpg.asset.json";
 import malagaCartel from "@/assets/exposicion-vuelvo-a-malaga-cartel.jpg.asset.json";
 import mitosCartel from "@/assets/exposicion-mitos-cartel.jpg.asset.json";
-import retrato from "@/assets/retrato.jpg.asset.json";
+import estudio from "@/assets/taller-estudio-2008.jpg.asset.json";
 import { Reveal } from "@/components/site/Reveal";
 
 export const Route = createFileRoute("/")({
@@ -119,7 +119,7 @@ function Index() {
 
       <Section id="h-artista" title="la artista">
         <div>
-          <img src={retrato.url} alt="Encarnación Hernández trabajando en un relieve clásico durante su formación en Madrid" loading="lazy" className="mx-auto h-auto w-full max-w-[360px] grayscale" />
+          <img src={estudio.url} alt="Encarnación Hernández trabajando en una cabeza de escayola en su estudio, 2008" loading="lazy" className="mx-auto h-auto w-full max-w-[495px]" />
           <div className="reading-text mx-auto mt-8 max-w-[640px] text-xl leading-relaxed">
             <p className="lowercase">Nacida en Casillas de Flores (Salamanca), se licenció en Escultura en 1977 por la Facultad de Bellas Artes de San Fernando de Madrid. Trabaja el bronce mediante la fundición a la cera perdida, el barro y la piedra.</p>
             <Link to="/la-artista" className={CTA}>conocer a la artista →</Link>
