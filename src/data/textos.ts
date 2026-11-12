@@ -83,5 +83,17 @@ export const textosCriticos: TextoCritico[] = [
       "…se basa en el estudio de un retrato dentro de un expresionismo simplificado de carácter simbólico. La importancia que da a las texturas y los acabados, unido a su frescura y destreza de modelado, dan lugar a esculturas llenas de matices.",
       "Rostros incompletos por los que circula el aire, máscaras envueltas en una niebla que desdibuja sus facciones, perfiles finos y alargados, en actitud pensativa, de los que emana cierta tristeza, nos trasladan a un mundo de ensoñación donde nuestro subconsciente hace lo demás. Serena, penetrante e inquietante mirada, la de sus rostros, de ojos entreabiertos, pero profundos y labios pequeños, pero provocativos. Aspecto plácido es el que se desprende de sus esculturas, mitad dulzura, mitad frialdad. Obras distantes, intemporales, que invitan a la reflexión. Es como si a través de ellas pudiéramos hacer introspección y ver nuestros miedos, sentir nuestra propia soledad, vivir todo un cúmulo de sensaciones, que a veces nos llenan de nostalgia y otras de calma y equilibrio existencial."
     ]
+  },
+  {
+    "titulo": "Esculturas y dibujos de Encarnación Hernández",
+    "autor": "El Punto de las Artes",
+    "fuente": "Edición del 1 al 25 de mayo de 2006, sección Madrid, p. 30. Exposición en la Sala Maruja Mallo, Centro Cultural de Las Rozas, 10 de mayo al 3 de junio de 2006",
+    "cita": "Una búsqueda incesante que da sus frutos en las sensaciones que suscitan",
+    "poema": false,
+    "parrafos": [
+      "Una vez más tenemos ocasión de disfrutar de las obras de Encarnación Hernández, que ahora presenta una muestra en la sala Maruja Mallo del Centro Cultural de las Rozas. Se trata de un conjunto de piezas inconfundible en el tratamiento donde todo queda en ese peculiar sentido del ensimismamiento que perfila el ideario de la escultora.",
+      "Siempre dentro de una corriente figurativa que, en algún modo, ha bebido de los postulados tanto clásicos como vanguardistas, la obra tiene su germen para el vestigio de sus intenciones en el material. Así el bronce parece recoger toda una tradición metodológica a través de la cual Encarnación Hernández, vertebra una sucesión de ideas que convergen en unos ademanes cuya apreciación estriba en el tratamiento sinuoso del dibujo que dirige su discurso.",
+      "Encarnación mantiene unas constantes de ejecución que definen toda su obra dentro de un ejercicio en el que la mirada es un testimonio de intenciones. En efecto, toda su obra parece atender a un estado interior que mucho tiene que ver con lo onírico y trascendente. Dibujos y esculturas recrean una imagen idealizada por ella de los comportamientos anatómicos que, una vez dirigidos por su vocación, varían su modelado en virtud de unas premisas significadas en la entidad individual de la obra. De esta forma, siempre hallamos un rincón para el pensamiento dentro de su labor, los elementos y componentes naturales que la estructuran"
+    ]
   }
 ];
