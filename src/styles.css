@@ -189,7 +189,7 @@
 }
 
 @utility motto { font-family: var(--font-light); font-weight: 600; letter-spacing: .04em; text-transform: lowercase; }
-.brand-name { text-transform: uppercase !important; font-size: 20px; @media (min-width: 1440px) { font-size: 24px; } font-weight: 600; letter-spacing: .06em; white-space: nowrap; }
+.brand-name { text-transform: uppercase !important; font-size: 13px; line-height: 1.2; @media (max-width: 479px) { white-space: normal !important; } @media (min-width: 480px) { font-size: 16px; } @media (min-width: 640px) { font-size: 20px; } @media (min-width: 1440px) { font-size: 24px; } font-weight: 600; letter-spacing: .06em; white-space: nowrap; }
 button, input, textarea { text-transform: inherit; }
 header .nav-link { font-size: 15px; @media (min-width: 1440px) { font-size: 18px; } white-space: nowrap; font-weight: 600; letter-spacing: 0; }
 

@@ -16,7 +16,7 @@ function Menu({ onNavigate, className = "" }: { onNavigate?: () => void; classNa
   return (
     <ul className={className}>
       {nav.map((n) => (
-        <li key={n.to}><Link to={n.to} className="nav-link" onClick={onNavigate}>{n.label}</Link></li>
+        <li key={n.to}><Link to={n.to} className="nav-link" activeOptions={{ exact: false, includeHash: false, includeSearch: false }} onClick={onNavigate}>{n.label}</Link></li>
       ))}
     </ul>
   );
@@ -49,20 +49,20 @@ export function Header() {
   }, [open]);
   return (
     <header className="sticky top-0 z-40 bg-background">
-      <div className="mx-auto flex max-w-[80rem] items-center justify-between gap-6 px-5 py-5 md:px-16 md:py-8">
-        <Link to="/" aria-label="Encarnación Hernández – Inicio" className="flex min-w-0 items-center gap-4" onClick={() => setOpen(false)}>
-          <img src={logo.url} alt="" className="intro logo-mark h-[52px] w-auto shrink-0" />
-          <span className="brand-name hidden sm:inline">Encarnación Hernández</span>
+      <div className="mx-auto flex max-w-[80rem] items-center justify-between gap-4 xl:gap-12 px-5 py-5 md:px-16 md:py-8">
+        <Link to="/" aria-label="Encarnación Hernández – Inicio" className="flex min-w-0 items-center gap-3 sm:gap-4" onClick={() => setOpen(false)}>
+          <img src={logo.url} alt="" className="intro logo-mark h-7 w-auto shrink-0 min-[480px]:h-10 sm:h-[52px]" />
+          <span className="brand-name min-w-0">Encarnación Hernández</span>
         </Link>
-        <div className="flex items-center gap-2 lg:gap-4">
-        <nav aria-label="Navegación principal" className="hidden lg:block"><Menu className="flex gap-4 xl:gap-5 whitespace-nowrap" /></nav>
+        <div className="flex shrink-0 items-center gap-2 xl:gap-4">
+        <nav aria-label="Navegación principal" className="hidden xl:block"><Menu className="flex gap-4 xl:gap-5 whitespace-nowrap" /></nav>
         <ThemeToggle />
-        <button ref={menuButton} type="button" className="nav-link lg:hidden" onClick={() => setOpen(!open)} aria-label="Menú principal" aria-controls="menu-movil" aria-expanded={open}>
+        <button ref={menuButton} type="button" className="nav-link xl:hidden" onClick={() => setOpen(!open)} aria-label="Menú principal" aria-controls="menu-movil" aria-expanded={open}>
           {open ? "cerrar" : "menú"}
         </button>
         </div>
       </div>
-      <nav id="menu-movil" hidden={!open} aria-label="Navegación móvil" className="px-5 pb-6 lg:hidden">
+      <nav id="menu-movil" hidden={!open} aria-label="Navegación móvil" className="w-full px-5 pb-6 md:px-16 xl:hidden">
         <Menu className="flex flex-col" onNavigate={() => setOpen(false)} />
       </nav>
     </header>
