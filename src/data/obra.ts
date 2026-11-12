@@ -657,6 +657,15 @@ export const series: Serie[] = [
     intro: "Color y materia sobre lienzo.",
     piezas: [
       {
+        id: "a-irene",
+        titulo: "A Irene",
+        descripcion: "",
+        alt: "Retrato frontal de mujer con toca gris sobre fondo azul y verde",
+        imagen: pin_a_irene.url,
+        material: "Técnica mixta sobre tabla",
+        medidas: "80 × 80 cm",
+      },
+      {
         id: "la-copa-de-baco",
         titulo: "La copa de Baco",
         descripcion: "Acrílico sobre lienzo.",
@@ -736,15 +745,6 @@ export const series: Serie[] = [
         imagen: pin_paisaje_invierno.url,
         material: "Acrílico sobre cartón pluma",
         medidas: "20 × 60 cm",
-      },
-      {
-        id: "a-irene",
-        titulo: "A Irene",
-        descripcion: "",
-        alt: "Retrato frontal de mujer con toca gris sobre fondo azul y verde",
-        imagen: pin_a_irene.url,
-        material: "Técnica mixta sobre tabla",
-        medidas: "80 × 80 cm",
       },
       {
         id: "4-paisajes-apaisados",
