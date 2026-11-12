@@ -142,6 +142,7 @@
   }
   h1, h2, h3 { font-family: var(--font-sans); font-weight: 600; letter-spacing: 0; }
   p { font-weight: 500; }
+  article, article p, article h2 { text-transform: none; }
   blockquote, blockquote p { text-transform: none; font-weight: 600; }
   * { box-shadow: none !important; }
   a { transition: color 300ms ease-out; }

@@ -23,3 +23,65 @@ export const citas = [
   { texto: "La artista nos ofrece la posibilidad de pensar al sujeto desde diversos ángulos", autor: "El Punto de las Artes", fuente: "agosto de 2008" },
   { texto: "La plasmación de un \"realismo\" de nuevo cuño", autor: "Rosa Martínez de la Hidalga", fuente: "revista tm, 1990" },
 ];
+
+export type TextoCritico = { titulo: string; autor: string; fuente: string; cita: string; poema: boolean; parrafos: string[] };
+export const textosCriticos: TextoCritico[] = [
+  {
+    "titulo": "Creaciones de Encarnación Hernández",
+    "autor": "El Punto de las Artes (sin firma)",
+    "fuente": "Edición del 1 de agosto al 4 de septiembre de 2008, sección Nacional / Málaga, p. 21. Exposición en el Rectorado de la Universidad de Málaga, julio de 2008",
+    "cita": "La artista nos ofrece la posibilidad de pensar al sujeto desde diversos ángulos",
+    "poema": false,
+    "parrafos": [
+      "El ser humano es el eje sobre el que gravita toda la producción artística reciente de Encarnación Hernández. Hacia él dirige su mirada y sobre él construye distintos procesos de reinterpretación expresiva y simbólica que hacen oscilar la adjetivación de la figuración que desarrolla.",
+      "En su producción pictórica, la integración del ser humano con la naturaleza que le acoge se convierte en un motivo recurrente. La desnudez de los tipos representados, fundamentalmente femeninos, coadyuva a la plasmación de este concepto: de este modo, la sensualidad exultante de las figuras, integradas con armonía en el marco natural, acentúa esa vinculación telúrica que Encarnación Hernández consigue plantear con rotundidad plástica.",
+      "En estas mismas obras, la línea de contorno, aquello que define a la figura como una entidad física, nunca cede ante el rigor del naturalismo descriptivo. En este sentido ya hemos aludido a la reinterpretación expresiva que plantea Encarnación Hernández en sus obras, una fuga hacia aquellos terrenos que, sin abandonar la posibilidad de una lectura referencial, activan nuevas maneras de entender y analizar lo cotidiano.",
+      "La producción escultórica de Encarnación Hernández mantiene múltiples nexos con la valoración formal que acabamos de establecer a propósito de sus pinturas. De nuevo está presente el ser humano que es transformado en su canon y morfología sin, por ello, anular aquellos rasgos que le otorgan identidad. La artista nos ofrece la posibilidad de pensar al sujeto desde diversos ángulos, de acompañarla por el viaje introspectivo que le ha llevado a someter a sus personajes a una profunda metamorfosis para, finalmente, establecer nosotros mismos nuestros propios vínculos emocionales.",
+      "El itinerario creativo de esta nueva exposición culmina con una excelente selección de piezas en vidrio (técnica sobre la que viene investigando desde que en el año 2.000 realizara cursos con grandes maestros centroeuropeos y japoneses), así como joyas, preferiblemente en plata, llevadas a cabo con una gran pureza y elegancia en el diseño."
+    ]
+  },
+  {
+    "titulo": "Soledad",
+    "autor": "Otero Frías",
+    "fuente": "Catálogo de la exposición individual en la Sala de Arte Teatro del Carmen, Vélez-Málaga, septiembre de 2007",
+    "cita": "La forma se manifiesta bella pero no se ensimisma en su belleza",
+    "poema": false,
+    "parrafos": [
+      "... ante la obra de Encarnación Hernández todo queda claro. La forma se manifiesta bella pero no se ensimisma en su belleza; cada figura lleva un mensaje grabado con los sentimientos de la autora, que prácticamente se desnuda en sus obras, cosa nada rara pues sucede con los grandes artistas, que abren su corazón y nos enseñan su alma, desnudándola en sus más íntimos secretos. Claro que para este ejercicio, antes hay que aprender una técnica, o varias, según como el artista quiera expresar su sentimiento; con lo aprendido tiene que dar un salto en el vacío, olvidarse y plasmar una nueva obra con su impronta. Y es aquí donde Encarnación nos ofrece su originalidad, con una apariencia neoclásica, perfecta en su presentación y expresión, pone ante el espectador el drama de la sociedad en la que vive, en especial el drama femenino en su largo y penoso caminar en el logro de todos los derechos inherentes a la persona humana, tema desgraciadamente de tremenda actualidad. Soledad del artista, en este caso de la artista, ante su obra."
+    ]
+  },
+  {
+    "titulo": "Las mujeres de Encarnación Hernández",
+    "autor": "Antonio Serralvo",
+    "fuente": "Catálogo de la exposición individual en la Sala de Arte Teatro del Carmen, Vélez-Málaga, septiembre de 2007",
+    "cita": "Es la mujer por encima del tiempo.",
+    "poema": true,
+    "parrafos": [
+      "El rostro triste,\neternamente triste,\nde esa mujer\ncon rasgos bien marcados,\nenormes ojos,\nboca y mentón firmes\ny el fuerte cuello\napenas adornado, me observa desde el cuadro\no la escultura.\nCada vez que la miro\nestá observando.\nSu tristeza serena\nme acongoja,\ny su resignación\nme da reparo.\nEn su belleza\nsobrecogedora\ny que parece preceder al llanto,\nsin que ninguna lágrima\naparezca,\ncreo observar un sufrimiento\namargo.\nUn dolor resignado de silencios.\nUn gran dolor de siglos y de espacios.\nEs la mujer eterna,\nque en su cuerpo\nlleva la carga\nde muchos trabajos.\nEs la mujer\nque es capaz de dar vida\naunque tenga que dar\nsu vida a cambio.\nEs la mujer\npor encima del tiempo.\nPerfecta encarnación\nde amor humano."
+    ]
+  },
+  {
+    "titulo": "Rostros y figuras de Encarnación Hernández",
+    "autor": "El Punto de las Artes",
+    "fuente": "Edición del 22 al 28 de septiembre de 2006, sección Nacional, p. 11. Exposición en la Casa Fuerte Bezmiliana, Rincón de la Victoria (Málaga), 8 de septiembre al 1 de octubre de 2006",
+    "cita": "Una obra que asume un cierto espíritu clásico pero impulsado con el espíritu de su tiempo",
+    "poema": false,
+    "parrafos": [
+      "La obra escultórica de Encarnación Hernández posee una monumentalidad que surge de la síntesis rotunda de los elementos plásticos: la limpieza de la línea y la expresividad de la forma se conjugan con una sabia elaboración técnica. La contemplación de su serie de rostros, motivo central de su iconografía, nos permite apreciar una depuración formal que viene proporcionada tanto por la sobriedad del diseño como por el brillante pulido.",
+      "Sin embargo, Encarnación Hernández no asienta la totalidad de su discurso escultórico en la síntesis de la forma. La conjugación de matices y texturas diseña una superficie múltiple pero perfectamente integrada, donde el centelleo lumínico del cabello contrasta con la suavidad casi cristalina de los rostros. Sin embargo, este modo de actuación no es una regla única en la producción de Encarnación Hernández. Podríamos decir que sobre estas pautas esenciales, la artista levanta un amplio edificio de posibilidades combinatorias.",
+      "Se produce así un contraste evidente entre síntesis y anécdota, conceptos que pueden remitirnos a las dos vertientes que se entrelazan en su obra escultórica: modernidad y tradición. Del conocimiento de ambas vías creativas -un conocimiento no sólo formal sino también técnico- surge una obra que asume un cierto espíritu clásico pero impulsado con el espíritu de su tiempo. Esto ocurre incluso en aquellas obras donde la propia iconografía - Poseidón, Zeus , etc.- parece obligar a un lenguaje determinado. Sin embargo, Encarnación Hernández modifica la rigidez de la formulación tradicional para que ésta se adapte a las particularidades expresivas de su lenguaje escultórico.",
+      "La presente muestra se completa con un conjunto de pinturas que, en cierto sentido, complementan algunas de las investigaciones que en el terreno escultórico, ha realizado Encarnación Hernández. La preponderancia de la línea y el matiz neocubista de la estructuración formal se compagina, en esta ocasión, por un uso saturado del color que aporta a sus pinturas una efectividad plástica muy expresiva."
+    ]
+  },
+  {
+    "titulo": "Re-existencias escultóricas",
+    "autor": "Raquel Barrionuevo Pérez",
+    "fuente": "Catálogo de la exposición «Escultoras del Siglo XX: Re-existencias», p. 45. Comunidad de Madrid y Junta de Andalucía, julio a septiembre de 2006",
+    "cita": "Obras distantes, intemporales, que invitan a la reflexión",
+    "poema": false,
+    "parrafos": [
+      "…se basa en el estudio de un retrato dentro de un expresionismo simplificado de carácter simbólico. La importancia que da a las texturas y los acabados, unido a su frescura y destreza de modelado, dan lugar a esculturas llenas de matices.",
+      "Rostros incompletos por los que circula el aire, máscaras envueltas en una niebla que desdibuja sus facciones, perfiles finos y alargados, en actitud pensativa, de los que emana cierta tristeza, nos trasladan a un mundo de ensoñación donde nuestro subconsciente hace lo demás. Serena, penetrante e inquietante mirada, la de sus rostros, de ojos entreabiertos, pero profundos y labios pequeños, pero provocativos. Aspecto plácido es el que se desprende de sus esculturas, mitad dulzura, mitad frialdad. Obras distantes, intemporales, que invitan a la reflexión. Es como si a través de ellas pudiéramos hacer introspección y ver nuestros miedos, sentir nuestra propia soledad, vivir todo un cúmulo de sensaciones, que a veces nos llenan de nostalgia y otras de calma y equilibrio existencial."
+    ]
+  }
+];
