@@ -481,6 +481,14 @@ export const series: Serie[] = [
     intro: "La joya como escultura: piezas concebidas para llevarse puestas.",
     piezas: [
       {
+        id: "broche-4",
+        titulo: "Broche 4",
+        descripcion: "",
+        alt: "Broche rectangular de plata con un rostro de perfil y melena larga en relieve",
+        imagen: joy_broche_4.url,
+        material: "Plata",
+      },
+      {
         id: "pulsera-2",
         titulo: "Pulsera 2",
         descripcion: "Pulsera de plata con rostros y espirales fundidos; cada eslabón, una pequeña escultura.",
@@ -567,14 +575,6 @@ export const series: Serie[] = [
         descripcion: "",
         alt: "Broche de plata con un rostro de perfil y la melena al viento",
         imagen: joy_broche_3.url,
-        material: "Plata",
-      },
-      {
-        id: "broche-4",
-        titulo: "Broche 4",
-        descripcion: "",
-        alt: "Broche rectangular de plata con un rostro de perfil y melena larga en relieve",
-        imagen: joy_broche_4.url,
         material: "Plata",
       },
       {
