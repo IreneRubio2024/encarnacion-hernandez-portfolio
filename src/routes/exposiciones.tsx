@@ -74,7 +74,7 @@ function Exposiciones() {
             <footer className="mt-3 text-sm text-muted-foreground">El Punto de las Artes, agosto de 2008</footer>
           </blockquote>
         </Reveal>
-        <figure className="mx-auto mt-16 w-full max-w-[960px] md:col-span-12">
+        <figure className="mx-auto mt-16 w-full max-w-[320px] sm:max-w-[480px] md:col-span-12">
           <div className="aspect-[4/3] w-full">
             <iframe src="https://player.vimeo.com/video/1480632?dnt=1" title="Documental de la exposición de Encarnación Hernández en el Rectorado de la Universidad de Málaga, 2008" loading="lazy" allow="fullscreen; picture-in-picture" allowFullScreen className="h-full w-full border-0" />
           </div>
