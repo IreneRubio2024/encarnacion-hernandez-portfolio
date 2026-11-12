@@ -11,6 +11,14 @@ import v08 from "@/assets/vista-sala-08.jpg.asset.json";
 import v09 from "@/assets/vista-sala-09.jpg.asset.json";
 import v10 from "@/assets/vista-sala-10.jpg.asset.json";
 import catalogo from "@/assets/exposicion-rectorado-2008-catalogo.jpg.asset.json";
+import r1 from "@/assets/rectorado-2008-01-fachada-rectorado.jpg.asset.json";
+import r2 from "@/assets/rectorado-2008-02-sala-pinturas-y-bronces.jpg.asset.json";
+import r3 from "@/assets/rectorado-2008-03-sala-vista-general.jpg.asset.json";
+import r4 from "@/assets/rectorado-2008-04-sala-de-la-muralla-cabezas.jpg.asset.json";
+import r5 from "@/assets/rectorado-2008-05-sala-de-la-muralla-detalle.jpg.asset.json";
+import r6 from "@/assets/rectorado-2008-06-cabeza-de-bronce.jpg.asset.json";
+import r7 from "@/assets/rectorado-2008-07-mascara-de-bronce.jpg.asset.json";
+import r8 from "@/assets/rectorado-2008-08-joyas-en-vitrina.jpg.asset.json";
 import { Reveal } from "@/components/site/Reveal";
 import { Dialog, DialogContent, DialogTitle, DialogDescription, DialogTrigger } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
@@ -32,6 +40,17 @@ export const Route = createFileRoute("/exposiciones")({
 
 const ALT = "Vista de sala de una exposición de Encarnación Hernández con esculturas y pinturas";
 const vistas = [v01, v02, v03, v04, v05, v06, v07, v08, v09, v10].map((v) => v.url);
+
+const fotosRectorado = [
+  { src: r1.url, alt: "Fachada del Rectorado de la Universidad de Málaga con el cartel de la exposición" },
+  { src: r2.url, alt: "Sala de la exposición con pinturas y bronces" },
+  { src: r3.url, alt: "Vista general de la sala de exposiciones" },
+  { src: r4.url, alt: "Cabezas de bronce sobre peanas ante la muralla" },
+  { src: r5.url, alt: "Detalle de la Sala de la Muralla" },
+  { src: r6.url, alt: "Cabeza de bronce" },
+  { src: r7.url, alt: "Máscara de bronce" },
+  { src: r8.url, alt: "Joyas de plata en vitrina" },
+];
 
 function Exposiciones() {
   const [sel, setSel] = useState<string | null>(null);
@@ -55,6 +74,7 @@ function Exposiciones() {
             <footer className="mt-3 text-sm text-muted-foreground">El Punto de las Artes, agosto de 2008</footer>
           </blockquote>
         </Reveal>
+        <div className="md:col-span-12"><GaleriaRectorado /></div>
       </section>
 
       <section aria-labelledby="recientes" className="pt-24">
@@ -112,5 +132,42 @@ function Exposiciones() {
 
       <div className="pt-20"><Link to="/trayectoria" className="nav-link">Ver todas las exposiciones desde 1982</Link></div>
     </div>
+  );
+}
+
+function GaleriaRectorado() {
+  const [idx, setIdx] = useState<number | null>(null);
+  const opener = useRef<HTMLButtonElement | null>(null);
+  const n = fotosRectorado.length;
+  const foto = idx === null ? null : fotosRectorado[idx];
+  return (
+    <Dialog open={idx !== null} onOpenChange={(o) => !o && setIdx(null)}>
+      <ul className="mt-16 grid grid-cols-2 gap-4 lg:grid-cols-4">
+        {fotosRectorado.map((f, i) => (
+          <li key={f.src}>
+            <DialogTrigger asChild>
+              <button type="button" className="group block w-full cursor-pointer" aria-label={`Ampliar: ${f.alt}`} onClick={(e) => { opener.current = e.currentTarget; setIdx(i); }}>
+                <span className="work-frame block aspect-[4/3] overflow-hidden"><img src={f.src} alt={f.alt} loading="lazy" className="h-full w-full object-cover" /></span>
+              </button>
+            </DialogTrigger>
+          </li>
+        ))}
+      </ul>
+      <DialogContent
+        onCloseAutoFocus={(e) => { e.preventDefault(); opener.current?.focus(); }}
+        onKeyDown={(e) => {
+          if (idx === null) return;
+          if (e.key === "ArrowRight") { e.preventDefault(); setIdx((idx + 1) % n); }
+          if (e.key === "ArrowLeft") { e.preventDefault(); setIdx((idx - 1 + n) % n); }
+        }}
+        className="flex max-h-[92dvh] w-auto max-w-[95vw] flex-col items-center overflow-auto bg-background pt-16"
+      >
+        {foto && <>
+          <img src={foto.src} alt={foto.alt} className="block h-auto max-h-[80dvh] w-auto max-w-full object-contain" />
+          <DialogTitle className="sr-only">{foto.alt}</DialogTitle>
+          <DialogDescription className="sr-only">Usa las flechas izquierda y derecha para ver las demás fotos.</DialogDescription>
+        </>}
+      </DialogContent>
+    </Dialog>
   );
 }
