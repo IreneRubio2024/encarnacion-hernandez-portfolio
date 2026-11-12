@@ -13,6 +13,7 @@ import v10 from "@/assets/vista-sala-10.jpg.asset.json";
 import { Reveal } from "@/components/site/Reveal";
 import { Dialog, DialogContent, DialogTitle, DialogDescription, DialogTrigger } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
+import { exposicionesConImagenes, otrasExposiciones } from "@/data/exposiciones";
 
 export const Route = createFileRoute("/exposiciones")({
   head: () => ({
@@ -30,13 +31,6 @@ export const Route = createFileRoute("/exposiciones")({
 
 const ALT = "Vista de sala de una exposición de Encarnación Hernández con esculturas y pinturas";
 const vistas = [v01, v02, v03, v04, v05, v06, v07, v08, v09, v10].map((v) => v.url);
-
-const recientes = [
-  { anio: "2022", titulo: "Vuelvo a Málaga", lugar: "Sala Alfajar, Málaga" },
-  { anio: "2019", titulo: "Joyas de Autor", lugar: "Galería Carmen Durango, Valladolid" },
-  { anio: "2018", titulo: "Joyas de Autor (con Rosana)", lugar: "Museo de Arte Contemporáneo de Mijas" },
-  { anio: "2017", titulo: "Clausura Joyas de Autor (2010–17)", lugar: "Fundación Centro Nacional del Vidrio, La Granja de San Ildefonso" },
-];
 
 function Exposiciones() {
   const [sel, setSel] = useState<string | null>(null);
@@ -65,8 +59,23 @@ function Exposiciones() {
 
       <section aria-labelledby="recientes" className="pt-24">
         <Reveal><h2 id="recientes" className="display-lg mb-6">Exposiciones recientes</h2></Reveal>
+        <div className="space-y-16 mb-12">
+          {exposicionesConImagenes.map((e) => (
+            <Reveal key={e.titulo}>
+              <article>
+                <img src={e.cartel} alt={`Cartel de la exposición «${e.titulo}»`} loading="lazy" className="block h-auto w-full max-w-[480px] object-contain" />
+                {e.sala && <img src={e.sala} alt="Vista panorámica de la exposición «Vuelvo a Málaga» en Sala Alfajar" loading="lazy" className="mt-6 block h-auto w-full object-contain" />}
+                <div className="mt-6 space-y-1 lowercase">
+                  <h3 className="text-base">«{e.titulo}»</h3>
+                  <p className="text-muted-foreground">{e.lugar}</p>
+                  <p className="text-muted-foreground">{e.fechas}</p>
+                </div>
+              </article>
+            </Reveal>
+          ))}
+        </div>
         <ul>
-          {recientes.map((e) => (
+          {otrasExposiciones.map((e) => (
             <li key={e.titulo} className="grid gap-x-6 gap-y-1 py-3 sm:grid-cols-[7rem_minmax(0,1fr)_minmax(0,1fr)]">
               <span className="text-muted-foreground">{e.anio}</span>
               <span>«{e.titulo}»</span>
