@@ -159,7 +159,7 @@
 @utility nav-link {
   display: inline-flex; align-items: center; min-height: 44px; color: var(--color-foreground); font-weight: 600; letter-spacing: 0; text-decoration: none; text-underline-offset: 4px; transition: color 300ms ease-out;
   &:hover, &:focus-visible { color: var(--color-primary); text-decoration: underline; }
-  &[data-status="active"] { text-decoration: underline; text-decoration-thickness: 1px; }
+  &[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 1px; }
 }
 @utility btn-ghost-sm {
   min-height: 44px; padding: 0; background: transparent; border: 0; color: var(--color-foreground); font-size: 1rem; font-weight: 400; text-underline-offset: 4px; transition: color 300ms ease-out;
