@@ -7,6 +7,7 @@ import cartel from "@/assets/exposicion-las-rozas-cartel.jpg.asset.json";
 import malagaCartel from "@/assets/exposicion-vuelvo-a-malaga-cartel.jpg.asset.json";
 import mitosCartel from "@/assets/exposicion-mitos-cartel.jpg.asset.json";
 import estudio from "@/assets/taller-estudio-2008.jpg.asset.json";
+import invierno from "@/assets/paisaje-invierno-sin-marco.jpg.asset.json";
 import { Reveal } from "@/components/site/Reveal";
 import { rutas, useContent, useLang, useT } from "@/i18n";
 
@@ -156,13 +157,22 @@ export function Inicio() {
         </div>
       </Section>
 
-      <Section id="h-contacto" title={t.contacto}>
-        <div className="text-center">
-          <a href="mailto:ehrozas@gmail.com" className="nav-link break-all text-xl font-semibold">
-            ehrozas@gmail.com
-          </a>
-        </div>
-      </Section>
+      <section aria-labelledby="h-contacto" className={SECTION}>
+        <Reveal>
+          <img
+            src={invierno.url}
+            alt={t.paisajeAlt}
+            loading="lazy"
+            className="mx-auto block h-auto w-full max-w-[640px]"
+          />
+          <h2 id="h-contacto" className="home-contact-title">
+            <Link to={r.contacto} className="home-contact-link">
+              {t.contacta}
+            </Link>
+          </h2>
+          <p className="home-contact-note">{t.contactaNota}</p>
+        </Reveal>
+      </section>
     </div>
   );
 }

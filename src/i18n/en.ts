@@ -26,7 +26,7 @@ export const ui: Ui = {
   home: {
     h1: "Encarnación Hernández", heroLabel: "A Núñez Solé", heroAlt: "A Núñez Solé, bronze head on a plinth",
     lema: "Motto", statement: ["the classical modernity", "of encarnación hernández"],
-    obra: "work", textos: "texts", actualidad: "news", expo: "exhibitions", artista: "the artist", contacto: "contact",
+    obra: "work", textos: "texts", actualidad: "news", expo: "exhibitions", artista: "the artist",
     cita: "Es en la escultura donde su voluntad se afirma.",
     leerTextos: "read texts →", verActualidad: "see all news →", verExpos: "see exhibitions →", conocer: "meet the artist →",
     cartelAlt: (t: string) => `Poster for the exhibition «${t}»`,
@@ -37,6 +37,10 @@ export const ui: Ui = {
     ],
     estudioAlt: "Encarnación Hernández working on a plaster head in her studio, 2008",
     bio: "Born in Casillas de Flores (Salamanca), she graduated in Sculpture in 1977 from the Facultad de Bellas Artes de San Fernando in Madrid. She works in bronze using lost-wax casting, in clay and in stone.",
+    paisajeAlt:
+      "Winter landscape: panoramic painting of green fields and a turquoise river under a violet sky, with bare trees",
+    contacta: "get in touch with encarnación →",
+    contactaNota: "commissions, exhibitions or any enquiry about her work.",
   },
   obra: { h1: "work", seriesNav: "Series of work" },
   gallery: { detalle: (t: string) => `View details of ${t}`, anio: "Year", material: "Material", tecnica: "Technique", medidas: "Dimensions", porAnadir: "To be added", pendiente: "Image to follow" },

@@ -26,7 +26,7 @@ export const ui = {
   home: {
     h1: "Encarnación Hernández", heroLabel: "A Núñez Solé", heroAlt: "A Núñez Solé, cabeza de bronce sobre peana",
     lema: "Lema", statement: ["la clásica modernidad", "de encarnación hernández"],
-    obra: "obra", textos: "textos", actualidad: "actualidad", expo: "exposiciones", artista: "la artista", contacto: "contacto",
+    obra: "obra", textos: "textos", actualidad: "actualidad", expo: "exposiciones", artista: "la artista",
     cita: "Es en la escultura donde su voluntad se afirma.",
     leerTextos: "leer textos →", verActualidad: "ver toda la actualidad →", verExpos: "ver exposiciones →", conocer: "conocer a la artista →",
     cartelAlt: (t: string) => `Cartel de la exposición «${t}»`,
@@ -37,6 +37,10 @@ export const ui = {
     ],
     estudioAlt: "Encarnación Hernández trabajando en una cabeza de escayola en su estudio, 2008",
     bio: "Nacida en Casillas de Flores (Salamanca), se licenció en Escultura en 1977 por la Facultad de Bellas Artes de San Fernando de Madrid. Trabaja el bronce mediante la fundición a la cera perdida, el barro y la piedra.",
+    paisajeAlt:
+      "Paisaje de invierno: pintura apaisada de campos verdes y un río turquesa bajo un cielo violeta, con árboles desnudos",
+    contacta: "contacta con encarnación →",
+    contactaNota: "encargos, exposiciones o cualquier consulta sobre su obra.",
   },
   obra: { h1: "obra", seriesNav: "Series de obra" },
   gallery: { detalle: (t: string) => `Ver detalle de ${t}`, anio: "Año", material: "Material", tecnica: "Técnica", medidas: "Medidas", porAnadir: "Por añadir", pendiente: "Imagen pendiente" },
