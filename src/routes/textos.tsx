@@ -25,7 +25,7 @@ function Textos() {
       <Reveal>
         <blockquote className="max-w-4xl text-[2rem] font-light leading-tight md:text-[48px]">«Es en la escultura donde su voluntad se afirma.»</blockquote>
         <p className="mt-8">{textoPalencia.autora}</p>
-        <p className="text-sm text-muted-foreground">presidenta de la Real Academia de Bellas Artes de San Telmo, Málaga · texto para la exposición de Palencia, 2025</p>
+        <p className="text-sm text-muted-foreground">presidenta de la Real Academia de Bellas Artes de San Telmo, Málaga · Catálogo de la exposición «Esculturas, pinturas y joyas», Sala de Exposiciones del Rectorado de la Universidad de Málaga, julio de 2008</p>
         <button type="button" className="btn-ghost-sm mt-6 cursor-pointer" aria-expanded={open} aria-controls="texto-completo" onClick={() => setOpen(!open)}>
           {open ? "cerrar texto" : "leer texto completo"}
         </button>
