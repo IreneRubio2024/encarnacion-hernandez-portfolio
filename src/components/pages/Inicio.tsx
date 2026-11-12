@@ -30,6 +30,14 @@ export function Inicio() {
   const r = rutas[lang];
   const t = useT().home;
   const { series, actualidad } = useContent();
+
+  // Cierre: paisaje de invierno (sale de las pinturas que ya tiene la web)
+  const invierno = series
+    .flatMap((s) => s.piezas)
+    .find((p) => p.titulo?.toLowerCase().includes("invierno"));
+  // Ruta de contacto del idioma activo; si no existe en "rutas", usa /contacto
+  const contactoHref: string = (r as unknown as Record<string, string>).contacto ?? "/contacto";
+
   return (
     <div className="home-scroll">
       <h1 className="sr-only">{t.h1}</h1>
@@ -70,115 +78,3 @@ export function Inicio() {
             const p = s.piezas[0];
             return (
               <li key={s.slug}>
-                <Reveal delay={i * 120}>
-                  <Link to={r.serie} params={{ serie: s.slug }} className="group block">
-                    <span className="block aspect-[4/5] overflow-hidden">
-                      {p?.imagen && (
-                        <img
-                          src={p.imagen}
-                          alt={p.alt ?? p.titulo}
-                          loading="lazy"
-                          className="h-full w-full object-cover transition-opacity duration-300 ease-out group-hover:opacity-80"
-                        />
-                      )}
-                    </span>
-                    <span className="mt-4 block text-center text-xl font-semibold group-hover:underline">
-                      {s.nombre.toLowerCase()}
-                    </span>
-                  </Link>
-                </Reveal>
-              </li>
-            );
-          })}
-        </ul>
-      </section>
-
-      <Section id="h-textos" title={t.textos}>
-        <div className="mx-auto max-w-[960px]">
-          <blockquote className="home-quote" lang="es">
-            «{t.cita}»
-          </blockquote>
-          <p className="mt-6 text-sm text-muted-foreground">{textoPalencia.autora.toLowerCase()}</p>
-          <Link to={r.textos} className={CTA}>
-            {t.leerTextos}
-          </Link>
-        </div>
-      </Section>
-
-      <Section id="h-actualidad" title={t.actualidad}>
-        <div>
-          <ul className="space-y-4 text-xl">
-            {actualidad.slice(0, 2).map((a) => (
-              <li key={a.titulo}>
-                <span className="text-muted-foreground">{a.fecha}</span>
-                {" · "}
-                <span className="font-semibold">{a.titulo}</span>
-              </li>
-            ))}
-          </ul>
-          <Link to={r.actualidad} className={CTA}>
-            {t.verActualidad}
-          </Link>
-        </div>
-      </Section>
-
-      <Section id="h-expo" title={t.expo}>
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
-          {t.carteles.map((e, i) => (
-            <figure key={e.titulo} className="min-w-0">
-              <img
-                src={imagenes[i]}
-                alt={t.cartelAlt(e.titulo)}
-                loading="lazy"
-                className="block aspect-square w-full object-contain"
-              />
-              <figcaption className="mt-4 text-center text-[15px] leading-relaxed">
-                <span className="block">{e.titulo}</span>
-                <span className="block text-muted-foreground">{e.lugar}</span>
-              </figcaption>
-            </figure>
-          ))}
-        </div>
-        <Link to={r.exposiciones} className={CTA}>
-          {t.verExpos}
-        </Link>
-      </Section>
-
-      <Section id="h-artista" title={t.artista}>
-        <div>
-          <img src={estudio.url} alt={t.estudioAlt} loading="lazy" className="mx-auto h-auto w-full max-w-[495px]" />
-          <div className="reading-text mx-auto mt-8 max-w-[640px] text-xl leading-relaxed">
-            <p className="lowercase">{t.bio}</p>
-            <Link to={r.artista} className={CTA}>
-              {t.conocer}
-            </Link>
-          </div>
-        </div>
-      </Section>
-
-      <Section id="h-contacto" title={t.contacto}>
-        <div className="text-center">
-          {invierno?.imagen && (
-            <img
-              src={invierno.imagen}
-              alt={invierno.alt ?? invierno.titulo}
-              loading="lazy"
-              className="mx-auto block h-auto w-full max-w-[640px]"
-            />
-          )}
-          <Link
-            to={r.contacto}
-            className="nav-link mt-16 inline-block text-[30px] font-semibold leading-tight md:text-[44px]"
-          >
-            {lang === "es" ? "contacta con encarnación →" : "contact encarnación →"}
-          </Link>
-          <p className="reading-text mx-auto mt-7 max-w-[560px] text-lg leading-relaxed">
-            {lang === "es"
-              ? "encargos, exposiciones o cualquier consulta sobre su obra."
-              : "commissions, exhibitions or any enquiry about her work."}
-          </p>
-        </div>
-      </Section>
-    </div>
-  );
-}
