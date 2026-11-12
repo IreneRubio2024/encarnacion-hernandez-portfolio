@@ -100,24 +100,25 @@
 }
 
 .dark {
-  --background: oklch(0.2 0.009 60);
-  --foreground: oklch(0.94 0.004 80);
-  --card: oklch(0.2 0.009 60);
-  --card-foreground: oklch(0.94 0.004 80);
-  --popover: oklch(0.23 0.009 60);
-  --popover-foreground: oklch(0.94 0.004 80);
-  --primary: oklch(0.76 0.075 170);
-  --primary-foreground: oklch(0.2 0.009 60);
-  --secondary: oklch(0.2 0.003 60);
-  --secondary-foreground: oklch(0.94 0.004 80);
-  --muted: oklch(0.25 0.009 60);
-  --muted-foreground: oklch(0.72 0.006 70);
-  --accent: oklch(0.2 0.003 60);
-  --accent-foreground: oklch(0.94 0.004 80);
-  --border: oklch(1 0 0 / 9%);
-  --input: oklch(1 0 0 / 12%);
-  --ring: var(--primary);
-  --logo-filter: invert(1);
+  --background: #161a22;
+  --foreground: #e9e7e2;
+  --card: #161a22;
+  --card-foreground: #e9e7e2;
+  --popover: #161a22;
+  --popover-foreground: #e9e7e2;
+  --primary: #e9e7e2;
+  --primary-foreground: #161a22;
+  --secondary: #161a22;
+  --secondary-foreground: #e9e7e2;
+  --muted: #161a22;
+  --muted-foreground: #979ca6;
+  --accent: #161a22;
+  --accent-foreground: #e9e7e2;
+  --border: transparent;
+  --input: oklch(1 0 0 / 15%);
+  --ring: #e9e7e2;
+  --logo-filter: invert(1) brightness(0.92);
+  color-scheme: dark;
 }
 
 @theme inline {
@@ -188,9 +189,9 @@
 }
 
 @utility motto { font-family: var(--font-light); font-weight: 600; letter-spacing: .04em; text-transform: lowercase; }
-.brand-name { text-transform: uppercase !important; font-size: 20px; @media (min-width: 1280px) { font-size: 24px; } font-weight: 600; letter-spacing: .06em; white-space: nowrap; }
+.brand-name { text-transform: uppercase !important; font-size: 20px; @media (min-width: 1440px) { font-size: 24px; } font-weight: 600; letter-spacing: .06em; white-space: nowrap; }
 button, input, textarea { text-transform: inherit; }
-header .nav-link { font-size: 15px; @media (min-width: 1280px) { font-size: 18px; } white-space: nowrap; font-weight: 600; letter-spacing: 0; }
+header .nav-link { font-size: 15px; @media (min-width: 1440px) { font-size: 18px; } white-space: nowrap; font-weight: 600; letter-spacing: 0; }
 
 .home-scroll { padding-inline: 20px; }
 .home-section { width: 100%; max-width: 1120px; margin-inline: auto; text-align: center; }
