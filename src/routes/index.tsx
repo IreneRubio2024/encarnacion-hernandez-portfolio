@@ -5,6 +5,8 @@ import { actualidad } from "@/data/actualidad";
 import { textoPalencia } from "@/data/textos";
 import nunez from "@/assets/a-nunez-sole.png.asset.json";
 import cartel from "@/assets/exposicion-las-rozas-cartel.jpg.asset.json";
+import malagaCartel from "@/assets/exposicion-vuelvo-a-malaga-cartel.jpg.asset.json";
+import mitosCartel from "@/assets/exposicion-mitos-cartel.jpg.asset.json";
 import retrato from "@/assets/retrato.jpg.asset.json";
 import { Reveal } from "@/components/site/Reveal";
 
@@ -24,6 +26,11 @@ export const Route = createFileRoute("/")({
 
 const SECTION = "home-section";
 const CTA = "nav-link mt-8 text-xl font-semibold";
+const cartelesInicio = [
+  { imagen: cartel.url, titulo: "esculturas y pinturas", lugar: "las rozas · 2023" },
+  { imagen: malagaCartel.url, titulo: "vuelvo a málaga", lugar: "sala alfajar, málaga · 2022" },
+  { imagen: mitosCartel.url, titulo: "mitos, evocaciones y otras historias", lugar: "villanueva de la cañada · 2016" },
+];
 
 function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
@@ -94,10 +101,17 @@ function Index() {
       </Section>
 
       <Section id="h-expo" title="exposiciones">
-        <figure>
-          <img src={cartel.url} alt="Cartel de la exposición «Esculturas y pinturas» en Las Rozas" loading="lazy" className="mx-auto h-auto w-full max-w-[560px]" />
-          <figcaption className="mt-4 text-sm text-muted-foreground">sala maruja mallo · las rozas (madrid) · 2023</figcaption>
-        </figure>
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
+          {cartelesInicio.map((e) => (
+            <figure key={e.titulo} className="min-w-0">
+              <img src={e.imagen} alt={`Cartel de la exposición «${e.titulo}»`} loading="lazy" className="block aspect-square w-full object-contain" />
+              <figcaption className="mt-4 text-center text-[15px] leading-relaxed">
+                <span className="block">{e.titulo}</span>
+                <span className="block text-muted-foreground">{e.lugar}</span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
         <Link to="/exposiciones" className={CTA}>ver exposiciones →</Link>
       </Section>
 
