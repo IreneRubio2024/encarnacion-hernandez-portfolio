@@ -1,31 +1,19 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import logo from "@/assets/isotipo.png.asset.json";
-import { Button } from "@/components/ui/button";
-import { series } from "@/data/obra";
 
 const nav = [
-  { to: "/exposiciones", label: "Exposiciones" },
-  { to: "/textos", label: "Textos" },
-  { to: "/actualidad", label: "Actualidad" },
-  { to: "/la-artista", label: "La artista" },
-  { to: "/trayectoria", label: "Trayectoria" },
-  { to: "/contacto", label: "Contacto" },
+  { to: "/obra", label: "obra" },
+  { to: "/exposiciones", label: "exposiciones" },
+  { to: "/textos", label: "textos" },
+  { to: "/actualidad", label: "actualidad" },
+  { to: "/la-artista", label: "la artista" },
+  { to: "/contacto", label: "contacto" },
 ] as const;
 
-function Menu({ onNavigate }: { onNavigate?: () => void }) {
+function Menu({ onNavigate, className = "" }: { onNavigate?: () => void; className?: string }) {
   return (
-    <ul className="flex flex-col">
-      <li>
-        <Link to="/obra" className="nav-link" onClick={onNavigate}>Obra</Link>
-        <ul className="pl-4">
-          {series.map((s) => (
-            <li key={s.slug}>
-              <Link to="/obra/$serie" params={{ serie: s.slug }} className="nav-link text-muted-foreground" onClick={onNavigate}>{s.nombre}</Link>
-            </li>
-          ))}
-        </ul>
-      </li>
+    <ul className={className}>
       {nav.map((n) => (
         <li key={n.to}><Link to={n.to} className="nav-link" onClick={onNavigate}>{n.label}</Link></li>
       ))}
@@ -38,26 +26,24 @@ export function Header() {
   const menuButton = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     if (!open) return;
-    const escape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") { setOpen(false); menuButton.current?.focus(); }
-    };
+    const escape = (e: KeyboardEvent) => { if (e.key === "Escape") { setOpen(false); menuButton.current?.focus(); } };
     document.addEventListener("keydown", escape);
     return () => document.removeEventListener("keydown", escape);
   }, [open]);
   return (
-    <header className="sticky top-0 z-40 bg-background lg:fixed lg:inset-y-0 lg:left-0 lg:w-72 lg:overflow-y-auto">
-      <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-5 py-3 lg:block lg:px-10 lg:py-12">
-        <Link to="/" aria-label="Encarnación Hernández – Inicio" className="flex min-h-11 min-w-0 items-center gap-3 lg:flex-col lg:items-start lg:gap-5" onClick={() => setOpen(false)}>
-          <img src={logo.url} alt="" className="logo-mark intro h-11 w-auto shrink-0 sm:h-12 lg:h-auto lg:w-52" />
-          <span className="signature min-w-0 text-lg leading-tight sm:text-xl lg:text-2xl">Encarnación Hernández</span>
+    <header className="bg-background">
+      <div className="mx-auto flex max-w-[80rem] items-center justify-between gap-6 px-5 py-5 md:px-16 md:py-8">
+        <Link to="/" aria-label="Encarnación Hernández – Inicio" className="flex min-w-0 items-center gap-4" onClick={() => setOpen(false)}>
+          <img src={logo.url} alt="" className="intro h-[52px] w-auto shrink-0" />
+          <span className="brand-name hidden sm:inline">Encarnación Hernández</span>
         </Link>
-        <nav aria-label="Navegación principal" className="mt-12 hidden lg:block"><Menu /></nav>
-        <Button ref={menuButton} variant="site" className="h-auto px-0 lg:hidden" onClick={() => setOpen(!open)} aria-label="Menú principal" aria-controls="menu-movil" aria-expanded={open}>
-          {open ? "Cerrar" : "Menú"}
-        </Button>
+        <nav aria-label="Navegación principal" className="hidden lg:block"><Menu className="flex gap-4 xl:gap-5 whitespace-nowrap" /></nav>
+        <button ref={menuButton} type="button" className="nav-link lg:hidden" onClick={() => setOpen(!open)} aria-label="Menú principal" aria-controls="menu-movil" aria-expanded={open}>
+          {open ? "cerrar" : "menú"}
+        </button>
       </div>
-      <nav id="menu-movil" hidden={!open} aria-label="Navegación móvil" className={`px-5 pb-6 lg:hidden ${open ? "block" : "hidden"}`}>
-        <Menu onNavigate={() => setOpen(false)} />
+      <nav id="menu-movil" hidden={!open} aria-label="Navegación móvil" className="px-5 pb-6 lg:hidden">
+        <Menu className="flex flex-col" onNavigate={() => setOpen(false)} />
       </nav>
     </header>
   );
@@ -65,13 +51,13 @@ export function Header() {
 
 export function Footer() {
   return (
-    <footer className="container-site mt-32 pb-10">
+    <footer className="container-site mx-auto mt-32 pb-10">
       <p className="flex flex-wrap items-center gap-x-5 text-sm text-muted-foreground">
         <a className="nav-link text-muted-foreground" href="mailto:ehrozas@gmail.com">ehrozas@gmail.com</a>
-        <span>Majadahonda, Madrid</span>
-        <a className="nav-link text-muted-foreground" href="https://www.linkedin.com/encarnacion-hernandez-rozas" target="_blank" rel="noreferrer">LinkedIn</a>
-        <a className="nav-link text-muted-foreground" href="https://www.facebook.com/encarnacion.hernandezrozas" target="_blank" rel="noreferrer">Facebook</a>
-        <span>© Encarnación Hernández</span>
+        <span>majadahonda, madrid</span>
+        <a className="nav-link text-muted-foreground" href="https://www.linkedin.com/encarnacion-hernandez-rozas" target="_blank" rel="noreferrer">linkedin</a>
+        <a className="nav-link text-muted-foreground" href="https://www.facebook.com/encarnacion.hernandezrozas" target="_blank" rel="noreferrer">facebook</a>
+        <span>© encarnación hernández</span>
       </p>
     </footer>
   );

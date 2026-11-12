@@ -49,7 +49,7 @@ function Exposiciones({ filas }: { filas: FilaTrayectoria[] }) {
 function Trayectoria() {
   return (
     <div className="container-site">
-      <h1 className="display-xl mb-12">Trayectoria</h1>
+      <h1 className="mb-12 text-base text-muted-foreground">trayectoria</h1>
       <div className="space-y-16 md:space-y-20">
         {trayectoria.map((s) => (
           <section key={s.titulo} className="grid gap-8 md:grid-cols-12 md:gap-10">

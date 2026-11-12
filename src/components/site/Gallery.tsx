@@ -30,7 +30,7 @@ export function MasonryGallery({ items, tone = "light" }: { items: GalleryItem[]
                   {p.imagen
                     ? <span className={`work-frame flex aspect-[4/5] items-center justify-center p-4 ${tile}`}><img src={p.imagen} alt={p.alt ?? `${p.titulo}. ${p.descripcion}`} loading="lazy" className="h-full w-full object-contain" /></span>
                     : <WorkImage p={p} className="aspect-[4/5]" />}
-                  <span className="mt-3 block whitespace-normal text-sm text-foreground group-hover:text-primary">
+                  <span className="mt-3 block whitespace-normal text-sm text-muted-foreground group-hover:underline">
                     {p.titulo}{p.anio && <span className="text-muted-foreground">, {p.anio}</span>}
                   </span>
                 </Button>

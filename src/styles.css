@@ -74,29 +74,29 @@
 
 :root {
   --radius: 0;
-  --background: oklch(0.955 0.012 80);
-  --foreground: oklch(0.2 0.004 60);
-  --card: oklch(0.955 0.012 80);
-  --card-foreground: oklch(0.2 0.004 60);
-  --popover: oklch(0.955 0.012 80);
-  --popover-foreground: oklch(0.2 0.004 60);
-  --primary: oklch(0.46 0.07 172);
-  --primary-foreground: oklch(0.98 0.004 85);
-  --secondary: oklch(0.95 0.003 85);
+  --background: #ffffff;
+  --foreground: #111111;
+  --card: #ffffff;
+  --card-foreground: #111111;
+  --popover: #ffffff;
+  --popover-foreground: #111111;
+  --primary: #111111;
+  --primary-foreground: #ffffff;
+  --secondary: #ffffff;
   --secondary-foreground: oklch(0.2 0.004 60);
-  --muted: oklch(0.925 0.012 80);
-  --muted-foreground: oklch(0.44 0.01 60);
-  --accent: oklch(0.95 0.003 85);
+  --muted: #ffffff;
+  --muted-foreground: #595959;
+  --accent: #ffffff;
   --accent-foreground: oklch(0.2 0.004 60);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.98 0 0);
-  --border: oklch(0.2 0.004 60 / 10%);
+  --border: transparent;
   --input: oklch(0.2 0.004 60 / 15%);
   --ring: var(--primary);
   --overlay: oklch(0.1 0 0 / 85%);
   --logo-filter: none;
-  --tile-light: oklch(0.975 0.006 85);
-  --tile-dark: oklch(0.13 0.004 60);
+  --tile-light: #ffffff;
+  --tile-dark: #ffffff;
 }
 
 .dark {
@@ -121,10 +121,10 @@
 }
 
 @theme inline {
-  --font-serif: "Jost", system-ui, sans-serif;
-  --font-light: "Jost", system-ui, sans-serif;
-  --font-display: "Jost", system-ui, sans-serif;
-  --font-sans: "Jost", system-ui, sans-serif;
+  --font-serif: "Chillax", system-ui, sans-serif;
+  --font-light: "Chillax", system-ui, sans-serif;
+  --font-display: "Chillax", system-ui, sans-serif;
+  --font-sans: "Chillax", system-ui, sans-serif;
   --color-overlay: var(--overlay);
   --color-tile-light: var(--tile-light);
   --color-tile-dark: var(--tile-dark);
@@ -137,23 +137,26 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
-    -webkit-font-smoothing: antialiased; font-weight: 400;
+    -webkit-font-smoothing: antialiased; font-weight: 600; text-transform: lowercase;
     transition: background-color .4s, color .4s;
   }
-  h1, h2, h3 { font-family: var(--font-sans); font-weight: 400; letter-spacing: 0; }
+  h1, h2, h3 { font-family: var(--font-sans); font-weight: 600; letter-spacing: 0; }
+  p { font-weight: 500; }
+  blockquote, blockquote p { text-transform: none; font-weight: 600; }
+  * { box-shadow: none !important; }
   a { transition: color 300ms ease-out; }
 }
 
-@utility container-site { width: 100%; max-width: 80rem; padding-inline: 1.25rem; @media (min-width: 768px) { padding-inline: 2.5rem; } }
+@utility container-site { width: 100%; margin-inline: auto; max-width: 80rem; padding-inline: 1.25rem; @media (min-width: 768px) { padding-inline: 4rem; } }
 @utility logo-mark { filter: var(--logo-filter); }
 @utility eyebrow { font-size: .875rem; color: var(--color-muted-foreground); font-weight: 400; }
-@utility display-xl { font-family: var(--font-serif); font-weight: 300; line-height: 1.05; font-size: 2.75rem; @media (min-width: 768px) { font-size: 4rem; } }
-@utility display-lg { font-family: var(--font-serif); font-weight: 300; line-height: 1.15; font-size: 2rem; @media (min-width: 768px) { font-size: 3rem; } }
-@utility signature { font-family: var(--font-serif); font-weight: 300; letter-spacing: .12em; }
+@utility display-xl { font-family: var(--font-serif); font-weight: 600; line-height: 1.05; font-size: 2.75rem; @media (min-width: 768px) { font-size: 4rem; } }
+@utility display-lg { font-family: var(--font-serif); font-weight: 600; line-height: 1.15; font-size: 2rem; @media (min-width: 768px) { font-size: 3rem; } }
+@utility signature { font-family: var(--font-serif); font-weight: 600; letter-spacing: 0; }
 @utility nav-link {
   display: inline-flex; align-items: center; min-height: 44px; color: var(--color-foreground); text-decoration: none; text-underline-offset: 4px; transition: color 300ms ease-out;
   &:hover, &:focus-visible { color: var(--color-primary); text-decoration: underline; }
-  &[data-status="active"] { color: var(--color-primary); }
+  &[data-status="active"] { text-decoration: underline; text-decoration-thickness: 1px; }
 }
 @utility btn-ghost-sm {
   min-height: 44px; padding: 0; background: transparent; border: 0; color: var(--color-foreground); font-size: 1rem; font-weight: 400; text-underline-offset: 4px; transition: color 300ms ease-out;
@@ -180,5 +183,7 @@
   .group:hover .work-frame img, .group:focus-visible .work-frame img { transform: none; }
 }
 
-@utility motto { font-family: var(--font-light); font-weight: 300; letter-spacing: .04em; text-transform: lowercase; }
-header .nav-link, header [data-slot="button"] { font-family: var(--font-light); font-weight: 300; letter-spacing: .02em; }
+@utility motto { font-family: var(--font-light); font-weight: 600; letter-spacing: .04em; text-transform: lowercase; }
+.brand-name { text-transform: uppercase !important; font-size: 20px; @media (min-width: 1280px) { font-size: 24px; } font-weight: 600; letter-spacing: .06em; white-space: nowrap; }
+button, input, textarea { text-transform: inherit; }
+header .nav-link { font-size: 15px; @media (min-width: 1280px) { font-size: 18px; } white-space: nowrap; font-weight: 600; letter-spacing: 0; }

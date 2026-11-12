@@ -96,9 +96,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: appCss,
       },
       { rel: "icon", href: "/favicon.png", type: "image/png" },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" },
+      { rel: "preconnect", href: "https://api.fontshare.com" },
+      { rel: "stylesheet", href: "https://api.fontshare.com/v2/css?f[]=chillax@500,600&display=swap" },
     ],
   }),
   shellComponent: RootShell,
@@ -129,8 +128,8 @@ function RootComponent() {
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <a href="#contenido" className="skip-link">Saltar al contenido</a>
       <Header />
-      <div className="lg:pl-72">
-        <main id="contenido" tabIndex={-1} className="pt-10 lg:pt-16"><Outlet /></main>
+      <div>
+        <main id="contenido" tabIndex={-1} className="pt-8 lg:pt-12"><Outlet /></main>
         <Footer />
       </div>
     </QueryClientProvider>
