@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { Reveal } from "@/components/site/Reveal";
-import { citas, textoPalencia, textosCriticos, type TextoCritico } from "@/data/textos";
+import { textoPalencia, textosCriticos, type TextoCritico } from "@/data/textos";
 
 export const Route = createFileRoute("/textos")({
   head: () => ({
@@ -37,14 +37,6 @@ function Textos() {
         </article>
       </Reveal>
       {textosCriticos.map((t, i) => <Entrada key={t.titulo} t={t} id={`texto-${i + 1}`} />)}
-      <Reveal className="mt-24 grid gap-12 md:grid-cols-3" delay={150}>
-        {citas.filter((c) => !textosCriticos.some((t) => t.cita === c.texto)).map((c) => (
-          <figure key={c.autor}>
-            <blockquote className="text-xl font-light leading-snug">«{c.texto}»</blockquote>
-            <figcaption className="mt-4 text-sm"><span>{c.autor}</span><br /><span className="text-muted-foreground">{c.fuente}</span></figcaption>
-          </figure>
-        ))}
-      </Reveal>
     </div>
   );
 }
