@@ -34,3 +34,4 @@ use the editor.
 - Centralize motion and reduced-motion overrides in the global stylesheet, and keep reveal content visible before hydration; keyboard and no-script access must not depend on animation.
 - Keep illustrated exhibition entries and remaining list entries in a browser-safe data module so dates and duplicate prevention can be tested independently of presentation.
 - Keep home-only poster presentation independent of the exhibitions page so homepage revisions do not alter exhibition entries.
+- Keep each language's visitor-facing text in `src/i18n/es.ts` / `src/i18n/en.ts` and mirror every Spanish route under `src/routes/en.*` with the same slugs; one translations file per language stays reviewable and the switch maps pages by prefix.

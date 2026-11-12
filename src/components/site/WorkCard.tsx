@@ -1,4 +1,5 @@
 import type { Pieza } from "@/data/obra";
+import { useT } from "@/i18n";
 
 export function Tags({ p }: { p: Pieza }) {
   const t = [p.material, p.tecnica, p.anio].filter(Boolean) as string[];
@@ -7,10 +8,11 @@ export function Tags({ p }: { p: Pieza }) {
 }
 
 export function WorkImage({ p, className = "" }: { p: Pieza; className?: string }) {
+  const t = useT().gallery;
   if (!p.imagen) {
     return (
       <div className={`placeholder-box ${className}`}>
-        <span>Imagen pendiente</span>
+        <span>{t.pendiente}</span>
       </div>
     );
   }

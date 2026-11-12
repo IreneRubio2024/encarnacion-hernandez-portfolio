@@ -1,28 +1,54 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useRouter, useRouterState } from "@tanstack/react-router";
+import { LANG_KEY, pathInLang, rutas, useLang, useT } from "@/i18n";
 import { useEffect, useRef, useState } from "react";
 import { Moon, Sun } from "lucide-react";
 import logo from "@/assets/isotipo.png.asset.json";
 
-const nav = [
-  { to: "/obra", label: "obra" },
-  { to: "/exposiciones", label: "exposiciones" },
-  { to: "/textos", label: "textos" },
-  { to: "/actualidad", label: "actualidad" },
-  { to: "/la-artista", label: "la artista" },
-  { to: "/contacto", label: "contacto" },
-] as const;
+const nav = ["obra", "exposiciones", "textos", "actualidad", "artista", "contacto"] as const;
 
 function Menu({ onNavigate, className = "" }: { onNavigate?: () => void; className?: string }) {
+  const lang = useLang();
+  const t = useT().nav;
   return (
     <ul className={className}>
-      {nav.map((n) => (
+      {nav.map((k) => ({ to: rutas[lang][k], label: t[k] })).map((n) => (
         <li key={n.to}><Link to={n.to} className="nav-link" activeOptions={{ exact: false, includeHash: false, includeSearch: false }} activeProps={{ "aria-current": "page" }} inactiveProps={{ "aria-current": undefined }} onClick={onNavigate}>{n.label}</Link></li>
       ))}
     </ul>
   );
 }
 
+export function LangSwitch({ className = "", onNavigate }: { className?: string; onNavigate?: () => void }) {
+  const lang = useLang();
+  const t = useT().header;
+  const router = useRouter();
+  const pathname = useRouterState({ select: (st) => st.location.pathname });
+  const other = lang === "es" ? "en" : "es";
+  const href = pathInLang(pathname, other);
+  return (
+    <a
+      href={href}
+      hrefLang={other}
+      lang={other}
+      aria-label={t.switchTo}
+      className={`nav-link min-h-11 items-center ${className}`}
+      onClick={(e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+        e.preventDefault();
+        try { localStorage.setItem(LANG_KEY, other); } catch { /* sin almacenamiento */ }
+        onNavigate?.();
+        void router.navigate({ href });
+      }}
+    >
+      <span aria-hidden="true" className={lang === "es" ? "text-foreground" : "text-muted-foreground"}>es</span>
+      <span aria-hidden="true" className="text-muted-foreground">&nbsp;/&nbsp;</span>
+      <span aria-hidden="true" className={lang === "en" ? "text-foreground" : "text-muted-foreground"}>en</span>
+    </a>
+  );
+}
+
 function ThemeToggle() {
+  const t = useT().header;
   const [dark, setDark] = useState(false);
   useEffect(() => { setDark(document.documentElement.classList.contains("dark")); }, []);
   const toggle = () => {
@@ -32,13 +58,15 @@ function ThemeToggle() {
     setDark(next);
   };
   return (
-    <button type="button" onClick={toggle} className="nav-link inline-flex min-h-11 min-w-11 items-center justify-center" aria-label={dark ? "modo claro" : "modo oscuro"}>
+    <button type="button" onClick={toggle} className="nav-link inline-flex min-h-11 min-w-11 items-center justify-center" aria-label={dark ? t.light : t.dark}>
       {dark ? <Sun aria-hidden="true" size={18} strokeWidth={1.75} /> : <Moon aria-hidden="true" size={18} strokeWidth={1.75} />}
     </button>
   );
 }
 
 export function Header() {
+  const lang = useLang();
+  const t = useT().header;
   const [open, setOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
   useEffect(() => {
@@ -50,20 +78,22 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40 bg-background">
       <div className="mx-auto flex max-w-[96rem] items-center justify-between gap-4 min-[1440px]:gap-12 px-5 py-5 md:px-16 md:py-8">
-        <Link to="/" aria-label="Encarnación Hernández – Inicio" className="flex min-w-0 items-center gap-3 sm:gap-4 min-[1440px]:shrink-0" onClick={() => setOpen(false)}>
+        <Link to={rutas[lang].inicio} aria-label={t.home} className="flex min-w-0 items-center gap-3 sm:gap-4 min-[1440px]:shrink-0" onClick={() => setOpen(false)}>
           <img src={logo.url} alt="" className="intro logo-mark h-7 w-auto shrink-0 min-[480px]:h-10 sm:h-[52px]" />
           <span className="brand-name min-w-0">Encarnación Hernández</span>
         </Link>
         <div className="flex shrink-0 items-center gap-2 min-[1440px]:gap-4">
-        <nav aria-label="Navegación principal" className="hidden min-[1440px]:block"><Menu className="flex gap-5 whitespace-nowrap" /></nav>
+        <nav aria-label={t.mainNav} className="hidden min-[1440px]:block"><Menu className="flex gap-5 whitespace-nowrap" /></nav>
+        <LangSwitch className="hidden whitespace-nowrap min-[1440px]:inline-flex" />
         <ThemeToggle />
-        <button ref={menuButton} type="button" className="nav-link min-[1440px]:hidden" onClick={() => setOpen(!open)} aria-label="Menú principal" aria-controls="menu-movil" aria-expanded={open}>
-          {open ? "cerrar" : "menú"}
+        <button ref={menuButton} type="button" className="nav-link min-[1440px]:hidden" onClick={() => setOpen(!open)} aria-label={t.menuLabel} aria-controls="menu-movil" aria-expanded={open}>
+          {open ? t.close : t.menu}
         </button>
         </div>
       </div>
-      <nav id="menu-movil" hidden={!open} aria-label="Navegación móvil" className="w-full px-5 pb-6 md:px-16 min-[1440px]:hidden">
+      <nav id="menu-movil" hidden={!open} aria-label={t.mobileNav} className="w-full px-5 pb-6 md:px-16 min-[1440px]:hidden">
         <Menu className="flex flex-col" onNavigate={() => setOpen(false)} />
+        <LangSwitch className="mt-2 inline-flex" onNavigate={() => setOpen(false)} />
       </nav>
     </header>
   );

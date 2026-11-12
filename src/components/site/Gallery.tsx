@@ -3,18 +3,21 @@ import type { Pieza } from "@/data/obra";
 import { WorkImage } from "@/components/site/WorkCard";
 import { Dialog, DialogContent, DialogTitle, DialogDescription, DialogTrigger } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
+import { useT } from "@/i18n";
 
 export type GalleryItem = { pieza: Pieza; serie: string };
 
 function Dato({ k, v }: { k: string; v?: string | undefined }) {
+  const t = useT().gallery;
   return (
     <div className="grid grid-cols-[7rem_1fr] gap-4 py-2 text-sm">
-      <dt className="text-muted-foreground">{k}</dt><dd>{v ?? "Por añadir"}</dd>
+      <dt className="text-muted-foreground">{k}</dt><dd>{v ?? t.porAnadir}</dd>
     </div>
   );
 }
 
 export function MasonryGallery({ items, tone = "light" }: { items: GalleryItem[]; tone?: "light" | "dark" }) {
+  const t = useT().gallery;
   const tile = tone === "dark" ? "bg-tile-dark" : "bg-tile-light";
   const [sel, setSel] = useState<GalleryItem | null>(null);
   const opener = useRef<HTMLButtonElement | null>(null);
@@ -26,7 +29,7 @@ export function MasonryGallery({ items, tone = "light" }: { items: GalleryItem[]
           return (
             <li key={p.id}>
               <DialogTrigger asChild>
-                <Button variant="gallery" size="gallery" onClick={(e) => { opener.current = e.currentTarget; setSel(it); }} aria-label={`Ver detalle de ${p.titulo}`}>
+                <Button variant="gallery" size="gallery" onClick={(e) => { opener.current = e.currentTarget; setSel(it); }} aria-label={t.detalle(p.titulo)}>
                   {p.imagen
                     ? <span className={`work-frame flex aspect-[4/5] items-center justify-center p-4 ${tile}`}><img src={p.imagen} alt={p.alt ?? `${p.titulo}. ${p.descripcion}`} loading="lazy" className="h-full w-full object-contain" /></span>
                     : <WorkImage p={p} className="aspect-[4/5]" />}
@@ -50,10 +53,10 @@ export function MasonryGallery({ items, tone = "light" }: { items: GalleryItem[]
               <DialogTitle className="signature text-3xl tracking-normal">{p.titulo}</DialogTitle>
               <DialogDescription className={p.descripcion ? "mt-4 text-base" : "sr-only"}>{p.descripcion || p.alt || p.titulo}</DialogDescription>
               <dl className="mt-6">
-                {(p.anio || p.placeholder) && <Dato k="Año" v={p.anio} />}
-                {(p.material || p.placeholder) && <Dato k="Material" v={p.material} />}
-                {p.tecnica && <Dato k="Técnica" v={p.tecnica} />}
-                {(p.medidas || p.placeholder) && <Dato k="Medidas" v={p.medidas} />}
+                {(p.anio || p.placeholder) && <Dato k={t.anio} v={p.anio} />}
+                {(p.material || p.placeholder) && <Dato k={t.material} v={p.material} />}
+                {p.tecnica && <Dato k={t.tecnica} v={p.tecnica} />}
+                {(p.medidas || p.placeholder) && <Dato k={t.medidas} v={p.medidas} />}
               </dl>
             </div>
           </div>

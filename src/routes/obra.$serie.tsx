@@ -1,38 +1,26 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
-import { getSerie } from "@/data/obra";
-import { MasonryGallery } from "@/components/site/Gallery";
+import { SeriePage } from "@/components/pages/Obra";
+import { contentFor, seo, uiFor } from "@/i18n";
+
+const lang = "es" as const;
 
 export const Route = createFileRoute("/obra/$serie")({
   loader: ({ params }) => {
-    const serie = getSerie(params.serie);
+    const serie = contentFor(lang).series.find((s) => s.slug === params.serie);
     if (!serie) throw notFound();
     return { slug: serie.slug };
   },
   head: ({ loaderData }) => {
-    const s = loaderData ? getSerie(loaderData.slug) : undefined;
-    const t = s ? `${s.nombre} — Encarnación Hernández` : "Serie no disponible";
-    return {
-      meta: [
-        { title: t },
-        { name: "description", content: s?.intro ?? "Serie no encontrada." },
-        { property: "og:title", content: t },
-        { property: "og:description", content: s?.intro ?? "Serie no encontrada." },
-        { property: "og:type", content: "website" },
-        { name: "twitter:card", content: "summary_large_image" },
-      ],
-    };
+    const s = loaderData ? contentFor(lang).series.find((x) => x.slug === loaderData.slug) : undefined;
+    const meta = uiFor(lang).meta;
+    const title = s ? `${s.nombre} — Encarnación Hernández` : meta.serieMissing;
+    const description = s?.intro ?? meta.serieMissingDesc;
+    return seo(lang, `/obra/${loaderData?.slug ?? ""}`, { title, description });
   },
-  component: SeriePage,
+  component: Serie,
 });
 
-function SeriePage() {
+function Serie() {
   const { slug } = Route.useLoaderData();
-  const serie = getSerie(slug);
-  if (!serie) return null;
-  return (
-    <>
-      <h1 className="sr-only">{serie.nombre}</h1>
-      <MasonryGallery tone={serie.slug === "joyas-de-autor" ? "dark" : "light"} items={serie.piezas.map((pieza) => ({ pieza, serie: serie.nombre }))} />
-    </>
-  );
+  return <SeriePage slug={slug} />;
 }

@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -13,6 +14,7 @@ import { useEffect, type ReactNode } from "react";
 import { Header, Footer } from "@/components/site/Header";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { LANG_KEY, browserLang, langFromPath, pathInLang, uiFor, type Lang } from "@/i18n";
 
 function NotFoundComponent() {
   return (
@@ -107,8 +109,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootShell({ children }: { children: ReactNode }) {
+  const lang = langFromPath(useRouterState({ select: (s) => s.location.pathname }));
   return (
-    <html lang="es" suppressHydrationWarning>
+    <html lang={lang} suppressHydrationWarning>
       <head>
         <HeadContent />
         <script dangerouslySetInnerHTML={{ __html: `try{var t=localStorage.getItem("tema");if(t==="oscuro"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark")}catch(e){}` }} />
@@ -123,11 +126,31 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const router = useRouter();
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const lang = langFromPath(pathname);
+  // Arriving at the home page: use the remembered language, or English when the browser isn't Spanish.
+  // Direct links to an inner page, and search engines, always get the language in the address.
+  useEffect(() => {
+    if (pathname !== "/" && pathname !== "/en" && pathname !== "/en/") return;
+    if (/bot|crawl|spider|slurp/i.test(navigator.userAgent)) return;
+    let pref: Lang;
+    try {
+      const saved = localStorage.getItem(LANG_KEY);
+      pref = saved === "es" || saved === "en" ? saved : browserLang(navigator.languages?.length ? navigator.languages : [navigator.language]);
+    } catch { return; }
+    if (pref === lang) return;
+    // Wait until hydration has settled before changing page.
+    const id = window.setTimeout(() => void router.navigate({ href: pathInLang(pathname, pref), replace: true }), 50);
+    return () => window.clearTimeout(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  useEffect(() => { document.documentElement.lang = lang; }, [lang]);
 
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <a href="#contenido" className="skip-link">Saltar al contenido</a>
+      <a href="#contenido" className="skip-link">{uiFor(lang).skip}</a>
       <Header />
       <div>
         <main id="contenido" tabIndex={-1} className="pt-8 lg:pt-12"><Outlet /></main>

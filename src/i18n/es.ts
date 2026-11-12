@@ -1,0 +1,97 @@
+// Textos en español: la interfaz está aquí; el contenido largo vive en src/data/*.
+import { series } from "@/data/obra";
+import { trayectoria } from "@/data/trayectoria";
+import { actualidad } from "@/data/actualidad";
+import { exposicionesConImagenes, otrasExposiciones } from "@/data/exposiciones";
+
+export const ui = {
+  nav: { obra: "obra", exposiciones: "exposiciones", textos: "textos", actualidad: "actualidad", artista: "la artista", contacto: "contacto" },
+  header: {
+    home: "Encarnación Hernández – Inicio", mainNav: "Navegación principal", mobileNav: "Navegación móvil", menuLabel: "Menú principal",
+    menu: "menú", close: "cerrar", dark: "modo oscuro", light: "modo claro", switchTo: "view in English",
+  },
+  skip: "Saltar al contenido",
+  meta: {
+    home: { title: "Encarnación Hernández — Escultora, orfebre y pintora", description: "Clásica modernidad: escultura en bronce a la cera perdida, joyas de autor, pintura y obra gráfica.", og: "Clásica modernidad. Escultura en bronce, joyas de autor, pintura y obra gráfica." },
+    obra: { title: "Obra — Encarnación Hernández", description: "Escultura, joyas de autor, pintura y obra gráfica de Encarnación Hernández.", og: "Cuatro series: escultura, joyas de autor, pintura y obra gráfica." },
+    obraIndex: { title: "Catálogo de obra — Encarnación Hernández", description: "Escultura, joyas de autor, pintura y obra gráfica de Encarnación Hernández.", og: "Cuatro series: escultura, joyas de autor, pintura y obra gráfica." },
+    serieMissing: "Serie no disponible", serieMissingDesc: "Serie no encontrada.",
+    exposiciones: { title: "Exposiciones — Encarnación Hernández", description: "Exposición destacada, exposiciones recientes y vistas de sala de Encarnación Hernández.", og: "Retrospectiva en el Rectorado de la Universidad de Málaga y exposiciones recientes." },
+    textos: { title: "Textos — Encarnación Hernández", description: "Textos críticos sobre la obra de Encarnación Hernández, de Rosario Camacho Martínez y otros autores.", og: "«Es en la escultura donde su voluntad se afirma.» Rosario Camacho Martínez." },
+    actualidad: { title: "Actualidad — Encarnación Hernández", description: "Proyectos y exposiciones recientes de Encarnación Hernández.", og: "Proyectos en curso y exposiciones recientes." },
+    artista: { title: "La artista — Encarnación Hernández", description: "Escultora nacida en Casillas de Flores (Salamanca), licenciada en Escultura por Bellas Artes de San Fernando.", og: "Bronce, barro, piedra, vidrio y joyas de autor." },
+    contacto: { title: "Contacto — Encarnación Hernández", description: "Contacta con Encarnación Hernández. Majadahonda, Madrid.", og: "Escríbeme a ehrozas@gmail.com." },
+    trayectoria: { title: "Trayectoria — Encarnación Hernández", description: "Formación, premios y exposiciones de Encarnación Hernández.", og: "Formación, premios y exposiciones." },
+  },
+  home: {
+    h1: "Encarnación Hernández", heroLabel: "A Núñez Solé", heroAlt: "A Núñez Solé, cabeza de bronce sobre peana",
+    lema: "Lema", statement: ["la clásica modernidad", "de encarnación hernández"],
+    obra: "obra", textos: "textos", actualidad: "actualidad", expo: "exposiciones", artista: "la artista", contacto: "contacto",
+    cita: "Es en la escultura donde su voluntad se afirma.",
+    leerTextos: "leer textos →", verActualidad: "ver toda la actualidad →", verExpos: "ver exposiciones →", conocer: "conocer a la artista →",
+    cartelAlt: (t: string) => `Cartel de la exposición «${t}»`,
+    carteles: [
+      { titulo: "esculturas y pinturas", lugar: "las rozas · 2023" },
+      { titulo: "vuelvo a málaga", lugar: "sala alfajar, málaga · 2022" },
+      { titulo: "mitos, evocaciones y otras historias", lugar: "villanueva de la cañada · 2016" },
+    ],
+    estudioAlt: "Encarnación Hernández trabajando en una cabeza de escayola en su estudio, 2008",
+    bio: "Nacida en Casillas de Flores (Salamanca), se licenció en Escultura en 1977 por la Facultad de Bellas Artes de San Fernando de Madrid. Trabaja el bronce mediante la fundición a la cera perdida, el barro y la piedra.",
+  },
+  obra: { h1: "obra", seriesNav: "Series de obra" },
+  gallery: { detalle: (t: string) => `Ver detalle de ${t}`, anio: "Año", material: "Material", tecnica: "Técnica", medidas: "Medidas", porAnadir: "Por añadir", pendiente: "Imagen pendiente" },
+  expo: {
+    h1: "exposiciones", destacada: "exposición destacada", titulo: "esculturas, pinturas y joyas",
+    lugar: "sala de exposiciones del rectorado de la universidad de málaga", fechas: "4 – 30 de julio de 2008",
+    descripcion: "exposición individual retrospectiva con pintura, escultura en bronce y vidrio, y joyas de autor en plata. cerró el ciclo de exposiciones dedicado a artistas vinculados a la axarquía.",
+    catalogoAlt: "Portada del catálogo de la exposición «Esculturas, pinturas y joyas», con una cabeza femenina de terracota",
+    cita: "«La artista nos ofrece la posibilidad de pensar al sujeto desde diversos ángulos»", citaFuente: "El Punto de las Artes, agosto de 2008",
+    videoTitle: "Documental de la exposición de Encarnación Hernández en el Rectorado de la Universidad de Málaga, 2008",
+    videoCaption: "documental · centro de tecnología de la imagen, universidad de málaga, 2008",
+    fotosRectorado: [
+      "Fachada del Rectorado de la Universidad de Málaga con el cartel de la exposición",
+      "Sala de la exposición con pinturas y bronces",
+      "Vista general de la sala de exposiciones",
+      "Cabezas de bronce sobre peanas ante la muralla",
+      "Detalle de la Sala de la Muralla",
+      "Cabeza de bronce",
+      "Máscara de bronce",
+      "Joyas de plata en vitrina",
+    ],
+    ampliar: (a: string) => `Ampliar: ${a}`, flechas: "Usa las flechas izquierda y derecha para ver las demás fotos.",
+    recientes: "Exposiciones recientes", cartelAlt: (t: string) => `Cartel de la exposición «${t}»`,
+    salaAlt: "Vista panorámica de la exposición «Vuelvo a Málaga» en Sala Alfajar",
+    vistas: "Vistas de sala", vista: "Vista de sala", ampliarVista: (n: number) => `Ampliar vista de sala ${n}`,
+    vistaAlt: "Vista de sala de una exposición de Encarnación Hernández con esculturas y pinturas",
+    todas: "Ver todas las exposiciones desde 1982",
+  },
+  textos: {
+    h1: "textos", palenciaCargo: "presidenta de la Real Academia de Bellas Artes de San Telmo, Málaga · texto para la exposición de Palencia, 2025",
+    abrir: "leer texto completo", cerrar: "cerrar texto", original: "",
+  },
+  actualidad: { h1: "actualidad" },
+  artista: {
+    retratoAlt: "Encarnación Hernández trabajando en un relieve clásico durante su formación en Madrid",
+    retratoCap: "Trabajando en un relieve clásico durante su formación en Madrid.",
+    titulo: "La materia como forma de expresión",
+    bio: [
+      "Nacida en Casillas de Flores (Salamanca), se licenció en Escultura en 1977 por la Facultad de Bellas Artes de San Fernando de Madrid.",
+      "Trabaja el bronce mediante la fundición a la cera perdida, el barro y la piedra. Desde el año 2000 trabaja también el vidrio, oficio que aprendió en la Real Fábrica de Cristales de La Granja.",
+      "Sus joyas de autor nacen de su tesis doctoral, «La joya como escultura»: cada joya es una escultura hecha para llevarse puesta.",
+      "Desde hace más de veinte años está vinculada a la comarca de la Axarquía, en Málaga, donde sigue exponiendo y trabajando hoy.",
+    ],
+    taller: "El taller", tallerFrase: "Abrir el horno. Acabar la pieza fundida. Romper el molde: el único momento en que se ve si ha salido.",
+    estudioAlt: "Encarnación Hernández trabajando en una cabeza de escayola en su estudio, 2008",
+    fotos: [
+      { cap: "Abriendo el horno", alt: "Abriendo el horno de fundición a la cera perdida" },
+      { cap: "Acabado", alt: "Acabado de una pieza recién fundida" },
+      { cap: "Rompiendo el molde", alt: "Rompiendo el molde para liberar la pieza fundida" },
+    ],
+  },
+  contacto: { titulo: "Hablemos", ubicacion: "Ubicación", lugar: "Majadahonda, Madrid, España", redes: "Redes" },
+  trayectoria: { h1: "trayectoria" },
+};
+
+export type Ui = typeof ui;
+
+export const contenido = { series, trayectoria, actualidad, exposicionesConImagenes, otrasExposiciones };
