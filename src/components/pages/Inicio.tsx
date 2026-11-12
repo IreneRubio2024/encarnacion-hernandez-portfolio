@@ -17,7 +17,9 @@ const imagenes = [cartel.url, malagaCartel.url, mitosCartel.url];
 function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
     <section aria-labelledby={id} className={SECTION}>
-      <h2 id={id} className="sr-only">{title}</h2>
+      <h2 id={id} className="sr-only">
+        {title}
+      </h2>
       <Reveal>{children}</Reveal>
     </section>
   );
@@ -34,17 +36,35 @@ export function Inicio() {
       <div className="home-section flex flex-col items-center pt-4">
         <Link to={r.serie} params={{ serie: "escultura" }} aria-label={t.heroLabel} className="intro block">
           <img src={nunez.url} alt={t.heroAlt} className="dark:hidden h-[min(600px,55vh)] w-auto object-contain" />
-          <img src={nunezOscuro.url} alt={t.heroAlt} className="hidden h-[min(600px,55vh)] w-auto object-contain dark:block" />
+          <img
+            src={nunezOscuro.url}
+            alt={t.heroAlt}
+            className="hidden h-[min(600px,55vh)] w-auto object-contain dark:block"
+          />
         </Link>
-        <span aria-hidden="true" className="intro mt-10 text-xl text-muted-foreground" style={{ animationDelay: "400ms" }}>↓</span>
+        <span
+          aria-hidden="true"
+          className="intro mt-10 text-xl text-muted-foreground"
+          style={{ animationDelay: "400ms" }}
+        >
+          ↓
+        </span>
       </div>
 
       <section aria-label={t.lema} className={SECTION}>
-        <Reveal><p className="home-statement">{t.statement[0]}<br />{t.statement[1]}</p></Reveal>
+        <Reveal>
+          <p className="home-statement">
+            {t.statement[0]}
+            <br />
+            {t.statement[1]}
+          </p>
+        </Reveal>
       </section>
 
       <section aria-labelledby="h-obra" className={SECTION}>
-        <h2 id="h-obra" className="sr-only">{t.obra}</h2>
+        <h2 id="h-obra" className="sr-only">
+          {t.obra}
+        </h2>
         <ul className="grid grid-cols-1 gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-4">
           {series.map((s, i) => {
             const p = s.piezas[0];
@@ -53,9 +73,18 @@ export function Inicio() {
                 <Reveal delay={i * 120}>
                   <Link to={r.serie} params={{ serie: s.slug }} className="group block">
                     <span className="block aspect-[4/5] overflow-hidden">
-                      {p?.imagen && <img src={p.imagen} alt={p.alt ?? p.titulo} loading="lazy" className="h-full w-full object-cover transition-opacity duration-300 ease-out group-hover:opacity-80" />}
+                      {p?.imagen && (
+                        <img
+                          src={p.imagen}
+                          alt={p.alt ?? p.titulo}
+                          loading="lazy"
+                          className="h-full w-full object-cover transition-opacity duration-300 ease-out group-hover:opacity-80"
+                        />
+                      )}
                     </span>
-                    <span className="mt-4 block text-center text-xl font-semibold group-hover:underline">{s.nombre.toLowerCase()}</span>
+                    <span className="mt-4 block text-center text-xl font-semibold group-hover:underline">
+                      {s.nombre.toLowerCase()}
+                    </span>
                   </Link>
                 </Reveal>
               </li>
@@ -66,9 +95,13 @@ export function Inicio() {
 
       <Section id="h-textos" title={t.textos}>
         <div className="mx-auto max-w-[960px]">
-          <blockquote className="home-quote" lang="es">«{t.cita}»</blockquote>
+          <blockquote className="home-quote" lang="es">
+            «{t.cita}»
+          </blockquote>
           <p className="mt-6 text-sm text-muted-foreground">{textoPalencia.autora.toLowerCase()}</p>
-          <Link to={r.textos} className={CTA}>{t.leerTextos}</Link>
+          <Link to={r.textos} className={CTA}>
+            {t.leerTextos}
+          </Link>
         </div>
       </Section>
 
@@ -77,12 +110,15 @@ export function Inicio() {
           <ul className="space-y-4 text-xl">
             {actualidad.slice(0, 2).map((a) => (
               <li key={a.titulo}>
-                <span className="text-muted-foreground">{a.fecha}</span>{" · "}
+                <span className="text-muted-foreground">{a.fecha}</span>
+                {" · "}
                 <span className="font-semibold">{a.titulo}</span>
               </li>
             ))}
           </ul>
-          <Link to={r.actualidad} className={CTA}>{t.verActualidad}</Link>
+          <Link to={r.actualidad} className={CTA}>
+            {t.verActualidad}
+          </Link>
         </div>
       </Section>
 
@@ -90,7 +126,12 @@ export function Inicio() {
         <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
           {t.carteles.map((e, i) => (
             <figure key={e.titulo} className="min-w-0">
-              <img src={imagenes[i]} alt={t.cartelAlt(e.titulo)} loading="lazy" className="block aspect-square w-full object-contain" />
+              <img
+                src={imagenes[i]}
+                alt={t.cartelAlt(e.titulo)}
+                loading="lazy"
+                className="block aspect-square w-full object-contain"
+              />
               <figcaption className="mt-4 text-center text-[15px] leading-relaxed">
                 <span className="block">{e.titulo}</span>
                 <span className="block text-muted-foreground">{e.lugar}</span>
@@ -98,7 +139,9 @@ export function Inicio() {
             </figure>
           ))}
         </div>
-        <Link to={r.exposiciones} className={CTA}>{t.verExpos}</Link>
+        <Link to={r.exposiciones} className={CTA}>
+          {t.verExpos}
+        </Link>
       </Section>
 
       <Section id="h-artista" title={t.artista}>
@@ -106,14 +149,34 @@ export function Inicio() {
           <img src={estudio.url} alt={t.estudioAlt} loading="lazy" className="mx-auto h-auto w-full max-w-[495px]" />
           <div className="reading-text mx-auto mt-8 max-w-[640px] text-xl leading-relaxed">
             <p className="lowercase">{t.bio}</p>
-            <Link to={r.artista} className={CTA}>{t.conocer}</Link>
+            <Link to={r.artista} className={CTA}>
+              {t.conocer}
+            </Link>
           </div>
         </div>
       </Section>
 
       <Section id="h-contacto" title={t.contacto}>
         <div className="text-center">
-          <a href="mailto:ehrozas@gmail.com" className="nav-link break-all text-xl font-semibold">ehrozas@gmail.com</a>
+          {invierno?.imagen && (
+            <img
+              src={invierno.imagen}
+              alt={invierno.alt ?? invierno.titulo}
+              loading="lazy"
+              className="mx-auto block h-auto w-full max-w-[640px]"
+            />
+          )}
+          <Link
+            to={r.contacto}
+            className="nav-link mt-16 inline-block text-[30px] font-semibold leading-tight md:text-[44px]"
+          >
+            {lang === "es" ? "contacta con encarnación →" : "contact encarnación →"}
+          </Link>
+          <p className="reading-text mx-auto mt-7 max-w-[560px] text-lg leading-relaxed">
+            {lang === "es"
+              ? "encargos, exposiciones o cualquier consulta sobre su obra."
+              : "commissions, exhibitions or any enquiry about her work."}
+          </p>
         </div>
       </Section>
     </div>
