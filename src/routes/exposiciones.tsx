@@ -10,6 +10,7 @@ import v07 from "@/assets/vista-sala-07.jpg.asset.json";
 import v08 from "@/assets/vista-sala-08.jpg.asset.json";
 import v09 from "@/assets/vista-sala-09.jpg.asset.json";
 import v10 from "@/assets/vista-sala-10.jpg.asset.json";
+import catalogo from "@/assets/exposicion-rectorado-2008-catalogo.jpg.asset.json";
 import { Reveal } from "@/components/site/Reveal";
 import { Dialog, DialogContent, DialogTitle, DialogDescription, DialogTrigger } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
@@ -41,15 +42,14 @@ function Exposiciones() {
 
       <section aria-labelledby="destacada" className="grid gap-10 md:grid-cols-12">
         <Reveal className="md:col-span-6">
-          <div role="img" aria-label="Foto de la exposición pendiente" className="placeholder-box aspect-[4/3]">
-            <span>Foto de la exposición pendiente</span>
-          </div>
+          <img src={catalogo.url} alt="Portada del catálogo de la exposición «Esculturas, pinturas y joyas», con una cabeza femenina de terracota" className="block h-auto w-full object-contain" />
         </Reveal>
         <Reveal className="md:col-span-6" delay={150}>
-          <h2 id="destacada" className="eyebrow mb-3">Exposición destacada</h2>
-          <p className="display-lg mb-2">Exposición retrospectiva en el Rectorado de la Universidad de Málaga</p>
-          <p className="mb-6 text-muted-foreground">julio de 2008</p>
-          <p className="leading-relaxed">Exposición individual retrospectiva con pintura, escultura en bronce y vidrio, y joyas de autor en plata. Un hito en su trayectoria artística.</p>
+          <h2 id="destacada" className="eyebrow mb-3">exposición destacada</h2>
+          <p className="display-lg mb-2">esculturas, pinturas y joyas</p>
+          <p className="mb-2">sala de exposiciones del rectorado de la universidad de málaga</p>
+          <p className="mb-6 text-muted-foreground">4 – 30 de julio de 2008</p>
+          <p className="leading-relaxed">exposición individual retrospectiva con pintura, escultura en bronce y vidrio, y joyas de autor en plata. cerró el ciclo de exposiciones dedicado a artistas vinculados a la axarquía.</p>
           <blockquote className="mt-6">
             <p className="signature text-2xl italic tracking-normal">«La artista nos ofrece la posibilidad de pensar al sujeto desde diversos ángulos»</p>
             <footer className="mt-3 text-sm text-muted-foreground">El Punto de las Artes, agosto de 2008</footer>
