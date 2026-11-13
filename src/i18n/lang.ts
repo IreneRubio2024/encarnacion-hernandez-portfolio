@@ -1,4 +1,5 @@
 import { useRouterState } from "@tanstack/react-router";
+import { absUrl, type ShareImage } from "@/lib/site";
 
 export type Lang = "es" | "en";
 export const LANG_KEY = "idioma";
@@ -27,8 +28,9 @@ export const rutas = {
 } as const;
 
 /** head() for a page: unique title/description, canonical and hreflang alternates. */
-export function seo(lang: Lang, esPath: string, m: { title: string; description: string; ogDescription?: string; type?: string; image?: string }) {
-  const self = pathInLang(esPath, lang);
+export function seo(lang: Lang, esPath: string, m: { title: string; description: string; ogDescription?: string; type?: string; image: ShareImage }) {
+  const self = absUrl(pathInLang(esPath, lang));
+  const i = m.image;
   return {
     meta: [
       { title: m.title },
@@ -39,13 +41,18 @@ export function seo(lang: Lang, esPath: string, m: { title: string; description:
       { property: "og:url", content: self },
       { property: "og:locale", content: lang === "en" ? "en_GB" : "es_ES" },
       { name: "twitter:card", content: "summary_large_image" },
-      ...(m.image ? [{ property: "og:image", content: m.image }, { name: "twitter:image", content: m.image }] : []),
+      { property: "og:image", content: i.url },
+      { property: "og:image:width", content: String(i.width) },
+      { property: "og:image:height", content: String(i.height) },
+      { property: "og:image:alt", content: i.alt },
+      { name: "twitter:image", content: i.url },
+      { name: "twitter:image:alt", content: i.alt },
     ],
     links: [
       { rel: "canonical", href: self },
-      { rel: "alternate", hrefLang: "es", href: pathInLang(esPath, "es") },
-      { rel: "alternate", hrefLang: "en", href: pathInLang(esPath, "en") },
-      { rel: "alternate", hrefLang: "x-default", href: pathInLang(esPath, "es") },
+      { rel: "alternate", hrefLang: "es", href: absUrl(pathInLang(esPath, "es")) },
+      { rel: "alternate", hrefLang: "en", href: absUrl(pathInLang(esPath, "en")) },
+      { rel: "alternate", hrefLang: "x-default", href: absUrl(pathInLang(esPath, "es")) },
     ],
   };
 }

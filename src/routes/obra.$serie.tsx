@@ -1,6 +1,7 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { SeriePage } from "@/components/pages/Obra";
 import { contentFor, seo, uiFor } from "@/i18n";
+import { shareImages } from "@/lib/site";
 
 const lang = "es" as const;
 
@@ -15,7 +16,7 @@ export const Route = createFileRoute("/obra/$serie")({
     const meta = uiFor(lang).meta;
     const title = s ? `${s.nombre} — Encarnación Hernández` : meta.serieMissing;
     const description = s?.intro ?? meta.serieMissingDesc;
-    return seo(lang, `/obra/${loaderData?.slug ?? ""}`, { title, description });
+    return seo(lang, `/obra/${loaderData?.slug ?? ""}`, { title, description, image: shareImages.serie(lang, loaderData?.slug ?? "escultura") });
   },
   component: Serie,
 });

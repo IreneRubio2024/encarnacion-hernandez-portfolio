@@ -35,3 +35,5 @@ use the editor.
 - Keep illustrated exhibition entries and remaining list entries in a browser-safe data module so dates and duplicate prevention can be tested independently of presentation.
 - Keep home-only poster presentation independent of the exhibitions page so homepage revisions do not alter exhibition entries.
 - Keep each language's visitor-facing text in `src/i18n/es.ts` / `src/i18n/en.ts` and mirror every Spanish route under `src/routes/en.*` with the same slugs; one translations file per language stays reviewable and the switch maps pages by prefix.
+
+- Build every canonical, og:url and og:image from `SITE_URL` in `src/lib/site.ts`; the site will move to its own domain and only that constant should change.
