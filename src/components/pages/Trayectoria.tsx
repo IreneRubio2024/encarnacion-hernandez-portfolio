@@ -17,16 +17,16 @@ function Filas({ filas }: { filas: FilaTrayectoria[] }) {
   );
 }
 
-function Exposiciones({ filas }: { filas: FilaTrayectoria[] }) {
+function Exposiciones({ filas, titulo }: { filas: FilaTrayectoria[]; titulo: string }) {
   const decadas = agruparPorDecada(filas);
   return (
     <Accordion type="multiple" defaultValue={decadas.slice(0, 1).map(({ decada }) => String(decada))}>
       {decadas.map(({ decada, filas: entradas }) => (
         <AccordionItem key={decada} value={String(decada)}>
           <AccordionTrigger className="tray-decada py-4 text-foreground hover:text-primary focus-visible:outline-primary">
-            {decada}–{decada + 9}
+            <span className="sr-only">{titulo}, </span>{decada}–{decada + 9}
           </AccordionTrigger>
-          <AccordionContent className="pb-4"><Filas filas={entradas} /></AccordionContent>
+          <AccordionContent className="pb-4" role="group"><Filas filas={entradas} /></AccordionContent>
         </AccordionItem>
       ))}
     </Accordion>
@@ -50,7 +50,7 @@ export function Trayectoria() {
               <div className="tray-bio space-y-6">
                 {s.parrafos.map((p, i) => <p key={i}>{p}</p>)}
               </div>
-              {trayectoriaEs[idx]?.titulo.startsWith("Exposiciones") ? <Exposiciones filas={s.filas} /> : <Filas filas={s.filas} />}
+              {trayectoriaEs[idx]?.titulo.startsWith("Exposiciones") ? <Exposiciones filas={s.filas} titulo={s.titulo} /> : <Filas filas={s.filas} />}
               {s.etapas.length > 0 && <div className="space-y-10">
                 {s.etapas.map((etapa) => (
                   <div key={etapa.titulo} className={s.parrafos.length ? "mt-10" : ""}>

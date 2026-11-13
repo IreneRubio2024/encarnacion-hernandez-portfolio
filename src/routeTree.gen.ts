@@ -15,6 +15,7 @@ import { Route as ContactoRouteImport } from './routes/contacto'
 import { Route as ExposicionesRouteImport } from './routes/exposiciones'
 import { Route as LaArtistaRouteImport } from './routes/la-artista'
 import { Route as ObraRouteImport } from './routes/obra'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TextosRouteImport } from './routes/textos'
 import { Route as TrayectoriaRouteImport } from './routes/trayectoria'
 import { Route as EnIndexRouteImport } from './routes/en.index'
@@ -58,6 +59,11 @@ const LaArtistaRoute = LaArtistaRouteImport.update({
 const ObraRoute = ObraRouteImport.update({
   id: '/obra',
   path: '/obra',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TextosRoute = TextosRouteImport.update({
@@ -138,6 +144,7 @@ export interface FileRoutesByFullPath {
   '/exposiciones': typeof ExposicionesRoute
   '/la-artista': typeof LaArtistaRoute
   '/obra': typeof ObraRouteWithChildren
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/textos': typeof TextosRoute
   '/trayectoria': typeof TrayectoriaRoute
   '/en/actualidad': typeof EnActualidadRoute
@@ -159,6 +166,7 @@ export interface FileRoutesByTo {
   '/contacto': typeof ContactoRoute
   '/exposiciones': typeof ExposicionesRoute
   '/la-artista': typeof LaArtistaRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/textos': typeof TextosRoute
   '/trayectoria': typeof TrayectoriaRoute
   '/en/actualidad': typeof EnActualidadRoute
@@ -181,6 +189,7 @@ export interface FileRoutesById {
   '/exposiciones': typeof ExposicionesRoute
   '/la-artista': typeof LaArtistaRoute
   '/obra': typeof ObraRouteWithChildren
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/textos': typeof TextosRoute
   '/trayectoria': typeof TrayectoriaRoute
   '/en/actualidad': typeof EnActualidadRoute
@@ -205,6 +214,7 @@ export interface FileRouteTypes {
     | '/exposiciones'
     | '/la-artista'
     | '/obra'
+    | '/sitemap.xml'
     | '/textos'
     | '/trayectoria'
     | '/en/actualidad'
@@ -226,6 +236,7 @@ export interface FileRouteTypes {
     | '/contacto'
     | '/exposiciones'
     | '/la-artista'
+    | '/sitemap.xml'
     | '/textos'
     | '/trayectoria'
     | '/en/actualidad'
@@ -247,6 +258,7 @@ export interface FileRouteTypes {
     | '/exposiciones'
     | '/la-artista'
     | '/obra'
+    | '/sitemap.xml'
     | '/textos'
     | '/trayectoria'
     | '/en/actualidad'
@@ -270,6 +282,7 @@ export interface RootRouteChildren {
   ExposicionesRoute: typeof ExposicionesRoute
   LaArtistaRoute: typeof LaArtistaRoute
   ObraRoute: typeof ObraRouteWithChildren
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TextosRoute: typeof TextosRoute
   TrayectoriaRoute: typeof TrayectoriaRoute
   EnActualidadRoute: typeof EnActualidadRoute
@@ -324,6 +337,13 @@ declare module '@tanstack/react-router' {
       path: '/obra'
       fullPath: '/obra'
       preLoaderRoute: typeof ObraRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/textos': {
@@ -459,6 +479,7 @@ const rootRouteChildren: RootRouteChildren = {
   ExposicionesRoute: ExposicionesRoute,
   LaArtistaRoute: LaArtistaRoute,
   ObraRoute: ObraRouteWithChildren,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   TextosRoute: TextosRoute,
   TrayectoriaRoute: TrayectoriaRoute,
   EnActualidadRoute: EnActualidadRoute,
