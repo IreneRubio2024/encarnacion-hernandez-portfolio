@@ -93,7 +93,7 @@ export function Exposiciones() {
         <Galeria fotos={vistas.map((src, i) => ({ src, alt: ALT, label: t.ampliarVista(i + 1) }))} className="" />
       </section>
 
-      <div className="pt-20"><Link to={rutas[lang].trayectoria} className="nav-link">{t.todas}</Link></div>
+      <div className="pt-20"><Link to={rutas[lang].trayectoria} hash="exposiciones" className="nav-link">{t.todas}</Link></div>
     </div>
   );
 }

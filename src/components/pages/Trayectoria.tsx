@@ -1,7 +1,8 @@
 import { Reveal } from "@/components/site/Reveal";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { agruparPorDecada, trayectoria as trayectoriaEs, type FilaTrayectoria } from "@/data/trayectoria";
-import { useContent, useT } from "@/i18n";
+import { Link } from "@tanstack/react-router";
+import { rutas, useContent, useLang, useT } from "@/i18n";
 
 function Filas({ filas }: { filas: FilaTrayectoria[] }) {
   return (
@@ -35,12 +36,14 @@ function Exposiciones({ filas }: { filas: FilaTrayectoria[] }) {
 export function Trayectoria() {
   const t = useT().trayectoria;
   const { trayectoria } = useContent();
+  const lang = useLang();
   return (
     <div className="container-site">
       <h1 className="sr-only">{t.h1}</h1>
+      <Link to={rutas[lang].artista} className="nav-link mb-10 inline-block text-sm">{t.volver}</Link>
       <div className="space-y-16 md:space-y-20">
         {trayectoria.map((s, idx) => (
-          <section key={s.titulo} className="grid gap-8 md:grid-cols-12 md:gap-10">
+          <section key={s.titulo} id={trayectoriaEs[idx]?.titulo.startsWith("Exposiciones") ? "exposiciones" : undefined} className="scroll-mt-32 grid gap-8 md:grid-cols-12 md:gap-10">
             <Reveal className="md:col-span-4"><h2 className="display-lg max-w-sm">{s.titulo}</h2></Reveal>
             <div className="min-w-0 md:col-span-8">
               <div className="space-y-6 text-base leading-relaxed">

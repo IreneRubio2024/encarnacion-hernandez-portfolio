@@ -78,6 +78,7 @@ export const ui = {
     retratoAlt: "Encarnación Hernández trabajando en un relieve clásico durante su formación en Madrid",
     retratoCap: "Trabajando en un relieve clásico durante su formación en Madrid.",
     titulo: "La materia como forma de expresión",
+    verTrayectoria: "ver trayectoria completa →", verTrayectoriaNota: "nota biográfica, formación, premios, colecciones y exposiciones",
     bio: [
       "Nacida en Casillas de Flores (Salamanca), se licenció en Escultura en 1977 por la Facultad de Bellas Artes de San Fernando de Madrid.",
       "Trabaja el bronce mediante la fundición a la cera perdida, el barro y la piedra. Desde el año 2000 trabaja también el vidrio, oficio que aprendió en la Real Fábrica de Cristales de La Granja.",
@@ -93,7 +94,7 @@ export const ui = {
     ],
   },
   contacto: { titulo: "Hablemos", ubicacion: "Ubicación", lugar: "Majadahonda, Madrid, España", redes: "Redes" },
-  trayectoria: { h1: "trayectoria" },
+  trayectoria: { h1: "trayectoria", volver: "← la artista" },
 };
 
 export type Ui = typeof ui;

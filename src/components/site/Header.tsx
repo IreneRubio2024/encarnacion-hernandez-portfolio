@@ -9,10 +9,13 @@ const nav = ["obra", "exposiciones", "textos", "actualidad", "artista", "contact
 function Menu({ onNavigate, className = "" }: { onNavigate?: () => void; className?: string }) {
   const lang = useLang();
   const t = useT().nav;
+  const pathname = useRouterState({ select: (st) => st.location.pathname });
+  // Trayectoria belongs to the "la artista" section, so that item stays current there.
+  const enTrayectoria = pathname.replace(/\/$/, "") === rutas[lang].trayectoria;
   return (
     <ul className={className}>
-      {nav.map((k) => ({ to: rutas[lang][k], label: t[k] })).map((n) => (
-        <li key={n.to}><Link to={n.to} className="nav-link" activeOptions={{ exact: false, includeHash: false, includeSearch: false }} activeProps={{ "aria-current": "page" }} inactiveProps={{ "aria-current": undefined }} onClick={onNavigate}>{n.label}</Link></li>
+      {nav.map((k) => ({ k, to: rutas[lang][k], label: t[k] })).map((n) => (
+        <li key={n.to}><Link to={n.to} className="nav-link" activeOptions={{ exact: false, includeHash: false, includeSearch: false }} activeProps={{ "aria-current": "page" }} inactiveProps={{ "aria-current": n.k === "artista" && enTrayectoria ? "page" : undefined }} onClick={onNavigate}>{n.label}</Link></li>
       ))}
     </ul>
   );
@@ -78,7 +81,7 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40 bg-background">
       <div className="mx-auto flex max-w-[96rem] items-center justify-between gap-4 min-[1440px]:gap-12 px-5 py-5 md:px-16 md:py-8">
-        <Link to={rutas[lang].inicio} aria-label={t.home} className="flex min-w-0 items-center gap-3 sm:gap-4 min-[1440px]:shrink-0" onClick={() => setOpen(false)}>
+        <Link to={rutas[lang].inicio} activeOptions={{ exact: true }} aria-label={t.home} className="flex min-w-0 items-center gap-3 sm:gap-4 min-[1440px]:shrink-0" onClick={() => setOpen(false)}>
           <img src={logo.url} alt="" className="intro logo-mark h-7 w-auto shrink-0 min-[480px]:h-10 sm:h-[52px]" />
           <span className="brand-name min-w-0">Encarnación Hernández</span>
         </Link>

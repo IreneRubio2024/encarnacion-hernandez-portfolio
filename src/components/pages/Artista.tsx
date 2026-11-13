@@ -4,13 +4,15 @@ import horno from "@/assets/abriendo-el-horno.jpg.asset.json";
 import acabado from "@/assets/acabado.jpg.asset.json";
 import molde from "@/assets/rompiendo-el-molde.jpg.asset.json";
 import { Reveal } from "@/components/site/Reveal";
-import { useT } from "@/i18n";
+import { Link } from "@tanstack/react-router";
+import { rutas, useLang, useT } from "@/i18n";
 
 export const retratoUrl = retrato.url;
 const fotos = [horno.url, acabado.url, molde.url];
 
 export function Artista() {
   const t = useT().artista;
+  const lang = useLang();
   return (
     <>
     <div className="container-site grid gap-12 md:grid-cols-12">
@@ -25,6 +27,8 @@ export function Artista() {
         <div className="space-y-5 leading-relaxed">
           {t.bio.map((p) => <p key={p}>{p}</p>)}
         </div>
+        <Link to={rutas[lang].trayectoria} className="nav-link mt-8 text-xl font-semibold">{t.verTrayectoria}</Link>
+        <p className="mt-2 text-sm text-muted-foreground">{t.verTrayectoriaNota}</p>
       </Reveal>
     </div>
     <section aria-labelledby="taller" className="container-site pt-24">

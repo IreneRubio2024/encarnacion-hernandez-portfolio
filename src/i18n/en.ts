@@ -78,6 +78,7 @@ export const ui: Ui = {
     retratoAlt: "Encarnación Hernández working on a classical relief during her training in Madrid",
     retratoCap: "Working on a classical relief during her training in Madrid.",
     titulo: "Matter as a form of expression",
+    verTrayectoria: "see full biography and CV →", verTrayectoriaNota: "biography, training, awards, collections and exhibitions",
     bio: [
       "Born in Casillas de Flores (Salamanca), she graduated in Sculpture in 1977 from the Facultad de Bellas Artes de San Fernando in Madrid.",
       "She works in bronze using lost-wax casting, in clay and in stone. Since 2000 she has also worked in glass, a craft she learnt at the Real Fábrica de Cristales de La Granja.",
@@ -93,7 +94,7 @@ export const ui: Ui = {
     ],
   },
   contacto: { titulo: "Let's talk", ubicacion: "Location", lugar: "Majadahonda, Madrid, Spain", redes: "Social media" },
-  trayectoria: { h1: "career" },
+  trayectoria: { h1: "career", volver: "← the artist" },
 };
 
 // ——— Work: series names, introductions and artwork descriptions (titles stay in Spanish) ———
