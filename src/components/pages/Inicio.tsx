@@ -108,13 +108,12 @@ export function Inicio() {
       </Section>
 
       <Section id="h-actualidad" title={t.actualidad}>
-        <div>
-          <ul className="space-y-4 text-xl">
+        <div className="mx-auto max-w-[760px] text-center">
+          <ul className="grid grid-cols-1 gap-12 md:grid-cols-2">
             {actualidad.slice(0, 2).map((a) => (
               <li key={a.titulo}>
-                <span className="text-muted-foreground">{a.fecha}</span>
-                {" · "}
-                <span className="font-semibold">{a.titulo}</span>
+                <p className="text-[17px] font-normal text-muted-foreground">{a.fecha}</p>
+                <p className="mt-2 text-[22px] font-semibold leading-[1.3]">{a.titulo}</p>
               </li>
             ))}
           </ul>
