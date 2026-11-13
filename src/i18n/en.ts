@@ -5,6 +5,7 @@ import type { Ui } from "./es";
 import type { SeccionTrayectoria } from "@/data/trayectoria";
 
 export const ui: Ui = {
+  noExiste: { title: "Page not found · Encarnación Hernández", heading: "This page does not exist", text: "The link may be mistyped or the page may have moved.", link: "back to home →" },
   nav: { obra: "work", exposiciones: "exhibitions", textos: "texts", actualidad: "news", artista: "the artist", contacto: "contact" },
   header: {
     home: "Encarnación Hernández – Home", mainNav: "Main navigation", mobileNav: "Mobile navigation", menuLabel: "Main menu",

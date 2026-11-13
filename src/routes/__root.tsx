@@ -14,27 +14,23 @@ import { useEffect, type ReactNode } from "react";
 import { Header, Footer } from "@/components/site/Header";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { shareImages } from "@/lib/site";
 import { LANG_KEY, browserLang, langFromPath, pathInLang, uiFor, type Lang } from "@/i18n";
 
 function NotFoundComponent() {
+  const pathname = useRouterState({ select: (st) => st.location.pathname });
+  const lang = langFromPath(pathname);
+  const t = uiFor(lang).noExiste;
+  const obra = shareImages.serie(lang, "escultura");
+  useEffect(() => { document.title = t.title; }, [t.title]);
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl text-foreground">Página no encontrada</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          La página que buscas no existe o se ha movido.
-        </p>
-        <div className="mt-6">
-          <Link
-            to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-          >
-            Volver al inicio
-          </Link>
-        </div>
-      </div>
-    </div>
+    <section lang={lang} className="container-site mx-auto flex flex-col items-center py-16 text-center md:py-28">
+      <meta name="robots" content="noindex" />
+      <img src={obra.url} alt={obra.alt} className="w-full max-w-[360px] h-auto" />
+      <h1 className="display-lg mt-12">{t.heading}</h1>
+      <p className="mt-6 text-lg text-muted-foreground">{t.text}</p>
+      <Link to={lang === "en" ? "/en" : "/"} className="nav-link mt-10 text-xl">{t.link}</Link>
+    </section>
   );
 }
 
@@ -97,7 +93,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.png", type: "image/png" },
+      { rel: "icon", href: "/favicon.ico", sizes: "48x48" },
+      { rel: "icon", href: "/icon-192.png", type: "image/png", sizes: "192x192" },
+      { rel: "apple-touch-icon", href: "/apple-touch-icon.png", sizes: "180x180" },
+      { rel: "manifest", href: "/site.webmanifest" },
       { rel: "preconnect", href: "https://api.fontshare.com" },
       { rel: "stylesheet", href: "https://api.fontshare.com/v2/css?f[]=chillax@400,500,600&display=swap" },
     ],

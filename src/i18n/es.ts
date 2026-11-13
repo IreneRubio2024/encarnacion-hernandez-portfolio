@@ -5,6 +5,7 @@ import { actualidad } from "@/data/actualidad";
 import { exposicionesConImagenes, otrasExposiciones } from "@/data/exposiciones";
 
 export const ui = {
+  noExiste: { title: "Página no encontrada · Encarnación Hernández", heading: "Esta página no existe", text: "Puede que el enlace esté mal escrito o que la página se haya movido.", link: "volver al inicio →" },
   nav: { obra: "obra", exposiciones: "exposiciones", textos: "textos", actualidad: "actualidad", artista: "la artista", contacto: "contacto" },
   header: {
     home: "Encarnación Hernández – Inicio", mainNav: "Navegación principal", mobileNav: "Navegación móvil", menuLabel: "Menú principal",
