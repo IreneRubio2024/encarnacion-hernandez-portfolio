@@ -14,7 +14,7 @@ export function Contacto() {
         <div>
           <p className="eyebrow mb-2">{t.redes}</p>
           <div className="flex flex-col">
-            <a className="nav-link w-fit" href="https://www.linkedin.com/encarnacion-hernandez-rozas" target="_blank" rel="noreferrer">LinkedIn</a>
+            <a className="nav-link w-fit" href="https://www.linkedin.com/in/encarnaci%C3%B3n-hern%C3%A1ndez-rozas-59632658/" target="_blank" rel="noreferrer">LinkedIn</a>
             <a className="nav-link w-fit" href="https://www.facebook.com/encarnacion.hernandezrozas" target="_blank" rel="noreferrer">Facebook</a>
           </div>
         </div>

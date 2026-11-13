@@ -108,7 +108,7 @@ export function Footer() {
       <p className="flex flex-wrap items-center gap-x-5 text-sm text-muted-foreground">
         <a className="nav-link text-muted-foreground" href="mailto:ehrozas@gmail.com">ehrozas@gmail.com</a>
         <span>majadahonda, madrid</span>
-        <a className="nav-link text-muted-foreground" href="https://www.linkedin.com/encarnacion-hernandez-rozas" target="_blank" rel="noreferrer">linkedin</a>
+        <a className="nav-link text-muted-foreground" href="https://www.linkedin.com/in/encarnaci%C3%B3n-hern%C3%A1ndez-rozas-59632658/" target="_blank" rel="noreferrer">linkedin</a>
         <a className="nav-link text-muted-foreground" href="https://www.facebook.com/encarnacion.hernandezrozas" target="_blank" rel="noreferrer">facebook</a>
         <span>© encarnación hernández</span>
       </p>
