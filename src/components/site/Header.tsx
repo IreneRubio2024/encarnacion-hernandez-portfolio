@@ -2,6 +2,7 @@ import { Link, useRouter, useRouterState } from "@tanstack/react-router";
 import { LANG_KEY, pathInLang, rutas, useLang, useT } from "@/i18n";
 import { useEffect, useRef, useState } from "react";
 import { Moon, Sun } from "lucide-react";
+import { NombreFirma } from "@/components/NombreFirma";
 import logo from "@/assets/isotipo.png.asset.json";
 
 const nav = ["obra", "exposiciones", "textos", "actualidad", "artista", "contacto"] as const;
@@ -80,10 +81,10 @@ export function Header() {
   }, [open]);
   return (
     <header className="sticky top-0 z-40 bg-background">
-      <div className="mx-auto flex max-w-[96rem] items-center justify-between gap-4 min-[1440px]:gap-12 px-5 py-5 md:px-16 md:py-8">
-        <Link to={rutas[lang].inicio} activeOptions={{ exact: true }} aria-label={t.home} className="flex min-w-0 items-center gap-3 sm:gap-4 min-[1440px]:shrink-0" onClick={() => setOpen(false)}>
+      <div className="mx-auto flex max-w-[96rem] items-center max-sm:flex-wrap max-sm:gap-y-3 justify-between gap-4 min-[1440px]:gap-12 px-5 py-5 md:px-16 md:py-8">
+        <Link to={rutas[lang].inicio} activeOptions={{ exact: true }} aria-label={t.home} className="flex min-w-0 items-center gap-3 max-sm:contents sm:gap-4 min-[1440px]:shrink-0" onClick={() => setOpen(false)}>
           <img src={logo.url} alt="" className="intro logo-mark h-7 w-auto shrink-0 min-[480px]:h-10 sm:h-[52px]" />
-          <span className="brand-name min-w-0">Encarnación Hernández</span>
+          <NombreFirma className="max-sm:order-last" />
         </Link>
         <div className="flex shrink-0 items-center gap-2 min-[1440px]:gap-4">
         <nav aria-label={t.mainNav} className="hidden min-[1440px]:block"><Menu className="flex gap-5 whitespace-nowrap" /></nav>

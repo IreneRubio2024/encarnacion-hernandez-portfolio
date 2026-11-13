@@ -36,7 +36,7 @@ const t = (lang: Lang) => (lang === "en" ? en : es);
 export const shareImages = {
   nunez: (lang: Lang) => img(nunez.url, t(lang).home.heroAlt),
   /** 1200×630 card: sculpture, isotipo, name and tagline in the page language. */
-  tarjeta: (lang: Lang) => ({ url: absUrl((lang === "en" ? compartirEn : compartirEs).url), width: 1200, height: 630, alt: lang === "en" ? "Encarnación Hernández — classical modernity" : "Encarnación Hernández — la clásica modernidad" }),
+  tarjeta: (lang: Lang) => ({ url: absUrl((lang === "en" ? compartirEn : compartirEs).url), width: 1200, height: 630, alt: lang === "en" ? "Encarnación Hernández: classical modernity" : "Encarnación Hernández: la clásica modernidad" }),
   catalogo: (lang: Lang) => img(catalogo.url, t(lang).expo.catalogoAlt),
   estudio: (lang: Lang) => img(estudio.url, t(lang).artista.estudioAlt),
   /** First artwork image of a series; piece alt text in the page language. */
