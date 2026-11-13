@@ -189,9 +189,9 @@
 }
 
 @utility motto { font-family: var(--font-light); font-weight: 600; letter-spacing: .04em; text-transform: lowercase; }
-.brand-name { text-transform: uppercase !important; font-size: 13px; line-height: 1.2; @media (max-width: 479px) { white-space: normal !important; } @media (min-width: 480px) { font-size: 16px; } @media (min-width: 640px) { font-size: 20px; } @media (min-width: 1440px) { font-size: 24px; } font-weight: 600; letter-spacing: .06em; white-space: nowrap; }
+.brand-name { text-transform: uppercase !important; font-size: 15px; line-height: 1.2; @media (max-width: 479px) { white-space: normal !important; } @media (min-width: 480px) { font-size: 16px; } @media (min-width: 640px) { font-size: 20px; } @media (min-width: 1440px) { font-size: 24px; } font-weight: 600; letter-spacing: .06em; white-space: nowrap; }
 button, input, textarea { text-transform: inherit; }
-header .nav-link { font-size: 15px; @media (min-width: 1440px) { font-size: 18px; } white-space: nowrap; font-weight: 600; letter-spacing: 0; }
+header .nav-link { font-size: 16px; @media (min-width: 1440px) { font-size: 18px; } white-space: nowrap; font-weight: 600; letter-spacing: 0; }
 
 .home-scroll { padding-inline: 20px; }
 .home-section { width: 100%; max-width: 1120px; margin-inline: auto; text-align: center; }
@@ -231,6 +231,18 @@ header .nav-link { font-size: 15px; @media (min-width: 1440px) { font-size: 18px
 main :is(.text-xs, .text-sm, .text-\[15px\]), footer .text-sm {
   font-size: 16px; font-weight: 400; letter-spacing: .01em; line-height: 1.6;
 }
+/* Grey explanatory text (dates, captions, sources, notes): larger for comfortable reading. */
+main .text-muted-foreground:is(.text-xs, .text-sm, .text-\[15px\]), main :is(.text-xs, .text-sm, .text-\[15px\]) .text-muted-foreground { font-size: 17px; }
+footer, footer .nav-link { font-size: max(16px, 1em); }
+/* Mobile menu panel: larger links with comfortable spacing. */
+#menu-movil .nav-link { font-size: 20px; }
+#menu-movil ul { gap: 8px; }
+/* Trayectoria reading sizes. */
+.tray-bio { font-size: 18px; line-height: 1.7; }
+main .tray-bio p { font-weight: 400; line-height: 1.7; }
+.tray-row { font-size: 17px; line-height: 1.6; }
+main .tray-decada { font-size: 20px; font-weight: 600; }
+main .tray-etapa { font-size: 22px; font-weight: 600; margin-top: 16px; }
 main :is(.text-lg, .text-xl, .text-\[17px\]), main :is(.text-lg, .text-xl, .text-\[17px\]) p {
   font-weight: 500;
 }
