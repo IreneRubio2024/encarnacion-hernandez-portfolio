@@ -232,15 +232,16 @@ main :is(.text-xs, .text-sm, .text-\[15px\]), footer .text-sm {
   font-size: 16px; font-weight: 400; letter-spacing: .01em; line-height: 1.6;
 }
 /* Grey explanatory text (dates, captions, sources, notes): larger for comfortable reading. */
-main .text-muted-foreground:is(.text-xs, .text-sm, .text-\[15px\]), main :is(.text-xs, .text-sm, .text-\[15px\]) .text-muted-foreground { font-size: 17px; }
-footer, footer .nav-link { font-size: max(16px, 1em); }
+main .text-muted-foreground:is(.text-xs, .text-sm, .text-\[15px\]), main :is(.text-xs, .text-sm, .text-\[15px\]) .text-muted-foreground { font-size: 18px; }
+main .text-muted-foreground:is(.text-base, .text-\[16px\]) { font-size: 18px; }
+footer, footer .nav-link, footer .text-sm { font-size: 17px; }
 /* Mobile menu panel: larger links with comfortable spacing. */
 #menu-movil .nav-link { font-size: 20px; }
 #menu-movil ul { gap: 8px; }
 /* Trayectoria reading sizes. */
-.tray-bio { font-size: 18px; line-height: 1.7; }
+.tray-bio { font-size: 19px; line-height: 1.7; }
 main .tray-bio p { font-weight: 400; line-height: 1.7; }
-.tray-row { font-size: 17px; line-height: 1.6; }
+.tray-row { font-size: 18px; line-height: 1.6; }
 main .tray-decada { font-size: 20px; font-weight: 600; }
 main .tray-etapa { font-size: 22px; font-weight: 600; margin-top: 16px; }
 main :is(.text-lg, .text-xl, .text-\[17px\]), main :is(.text-lg, .text-xl, .text-\[17px\]) p {

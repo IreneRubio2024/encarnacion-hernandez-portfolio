@@ -8,7 +8,7 @@ function Filas({ filas }: { filas: FilaTrayectoria[] }) {
   return (
     <ul>
       {filas.map((fila, i) => (
-        <li key={i} className="tray-row grid gap-x-6 gap-y-1 py-3 sm:grid-cols-[8rem_minmax(0,1fr)]">
+        <li key={i} className="tray-row grid gap-x-6 gap-y-1 py-3 sm:grid-cols-[8.75rem_minmax(0,1fr)]">
           {fila.anio && <span className="text-muted-foreground">{fila.anio}</span>}
           <span className={fila.anio ? "min-w-0" : "min-w-0 sm:col-span-2"}>{fila.texto}</span>
         </li>
