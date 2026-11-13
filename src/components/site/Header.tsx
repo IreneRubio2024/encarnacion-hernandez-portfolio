@@ -1,7 +1,7 @@
 import { Link, useRouter, useRouterState } from "@tanstack/react-router";
 import { LANG_KEY, pathInLang, rutas, useLang, useT } from "@/i18n";
 import { useEffect, useRef, useState } from "react";
-import { Moon, Sun } from "lucide-react";
+import { Menu as MenuIcon, Moon, Sun, X } from "lucide-react";
 import { NombreFirma } from "@/components/NombreFirma";
 import logo from "@/assets/isotipo.png.asset.json";
 
@@ -81,17 +81,18 @@ export function Header() {
   }, [open]);
   return (
     <header className="sticky top-0 z-40 bg-background">
-      <div className="mx-auto flex max-w-[96rem] items-center max-sm:flex-wrap max-sm:gap-y-3 justify-between gap-4 min-[1440px]:gap-12 px-5 py-5 md:px-16 md:py-8">
-        <Link to={rutas[lang].inicio} activeOptions={{ exact: true }} aria-label={t.home} className="flex min-w-0 items-center gap-3 max-sm:contents sm:gap-4 min-[1440px]:shrink-0" onClick={() => setOpen(false)}>
-          <img src={logo.url} alt="" className="intro logo-mark h-7 w-auto shrink-0 min-[480px]:h-10 sm:h-[52px]" />
-          <NombreFirma className="max-sm:order-last" />
+      <div className="mx-auto flex max-w-[96rem] items-center justify-between gap-2 sm:gap-4 min-[1440px]:gap-12 px-5 py-5 md:px-16 md:py-8">
+        <Link to={rutas[lang].inicio} activeOptions={{ exact: true }} aria-label={t.home} className="flex min-w-0 items-center gap-2 min-[400px]:gap-3 sm:gap-4 min-[1440px]:shrink-0" onClick={() => setOpen(false)}>
+          <img src={logo.url} alt="" className="intro logo-mark h-6 w-auto shrink-0 min-[400px]:h-7 min-[480px]:h-10 sm:h-[52px]" />
+          <NombreFirma />
         </Link>
-        <div className="flex shrink-0 items-center gap-2 min-[1440px]:gap-4">
+        <div className="flex shrink-0 items-center gap-1 min-[400px]:gap-2 min-[1440px]:gap-4">
         <nav aria-label={t.mainNav} className="hidden min-[1440px]:block"><Menu className="flex gap-5 whitespace-nowrap" /></nav>
         <LangSwitch className="hidden whitespace-nowrap min-[1440px]:inline-flex" />
         <ThemeToggle />
-        <button ref={menuButton} type="button" className="nav-link min-[1440px]:hidden" onClick={() => setOpen(!open)} aria-label={t.menuLabel} aria-controls="menu-movil" aria-expanded={open}>
-          {open ? t.close : t.menu}
+        <button ref={menuButton} type="button" className="nav-link min-w-11 justify-center min-[1440px]:hidden" onClick={() => setOpen(!open)} aria-label={open ? t.close : t.menu} aria-controls="menu-movil" aria-expanded={open}>
+          <span aria-hidden="true" className="min-[400px]:hidden">{open ? <X size={22} strokeWidth={1.75} /> : <MenuIcon size={22} strokeWidth={1.75} />}</span>
+          <span aria-hidden="true" className="hidden min-[400px]:inline">{open ? t.close : t.menu}</span>
         </button>
         </div>
       </div>
