@@ -6,6 +6,6 @@ import { shareImages } from "@/lib/site";
 const m = uiFor("es").meta.actualidad;
 
 export const Route = createFileRoute("/actualidad")({
-  head: () => seo("es", "/actualidad", { title: m.title, description: m.description, ogDescription: m.og, image: shareImages.nunez("es") }),
+  head: () => seo("es", "/actualidad", { title: m.title, description: m.description, ogDescription: m.og, image: shareImages.tarjeta("es") }),
   component: Actualidad,
 });

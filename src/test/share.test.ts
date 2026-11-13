@@ -15,3 +15,12 @@ describe("link previews", () => {
     expect(shareImages.serie("es", "escultura").url).toMatch(/baco\.jpg$/);
   });
 });
+
+describe("share card", () => {
+  it("uses a 1200x630 card per language", () => {
+    const es = shareImages.tarjeta("es"), en = shareImages.tarjeta("en");
+    expect([es.width, es.height]).toEqual([1200, 630]);
+    expect(es.url).toMatch(/compartir-es\.jpg$/);
+    expect(en.url).toMatch(/compartir-en\.jpg$/);
+  });
+});

@@ -6,6 +6,6 @@ import { shareImages } from "@/lib/site";
 const m = uiFor("es").meta.textos;
 
 export const Route = createFileRoute("/textos")({
-  head: () => seo("es", "/textos", { title: m.title, description: m.description, ogDescription: m.og, image: shareImages.nunez("es") }),
+  head: () => seo("es", "/textos", { title: m.title, description: m.description, ogDescription: m.og, image: shareImages.tarjeta("es") }),
   component: Textos,
 });
