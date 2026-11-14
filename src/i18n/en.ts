@@ -51,7 +51,7 @@ export const ui: Ui = {
       "mascara-i": { premio: 'Silver medal, "XXII Certamen Nacional de Arte", Caja de Ahorros de Guadalajara.', alt: "Máscara I, bronze face with closed eyes and the award text printed in red" },
       hoplita: { premio: 'Second prize, "I Bienal de la Universidad Politécnica" de Madrid.', alt: "Hoplita, elongated sculpted head on a wooden plinth" },
     },
-    entradasAlt: { "cabeza-roja": "Cabeza roja, front view of a female bronze head with a reddish patina", "broche-4": "Broche 4, rectangular silver brooch with a face in profile and long hair in relief", "juego-de-la-oca": "El juego de la oca, drawn face with spiral earrings and the number 48", "a-irene": "A Irene, portrait in a grey headdress against a blue and green background" },
+    entradasAlt: { "cabeza-roja": "Cabeza roja, front view of a female bronze head with a reddish patina", "al-viento": "Al viento, jewellery with a face in profile and windswept hair on a dark background", "juego-de-la-oca": "El juego de la oca, drawn face with spiral earrings and the number 48", "a-irene": "A Irene, portrait in a grey headdress against a blue and green background" },
   },
   gallery: { detalle: (t: string) => `View details of ${t}`, anio: "Year", material: "Material", tecnica: "Technique", medidas: "Dimensions", porAnadir: "To be added", pendiente: "Image to follow" },
   expo: {

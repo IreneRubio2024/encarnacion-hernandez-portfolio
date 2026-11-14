@@ -51,7 +51,7 @@ export const ui = {
       "mascara-i": { premio: 'Medalla de plata en el "XXII Certamen Nacional de Arte", Caja de Ahorros de Guadalajara.', alt: "Máscara I, rostro de bronce con ojos cerrados y texto del premio impreso en rojo" },
       hoplita: { premio: 'Segundo premio en la "I Bienal de la Universidad Politécnica" de Madrid.', alt: "Hoplita, cabeza de rostro alargado sobre una peana de madera" },
     },
-    entradasAlt: { "cabeza-roja": "Cabeza roja, cabeza femenina de bronce con pátina rojiza, de frente", "broche-4": "Broche 4, broche rectangular de plata con un rostro de perfil y melena larga en relieve", "juego-de-la-oca": "El juego de la oca, rostro dibujado con pendientes en espiral y el número 48", "a-irene": "A Irene, retrato con tocado gris sobre fondo azul y verde" },
+    entradasAlt: { "cabeza-roja": "Cabeza roja, cabeza femenina de bronce con pátina rojiza, de frente", "al-viento": "Al viento, joya con rostro de perfil y cabello al viento sobre fondo oscuro", "juego-de-la-oca": "El juego de la oca, rostro dibujado con pendientes en espiral y el número 48", "a-irene": "A Irene, retrato con tocado gris sobre fondo azul y verde" },
   },
   gallery: { detalle: (t: string) => `Ver detalle de ${t}`, anio: "Año", material: "Material", tecnica: "Técnica", medidas: "Medidas", porAnadir: "Por añadir", pendiente: "Imagen pendiente" },
   expo: {

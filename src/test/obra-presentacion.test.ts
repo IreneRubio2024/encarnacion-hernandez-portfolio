@@ -3,6 +3,7 @@ import { entradasObra, premiosEscultura } from "@/data/obra-presentacion";
 import { series } from "@/data/obra";
 import oca from "@/assets/entrada-juego-de-la-oca.jpg.asset.json";
 import irene from "@/assets/entrada-a-irene.jpg.asset.json";
+import alViento from "@/assets/entrada-al-viento.jpg.asset.json";
 
 describe("work-entry image selection", () => {
   it("uses the catalogue photograph of Cabeza roja for sculpture", () => {
@@ -10,10 +11,9 @@ describe("work-entry image selection", () => {
     expect(pieza?.imagen).toBeTruthy();
     expect(entradasObra.escultura.imagen).toBe(pieza?.imagen);
   });
-  it("uses the first jewellery catalogue piece, Broche 4", () => {
-    const pieza = series.find((s) => s.slug === "joyas-de-autor")?.piezas[0];
-    expect(pieza?.titulo).toBe("Broche 4");
-    expect(entradasObra["joyas-de-autor"].imagen).toBe(pieza?.imagen);
+  it("uses the uploaded Al viento image for jewellery", () => {
+    expect(entradasObra["joyas-de-autor"].id).toBe("al-viento");
+    expect(entradasObra["joyas-de-autor"].imagen).toBe(alViento.url);
   });
   it("keeps the new El juego de la oca image", () => {
     expect(entradasObra["obra-grafica"].imagen).toBe(oca.url);
