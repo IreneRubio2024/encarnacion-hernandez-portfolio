@@ -1,6 +1,7 @@
 import { Link, Outlet, useMatchRoute } from "@tanstack/react-router";
 import { MasonryGallery } from "@/components/site/Gallery";
 import { AwardsGallery } from "@/components/site/AwardsGallery";
+import { PublicWorksGallery } from "@/components/site/PublicWorksGallery";
 import { entradasObra } from "@/data/obra-presentacion";
 import { rutas, useContent, useLang, useT } from "@/i18n";
 
@@ -52,11 +53,19 @@ export function SeriePage({ slug }: { slug: string }) {
   return (
     <>
       <h1 className="sr-only">{serie.nombre}</h1>
-      {slug === "escultura" && <section aria-labelledby="premios-escultura" className="mb-20">
-        <h2 id="premios-escultura" className="display-lg mb-8">{t.premios}</h2>
+      {slug === "escultura" && <nav aria-label={t.enEstaPagina} className="mb-10 flex flex-wrap gap-x-6 gap-y-2 text-lg">
+        <a href="#premios-escultura" className="nav-link underline-offset-4 hover:underline">{t.premios} <span aria-hidden="true">↓</span></a>
+        <a href="#obra-publica-escultura" className="nav-link underline-offset-4 hover:underline">{t.obraPublica} <span aria-hidden="true">↓</span></a>
+      </nav>}
+      <MasonryGallery tone={serie.slug === "joyas-de-autor" ? "dark" : "light"} items={serie.piezas.map((pieza) => ({ pieza, serie: serie.nombre }))} />
+      {slug === "escultura" && <section aria-labelledby="premios-escultura" className="mt-24 scroll-mt-32">
+        <h2 id="premios-escultura" className="display-lg mb-8 scroll-mt-32">{t.premios}</h2>
         <AwardsGallery />
       </section>}
-      <MasonryGallery tone={serie.slug === "joyas-de-autor" ? "dark" : "light"} items={serie.piezas.map((pieza) => ({ pieza, serie: serie.nombre }))} />
+      {slug === "escultura" && <section aria-labelledby="obra-publica-escultura" className="mt-24 scroll-mt-32">
+        <h2 id="obra-publica-escultura" className="display-lg mb-8 scroll-mt-32">{t.obraPublica}</h2>
+        <PublicWorksGallery />
+      </section>}
     </>
   );
 }
