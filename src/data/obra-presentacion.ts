@@ -4,7 +4,8 @@ import mascaraIII from "@/assets/premio-mascara-iii.jpg.asset.json";
 import mascaraI from "@/assets/premio-mascara-i.jpg.asset.json";
 import hoplita from "@/assets/premio-hoplita.jpg.asset.json";
 import cabezaRoja from "@/assets/cabeza-roja.jpg.asset.json";
-import alViento from "@/assets/entrada-al-viento.jpg.asset.json";
+// Al viento: reframed 4:5 on graphite (#2e2c2a), served from public/img.
+const alViento = { url: "/img/boton-joyas-al-viento.jpg" };
 import oca from "@/assets/entrada-juego-de-la-oca.jpg.asset.json";
 import irene from "@/assets/entrada-a-irene.jpg.asset.json";
 
