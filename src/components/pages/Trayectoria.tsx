@@ -3,6 +3,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { agruparPorDecada, trayectoria as trayectoriaEs, type FilaTrayectoria } from "@/data/trayectoria";
 import { Link } from "@tanstack/react-router";
 import { rutas, useContent, useLang, useT } from "@/i18n";
+import { AwardsGallery } from "@/components/site/AwardsGallery";
 
 function Filas({ filas }: { filas: FilaTrayectoria[] }) {
   return (
@@ -50,7 +51,7 @@ export function Trayectoria() {
               <div className="tray-bio space-y-6">
                 {s.parrafos.map((p, i) => <p key={i}>{p}</p>)}
               </div>
-              {trayectoriaEs[idx]?.titulo.startsWith("Exposiciones") ? <Exposiciones filas={s.filas} titulo={s.titulo} /> : <Filas filas={s.filas} />}
+              {trayectoriaEs[idx]?.titulo === "Premios" ? <AwardsGallery /> : trayectoriaEs[idx]?.titulo.startsWith("Exposiciones") ? <Exposiciones filas={s.filas} titulo={s.titulo} /> : <Filas filas={s.filas} />}
               {s.etapas.length > 0 && <div className="space-y-10">
                 {s.etapas.map((etapa) => (
                   <div key={etapa.titulo} className={s.parrafos.length ? "mt-10" : ""}>

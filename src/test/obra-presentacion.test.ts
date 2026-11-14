@@ -1,0 +1,22 @@
+import { describe, expect, it } from "vitest";
+import { premiosEscultura } from "@/data/obra-presentacion";
+
+describe("award facts", () => {
+  it("orders the five awards newest first", () => {
+    expect(premiosEscultura.map((p) => [p.titulo, p.anio])).toEqual([
+      ["Niebla", "1990"], ["Cabeza africana", "1989"], ["Máscara III", "1988"], ["Máscara I", "1984"], ["Hoplita", "1982"],
+    ]);
+  });
+  it.each([
+    ["niebla", "50 × 30 × 20 cm"],
+    ["cabeza-africana", "35 × 25 × 25 cm"],
+    ["mascara-iii", "30 × 20 × 15 cm"],
+    ["mascara-i", "30 × 20 × 15 cm"],
+    ["hoplita", undefined],
+  ])("keeps supplied dimensions for %s", (id, medidas) => {
+    expect(premiosEscultura.find((p) => p.id === id)?.medidas).toBe(medidas);
+  });
+  it("does not upscale the three small award photographs", () => {
+    expect(premiosEscultura.filter((p) => ["niebla", "mascara-iii", "mascara-i"].includes(p.id)).map((p) => [p.width, p.height])).toEqual([[250, 330], [250, 330], [250, 330]]);
+  });
+});

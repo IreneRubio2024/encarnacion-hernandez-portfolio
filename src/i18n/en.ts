@@ -43,7 +43,16 @@ export const ui: Ui = {
     contacta: "get in touch with encarnación →",
     contactaNota: "commissions, exhibitions or any enquiry about her work.",
   },
-  obra: { h1: "work", seriesNav: "Series of work" },
+  obra: { h1: "work", seriesNav: "Series of work", premios: "awards", anioPremio: "Year of the award", bronce: "bronze",
+    premiosTextos: {
+      niebla: { premio: 'First prize for sculpture "Mariano Benlliure" 1989, Villa de Madrid.', alt: "Niebla, bronze head in profile with a green patina and the award text printed in red" },
+      "cabeza-africana": { premio: 'Finalist, "II Premio de Escultura Boceto", Galería Veiga, Madrid.', alt: "Complete Galería Veiga catalogue page showing Cabeza africana and the award text" },
+      "mascara-iii": { premio: 'First accésit (runner-up award), "XII Certamen Nacional de Escultura", Galería Casarrublos, Caja Madrid.', alt: "Máscara III, dark bronze face with a rough upper edge and the award text printed in red" },
+      "mascara-i": { premio: 'Silver medal, "XXII Certamen Nacional de Arte", Caja de Ahorros de Guadalajara.', alt: "Máscara I, bronze face with closed eyes and the award text printed in red" },
+      hoplita: { premio: 'Second prize, "I Bienal de la Universidad Politécnica" de Madrid.', alt: "Hoplita, elongated sculpted head on a wooden plinth" },
+    },
+    entradasAlt: { "cabeza-roja": "Cabeza roja, sculpted female head with a reddish patina", "al-viento": "Al viento, jewellery with a face in profile and windswept hair on a dark background", "juego-de-la-oca": "El juego de la oca, drawn face with spiral earrings and the number 48", "a-irene": "A Irene, portrait in a grey headdress against a blue and green background" },
+  },
   gallery: { detalle: (t: string) => `View details of ${t}`, anio: "Year", material: "Material", tecnica: "Technique", medidas: "Dimensions", porAnadir: "To be added", pendiente: "Image to follow" },
   expo: {
     h1: "exhibitions", destacada: "featured exhibition", titulo: "esculturas, pinturas y joyas",

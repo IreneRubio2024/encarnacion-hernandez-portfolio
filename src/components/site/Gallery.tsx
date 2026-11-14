@@ -16,14 +16,15 @@ function Dato({ k, v }: { k: string; v?: string | undefined }) {
   );
 }
 
-export function MasonryGallery({ items, tone = "light" }: { items: GalleryItem[]; tone?: "light" | "dark" }) {
+export function MasonryGallery({ items, tone = "light", awards = false }: { items: GalleryItem[]; tone?: "light" | "dark"; awards?: boolean }) {
   const t = useT().gallery;
+  const awardText = useT().obra;
   const tile = tone === "dark" ? "bg-tile-dark" : "bg-tile-light";
   const [sel, setSel] = useState<GalleryItem | null>(null);
   const opener = useRef<HTMLButtonElement | null>(null);
   return (
     <Dialog open={!!sel} onOpenChange={(o) => !o && setSel(null)}>
-      <ul className="grid grid-cols-2 gap-x-6 gap-y-10 md:gap-x-8 lg:grid-cols-4">
+      <ul className={awards ? "grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3" : "grid grid-cols-2 gap-x-6 gap-y-10 md:gap-x-8 lg:grid-cols-4"}>
         {items.map((it) => {
           const p = it.pieza;
           return (
@@ -31,13 +32,19 @@ export function MasonryGallery({ items, tone = "light" }: { items: GalleryItem[]
               <DialogTrigger asChild>
                 <Button variant="gallery" size="gallery" onClick={(e) => { opener.current = e.currentTarget; setSel(it); }} aria-label={t.detalle(p.titulo)}>
                   {p.imagen
-                    ? <span className={`work-frame flex aspect-[4/5] items-center justify-center p-4 ${tile}`}><img src={p.imagen} alt={p.alt ?? `${p.titulo}. ${p.descripcion}`} loading="lazy" className="h-full w-full object-contain" /></span>
+                    ? <span className={awards ? "work-frame flex h-[300px] items-center justify-center bg-tile-light p-4" : `work-frame flex aspect-[4/5] items-center justify-center p-4 ${tile}`}><img src={p.imagen} alt={p.alt ?? `${p.titulo}. ${p.descripcion}`} loading="lazy" className={awards ? "block h-auto max-h-full w-auto max-w-full object-contain" : "h-full w-full object-contain"} /></span>
                     : <WorkImage p={p} className="aspect-[4/5]" />}
-                  <span className="mt-3 block whitespace-normal text-sm text-muted-foreground group-hover:underline">
-                    {p.titulo}{p.anio && <span className="text-muted-foreground">, {p.anio}</span>}
+                  <span className={awards ? "mt-4 block whitespace-normal text-[22px] font-semibold leading-snug group-hover:underline" : "mt-3 block whitespace-normal text-sm text-muted-foreground group-hover:underline"}>
+                    {p.titulo}{!awards && p.anio && <span className="text-muted-foreground">, {p.anio}</span>}
                   </span>
                 </Button>
               </DialogTrigger>
+              {awards && <div className="mt-2 space-y-2 text-base font-normal leading-relaxed">
+                <p>{p.descripcion}</p>
+                <p className="text-muted-foreground"><span className="sr-only">{awardText.anioPremio}: </span>{p.anio}</p>
+                {p.material && <p className="text-muted-foreground">{p.material}</p>}
+                {p.medidas && <p className="text-muted-foreground">{p.medidas}</p>}
+              </div>}
             </li>
           );
         })}
@@ -46,14 +53,14 @@ export function MasonryGallery({ items, tone = "light" }: { items: GalleryItem[]
         {sel && (() => { const p = sel.pieza; return (
           <div className="grid gap-8 md:grid-cols-[3fr_2fr]">
             {p.imagen
-              ? <img src={p.imagen} alt={p.alt ?? `${p.titulo}. ${p.descripcion}`} className="max-h-[78dvh] w-full object-contain" />
+              ? <img src={p.imagen} alt={p.alt ?? `${p.titulo}. ${p.descripcion}`} className={awards ? "mx-auto block h-auto max-h-[78dvh] w-auto max-w-full object-contain" : "max-h-[78dvh] w-full object-contain"} />
               : <WorkImage p={p} className="aspect-[4/5]" />}
             <div>
               <p className="eyebrow mb-2">{sel.serie}</p>
               <DialogTitle className="signature text-3xl tracking-normal">{p.titulo}</DialogTitle>
               <DialogDescription className={p.descripcion ? "mt-4 text-base" : "sr-only"}>{p.descripcion || p.alt || p.titulo}</DialogDescription>
               <dl className="mt-6">
-                {(p.anio || p.placeholder) && <Dato k={t.anio} v={p.anio} />}
+                {(p.anio || p.placeholder) && <Dato k={awards ? awardText.anioPremio : t.anio} v={p.anio} />}
                 {(p.material || p.placeholder) && <Dato k={t.material} v={p.material} />}
                 {p.tecnica && <Dato k={t.tecnica} v={p.tecnica} />}
                 {(p.medidas || p.placeholder) && <Dato k={t.medidas} v={p.medidas} />}

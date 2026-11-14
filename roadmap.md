@@ -1,4 +1,7 @@
 # Accessibility and motion
+- [x] Add five prize-winning sculptures with bilingual details and the existing lightbox; highlight the existing career awards without duplicates.
+- [x] Replace the four work-entry images on Obra and home; resize new assets to at most 1600px without upscaling.
+- [x] Check the requested changes on desktop and phone in both themes and languages, and run all tests.
 - [x] Load three Chillax weights and distinguish display, medium and reading text without restructuring pages.
 - [x] Replace only the home exhibition section with three equal square frames, captions and centered link.
 - [ ] Use the supplied square home posters — waiting for exposicion-vuelvo-a-malaga-cuadrado.jpg and exposicion-mitos-cuadrado.jpg; only a reference screenshot was attached.

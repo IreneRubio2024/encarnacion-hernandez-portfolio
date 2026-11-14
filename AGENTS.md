@@ -37,3 +37,4 @@ use the editor.
 - Keep each language's visitor-facing text in `src/i18n/es.ts` / `src/i18n/en.ts` and mirror every Spanish route under `src/routes/en.*` with the same slugs; one translations file per language stays reviewable and the switch maps pages by prefix.
 
 - Build every canonical, og:url and og:image from `SITE_URL` in `src/lib/site.ts`; the site will move to its own domain and only that constant should change.
+- Keep award and work-entry presentation assets separate from catalogue records; use shared bilingual award details in sculpture and career views to avoid duplicated entries or altered artwork metadata.

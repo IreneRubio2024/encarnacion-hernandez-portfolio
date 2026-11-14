@@ -43,7 +43,16 @@ export const ui = {
     contacta: "contacta con encarnación →",
     contactaNota: "encargos, exposiciones o cualquier consulta sobre su obra.",
   },
-  obra: { h1: "obra", seriesNav: "Series de obra" },
+  obra: { h1: "obra", seriesNav: "Series de obra", premios: "premios", anioPremio: "Año del premio", bronce: "Bronce",
+    premiosTextos: {
+      niebla: { premio: 'Primer premio de escultura "Mariano Benlliure" 1989 de la Villa de Madrid.', alt: "Niebla, cabeza de bronce de perfil con pátina verde y texto del premio impreso en rojo" },
+      "cabeza-africana": { premio: 'Finalista en el "II Premio de Escultura Boceto", Galería Veiga, Madrid.', alt: "Página completa del catálogo de la Galería Veiga con Cabeza africana y el texto del premio" },
+      "mascara-iii": { premio: 'Primer accésit en el "XII Certamen Nacional de Escultura", Galería Casarrublos, Caja Madrid.', alt: "Máscara III, rostro de bronce oscuro con borde superior rugoso y texto del premio impreso en rojo" },
+      "mascara-i": { premio: 'Medalla de plata en el "XXII Certamen Nacional de Arte", Caja de Ahorros de Guadalajara.', alt: "Máscara I, rostro de bronce con ojos cerrados y texto del premio impreso en rojo" },
+      hoplita: { premio: 'Segundo premio en la "I Bienal de la Universidad Politécnica" de Madrid.', alt: "Hoplita, cabeza de rostro alargado sobre una peana de madera" },
+    },
+    entradasAlt: { "cabeza-roja": "Cabeza roja, escultura de cabeza femenina con pátina rojiza", "al-viento": "Al viento, joya con rostro de perfil y cabello al viento sobre fondo oscuro", "juego-de-la-oca": "El juego de la oca, rostro dibujado con pendientes en espiral y el número 48", "a-irene": "A Irene, retrato con tocado gris sobre fondo azul y verde" },
+  },
   gallery: { detalle: (t: string) => `Ver detalle de ${t}`, anio: "Año", material: "Material", tecnica: "Técnica", medidas: "Medidas", porAnadir: "Por añadir", pendiente: "Imagen pendiente" },
   expo: {
     h1: "exposiciones", destacada: "exposición destacada", titulo: "esculturas, pinturas y joyas",

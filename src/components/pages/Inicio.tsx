@@ -10,6 +10,7 @@ import estudio from "@/assets/taller-estudio-2008.jpg.asset.json";
 import invierno from "@/assets/paisaje-invierno-sin-marco.jpg.asset.json";
 import { Reveal } from "@/components/site/Reveal";
 import { rutas, useContent, useLang, useT } from "@/i18n";
+import { entradasObra } from "@/data/obra-presentacion";
 
 const SECTION = "home-section";
 const CTA = "nav-link mt-8 text-xl font-semibold";
@@ -30,6 +31,7 @@ export function Inicio() {
   const lang = useLang();
   const r = rutas[lang];
   const t = useT().home;
+  const obraText = useT().obra;
   const { series, actualidad } = useContent();
   return (
     <div className="home-scroll">
@@ -68,18 +70,18 @@ export function Inicio() {
         </h2>
         <ul className="grid grid-cols-1 gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-4">
           {series.map((s, i) => {
-            const p = s.piezas[0];
+            const entrada = entradasObra[s.slug];
             return (
               <li key={s.slug}>
                 <Reveal delay={i * 120}>
                   <Link to={r.serie} params={{ serie: s.slug }} className="group block">
                     <span className="block aspect-[4/5] overflow-hidden">
-                      {p?.imagen && (
+                      {entrada.imagen && (
                         <img
-                          src={p.imagen}
-                          alt={p.alt ?? p.titulo}
+                          src={entrada.imagen}
+                          alt={obraText.entradasAlt[entrada.id]}
                           loading="lazy"
-                          className="h-full w-full object-cover transition-opacity duration-300 ease-out group-hover:opacity-80"
+                          className="h-full w-full object-cover object-center transition-opacity duration-300 ease-out group-hover:opacity-80"
                         />
                       )}
                     </span>
