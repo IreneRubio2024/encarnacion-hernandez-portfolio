@@ -1,4 +1,5 @@
 # Accessibility and motion
+- [x] Correct the two work-entry photographs, remove unused uploads, and check both pages across languages, themes and screen sizes.
 - [x] Add five prize-winning sculptures with bilingual details and the existing lightbox; highlight the existing career awards without duplicates.
 - [x] Replace the four work-entry images on Obra and home; resize new assets to at most 1600px without upscaling.
 - [x] Check the requested changes on desktop and phone in both themes and languages, and run all tests.

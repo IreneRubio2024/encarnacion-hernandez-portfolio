@@ -3,8 +3,8 @@ import africana from "@/assets/premio-cabeza-africana.jpg.asset.json";
 import mascaraIII from "@/assets/premio-mascara-iii.jpg.asset.json";
 import mascaraI from "@/assets/premio-mascara-i.jpg.asset.json";
 import hoplita from "@/assets/premio-hoplita.jpg.asset.json";
-import cabezaRoja from "@/assets/entrada-cabeza-roja.jpg.asset.json";
-import alViento from "@/assets/entrada-al-viento.jpg.asset.json";
+import cabezaRoja from "@/assets/cabeza-roja.jpg.asset.json";
+import broche from "@/assets/broche-4.jpg.asset.json";
 import oca from "@/assets/entrada-juego-de-la-oca.jpg.asset.json";
 import irene from "@/assets/entrada-a-irene.jpg.asset.json";
 
@@ -19,7 +19,7 @@ export const premiosEscultura = [
 
 export const entradasObra = {
   escultura: { imagen: cabezaRoja.url, id: "cabeza-roja" },
-  "joyas-de-autor": { imagen: alViento.url, id: "al-viento" },
+  "joyas-de-autor": { imagen: broche.url, id: "broche-4" },
   "obra-grafica": { imagen: oca.url, id: "juego-de-la-oca" },
   pintura: { imagen: irene.url, id: "a-irene" },
 } as const;
