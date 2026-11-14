@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { entradasObra, premiosEscultura } from "@/data/obra-presentacion";
+import { entradasObra, obraPublica, premiosEscultura } from "@/data/obra-presentacion";
 import { series } from "@/data/obra";
 import oca from "@/assets/entrada-juego-de-la-oca.jpg.asset.json";
 import irene from "@/assets/entrada-a-irene.jpg.asset.json";
@@ -39,5 +39,15 @@ describe("award facts", () => {
   });
   it("does not upscale the three small award photographs", () => {
     expect(premiosEscultura.filter((p) => ["niebla", "mascara-iii", "mascara-i"].includes(p.id)).map((p) => [p.width, p.height])).toEqual([[250, 330], [250, 330], [250, 330]]);
+  });
+});
+describe("public works", () => {
+  it("lists the five public works with the years from the biography", () => {
+    expect(obraPublica.map((p) => [p.id, p.anio])).toEqual([
+      ["busto-navasfrias", "2025"], ["placa-navasfrias", "2025"], ["cabeza-alcala", "1993"], ["santo-domingo", "1982"], ["panteon-navasfrias", undefined],
+    ]);
+  });
+  it("serves every image from public/img/obra-publica", () => {
+    for (const p of obraPublica) expect(p.imagen.startsWith("/img/obra-publica/")).toBe(true);
   });
 });
