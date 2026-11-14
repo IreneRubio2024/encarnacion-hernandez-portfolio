@@ -16,9 +16,10 @@ function Dato({ k, v }: { k: string; v?: string | undefined }) {
   );
 }
 
-export function MasonryGallery({ items, tone = "light", awards = false }: { items: GalleryItem[]; tone?: "light" | "dark"; awards?: boolean }) {
+export function MasonryGallery({ items, tone = "light", awards = false, yearLabel }: { items: GalleryItem[]; tone?: "light" | "dark"; awards?: boolean; yearLabel?: string }) {
   const t = useT().gallery;
   const awardText = useT().obra;
+  const anioLabel = yearLabel ?? awardText.anioPremio;
   const tile = tone === "dark" ? "bg-tile-dark" : "bg-tile-light";
   const [sel, setSel] = useState<GalleryItem | null>(null);
   const opener = useRef<HTMLButtonElement | null>(null);
@@ -41,7 +42,7 @@ export function MasonryGallery({ items, tone = "light", awards = false }: { item
               </DialogTrigger>
               {awards && <div className="mt-2 space-y-2 text-base font-normal leading-relaxed">
                 <p>{p.descripcion}</p>
-                <p className="text-muted-foreground"><span className="sr-only">{awardText.anioPremio}: </span>{p.anio}</p>
+                {p.anio && <p className="text-muted-foreground"><span className="sr-only">{anioLabel}: </span>{p.anio}</p>}
                 {p.material && <p className="text-muted-foreground">{p.material}</p>}
                 {p.medidas && <p className="text-muted-foreground">{p.medidas}</p>}
               </div>}
@@ -60,7 +61,7 @@ export function MasonryGallery({ items, tone = "light", awards = false }: { item
               <DialogTitle className="signature text-3xl tracking-normal">{p.titulo}</DialogTitle>
               <DialogDescription className={p.descripcion ? "mt-4 text-base" : "sr-only"}>{p.descripcion || p.alt || p.titulo}</DialogDescription>
               <dl className="mt-6">
-                {(p.anio || p.placeholder) && <Dato k={awards ? awardText.anioPremio : t.anio} v={p.anio} />}
+                {(p.anio || p.placeholder) && <Dato k={awards ? anioLabel : t.anio} v={p.anio} />}
                 {(p.material || p.placeholder) && <Dato k={t.material} v={p.material} />}
                 {p.tecnica && <Dato k={t.tecnica} v={p.tecnica} />}
                 {(p.medidas || p.placeholder) && <Dato k={t.medidas} v={p.medidas} />}
