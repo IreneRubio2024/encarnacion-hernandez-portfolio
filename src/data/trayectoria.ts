@@ -16,7 +16,7 @@ export const trayectoria: SeccionTrayectoria[] = [
       {
         "titulo": "Primera etapa (años 80)",
         "parrafos": [
-          "En 1981 obtiene plaza oficial de Profesora de Dibujo en el Instituto Jorge Manrique de Palencia, donde permanece hasta 1988. Es la década de sus primeras exposiciones individuales, de obras monumentales en Palencia —como un mural cerámico de 15 m² y una imagen de Santo Domingo— y de los primeros reconocimientos: I Bienal de la Universidad Politécnica de Madrid (1983), Medalla de Plata en el XXII Certamen Nacional de Arte de Caja Guadalajara (1984), Primer Accésit en el XII Certamen Nacional de Escultura de Caja Madrid (1988)."
+          "En 1981 obtiene plaza oficial de Profesora de Dibujo en el Instituto Jorge Manrique de Palencia, donde permanece hasta 1988. Es la década de sus primeras exposiciones individuales, de obras monumentales en Palencia —como un mural cerámico de 15 m² y una imagen de Santo Domingo— y de los primeros reconocimientos: Segundo Premio en la I Bienal de la Universidad Politécnica de Madrid (1982), Medalla de Plata en el XXII Certamen Nacional de Arte de Caja Guadalajara (1984), Primer Accésit en el XII Certamen Nacional de Escultura de Caja Madrid (1988)."
         ],
         "filas": []
       },
@@ -103,7 +103,7 @@ export const trayectoria: SeccionTrayectoria[] = [
       },
       {
         "anio": "1988",
-        "texto": "Primer Accésit en el \"XII Certamen Nacional de Escultura\" de Caja Madrid, por Máscara III."
+        "texto": "Primer Accésit en el \"XII Certamen Nacional de Escultura\" de la Galería Casarrublos, Caja Madrid, por Máscara III."
       },
       {
         "anio": "1984",
@@ -111,7 +111,7 @@ export const trayectoria: SeccionTrayectoria[] = [
       },
       {
         "anio": "1982",
-        "texto": "Premio en la \"I Bienal de la Universidad Politécnica\" de Madrid, por Hoplita."
+        "texto": "Segundo Premio en la \"I Bienal de la Universidad Politécnica\" de Madrid, por Hoplita."
       }
     ],
     "etapas": []
@@ -400,6 +400,26 @@ export const trayectoria: SeccionTrayectoria[] = [
     "parrafos": [],
     "filas": [
       {
+        "anio": "2026",
+        "texto": "\"400 años de villazgo\", Casa Cultura La Despernada, Villanueva de la Cañada (Madrid), con la escultura Caballero."
+      },
+      {
+        "anio": "2025",
+        "texto": "\"Artistas docentes\", Centro Cultural Nuestra Señora del Carmen, Antigua Azucarera, Torre del Mar (Málaga)."
+      },
+      {
+        "anio": "2024",
+        "texto": "Escultura Mujer Ángel en la exposición de la \"Colección Antonio Delgado\", Museo Los Gálvez, Macharaviaya (Málaga)."
+      },
+      {
+        "anio": "2022",
+        "texto": "Promoción 77 de BB.AA., Casa Cultura Carmen Conde, Majadahonda (Madrid). Cesión de la escultura Mujer española a la Asociación Cultural Lamardegatos, Macharaviaya (Málaga)."
+      },
+      {
+        "anio": "2021",
+        "texto": "\"Vélez-Málaga o la vuelta a Ítaca de María Zambrano\", Fundación María Zambrano, Vélez-Málaga (Málaga)."
+      },
+      {
         "anio": "2020",
         "texto": "Promoción 77 de BB.AA., Casa Cultura Carmen Conde, Majadahonda (Madrid) — inauguración aplazada por la COVID-19."
       },
@@ -550,6 +570,51 @@ export const trayectoria: SeccionTrayectoria[] = [
       {
         "anio": "1982",
         "texto": "I Exposición Regional de Artistas Plásticos de Castilla y León, itinerante; Sala Ámbito, Valladolid."
+      }
+    ],
+    "etapas": []
+  },
+  {
+    "titulo": "Referencias",
+    "parrafos": [
+      "Críticos, comisarios de exposiciones y autores de diccionarios de arte que han escrito sobre su obra."
+    ],
+    "filas": [
+      {
+        "texto": "Rosario Camacho Martínez, catedrática de Bellas Artes y presidenta de la Real Academia de Bellas Artes de San Telmo de Málaga; presentadora de su obra en los catálogos de sus exposiciones más importantes."
+      },
+      {
+        "texto": "Juan Bautista López Blanco, docente y comisario de sus exposiciones en Málaga."
+      },
+      {
+        "texto": "Antonio Serralvo, docente, poeta y glosador de los catálogos y eventos de su obra en Málaga."
+      },
+      {
+        "texto": "Francisco Calvo Serraller, Enciclopedia del Arte Español del Siglo XX, Editorial Mondadori España, Madrid, 1991, p. 397."
+      },
+      {
+        "texto": "Mario Antolín Paz, Diccionario de Pintores y Escultores Españoles del Siglo XX, Editorial Forum Artis, Madrid, 1994, tomo 7, p. 2.008."
+      },
+      {
+        "texto": "Rosa Martínez de la Hidalga."
+      },
+      {
+        "texto": "José Marín Medina."
+      },
+      {
+        "texto": "José Pérez Guerra, El Punto de las Artes."
+      },
+      {
+        "texto": "Jesús Castañón."
+      },
+      {
+        "texto": "Santiago Amón."
+      },
+      {
+        "texto": "Raquel Barrionuevo, tesis doctoral sobre escultoras de los siglos XX y XXI, Facultad de Bellas Artes de Sevilla, mayo de 2004."
+      },
+      {
+        "texto": "Roberto y Flavio Puviani, Dizionario Enciclopedico Internazionale d'Arte Moderna e Contemporanea 2002/2003, Casa Editrice Alba, Ferrara (Italia), 2002, p. 426."
       }
     ],
     "etapas": []

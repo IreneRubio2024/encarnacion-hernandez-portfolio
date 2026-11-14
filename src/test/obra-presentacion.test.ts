@@ -37,14 +37,14 @@ describe("award facts", () => {
   ])("keeps supplied dimensions for %s", (id, medidas) => {
     expect(premiosEscultura.find((p) => p.id === id)?.medidas).toBe(medidas);
   });
-  it("does not upscale the three small award photographs", () => {
-    expect(premiosEscultura.filter((p) => ["niebla", "mascara-iii", "mascara-i"].includes(p.id)).map((p) => [p.width, p.height])).toEqual([[250, 330], [250, 330], [250, 330]]);
+  it("uses the clean award photographs from public/img/premios", () => {
+    expect(premiosEscultura.filter((p) => p.id !== "hoplita").map((p) => p.imagen)).toEqual(["/img/premios/niebla.jpg", "/img/premios/cabeza-africana.jpg", "/img/premios/mascara-iii.jpg", "/img/premios/mascara-i.jpg"]);
   });
 });
 describe("public works", () => {
-  it("lists the five public works with the years from the biography", () => {
+  it("lists the six public works with the years from the biography", () => {
     expect(obraPublica.map((p) => [p.id, p.anio])).toEqual([
-      ["busto-navasfrias", "2025"], ["placa-navasfrias", "2025"], ["cabeza-alcala", "1993"], ["santo-domingo", "1982"], ["panteon-navasfrias", undefined],
+      ["busto-navasfrias", "2025"], ["placa-navasfrias", "2025"], ["zambrano-velez", "2007"], ["cabeza-alcala", "1993"], ["santo-domingo", "1982"], ["panteon-navasfrias", undefined],
     ]);
   });
   it("serves every image from public/img/obra-publica", () => {

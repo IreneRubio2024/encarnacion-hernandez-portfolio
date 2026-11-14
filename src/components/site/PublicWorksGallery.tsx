@@ -11,6 +11,7 @@ export function PublicWorksGallery() {
       descripcion: text.lugar, alt: text.alt,
       ...(p.anio ? { anio: p.anio } : {}),
       ...(p.bronce ? { material: t.bronce } : {}),
+      ...("medidas" in p && p.medidas ? { medidas: p.medidas } : {}),
     } };
   })} />;
 }
