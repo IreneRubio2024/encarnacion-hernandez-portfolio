@@ -113,7 +113,7 @@ export const ui: Ui = {
       { cap: "Breaking the mould", alt: "Breaking the mould to release the cast piece" },
     ],
   },
-  contacto: { titulo: "Let's talk", ubicacion: "Location", lugar: "Majadahonda, Madrid, Spain", redes: "Social media" },
+  contacto: { titulo: "Let us talk", ubicacion: "Location", lugar: "Majadahonda, Madrid, Spain", redes: "Social media" },
   trayectoria: { h1: "career", volver: "← the artist" },
 };
 
