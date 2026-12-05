@@ -3,6 +3,7 @@
 // The critical texts and poems keep their Spanish originals; their English translations live in ./textos.en.ts.
 import type { Ui } from "./es";
 import type { SeccionTrayectoria } from "@/data/trayectoria";
+import type { Noticia } from "@/data/actualidad";
 
 export const ui: Ui = {
   noExiste: { title: "Page not found · Encarnación Hernández", heading: "This page does not exist", text: "The link may be mistyped or the page may have moved.", link: "back to home →" },
@@ -92,7 +93,7 @@ export const ui: Ui = {
     h1: "texts", palenciaCargo: "president of the Real Academia de Bellas Artes de San Telmo, Málaga · text for the Palencia exhibition, 2025",
     abrir: "read full text", cerrar: "close text", original: "original text in Spanish", traduccion: "English translation", leerTraduccion: "read English translation", cerrarTraduccion: "hide English translation",
   },
-  actualidad: { h1: "news" },
+  actualidad: { h1: "news", grupos: { "en-curso": "current", recientes: "recent", proyectos: "upcoming projects" } },
   artista: {
     retratoAlt: "Encarnación Hernández working on a classical relief during her training in Madrid",
     retratoCap: "Working on a classical relief during her training in Madrid.",
@@ -245,13 +246,22 @@ export const piezas: Record<string, { alt: string; descripcion?: string; nota?: 
 };
 
 // ——— News ———
-export const actualidad = [
-  { fecha: "ongoing", titulo: "monument for the fundación annao", texto: "monumental sculpture for the fundación annao in málaga." },
-  { fecha: "2025", titulo: "solo exhibition in palencia", texto: "[venue and dates to be confirmed]" },
-  { fecha: "september 2025", titulo: "artistas docentes", texto: "group exhibition at the centro cultural nuestra señora del carmen, the former sugar factory of torre del mar (málaga), with a bronze female head." },
-  { fecha: "2025", titulo: "portrait of doctor hernández", texto: "bronze portrait of her father for the tribute by the ayuntamiento de navasfrías (salamanca)." },
-  { fecha: "2023", titulo: "esculturas y pinturas", texto: "sala maruja mallo, casa de cultura de las rozas (madrid)." },
-  { fecha: "2022", titulo: "vuelvo a málaga", texto: "sala alfajar, málaga." },
+export const actualidad: Noticia[] = [
+  {
+    grupo: "en-curso",
+    fecha: "2026",
+    titulo: "400 años de villazgo",
+    texto: "group exhibition at the casa de cultura la despernada, villanueva de la cañada (madrid), with the sculpture «caballero – a marino marini», bronze on an iron plate, 28 × 37.5 × 8.3 cm.",
+    imagenes: [
+      { src: "/img/escultura/caballero.jpg", alt: "Caballero – A Marino Marini, bronze horse and rider on an arch of iron plate" },
+      { src: "/img/actualidad/villazgo-catalogo.jpg", alt: "Exhibition catalogue open at the page of the sculpture Caballero" },
+      { src: "/img/actualidad/villazgo-sala.jpg", alt: "View of the exhibition room with the sculpture Caballero in the foreground and works hanging on the wall" },
+    ],
+  },
+  { grupo: "recientes", fecha: "september 2025", titulo: "artistas docentes", texto: "group exhibition at the centro cultural nuestra señora del carmen, the former sugar factory of torre del mar (málaga), with a bronze female head." },
+  { grupo: "recientes", fecha: "2025", titulo: "portrait of doctor hernández", texto: "bronze portrait of her father for the tribute by the ayuntamiento de navasfrías (salamanca)." },
+  { grupo: "proyectos", fecha: "2027", titulo: "la generación del 77", texto: "group exhibition marking the 50th anniversary of the 1977 fine arts graduating class, at the sala de cultura of the ayuntamiento de majadahonda (madrid)." },
+  { grupo: "proyectos", fecha: "2027", titulo: "50 años de actividad artística de encarnación hernández", texto: "retrospective solo exhibition at the sala de cultura of the diputación de palencia." },
 ];
 
 // ——— Exhibitions page: dates only (titles and venues stay as they are) ———

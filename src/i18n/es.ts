@@ -92,7 +92,7 @@ export const ui = {
     h1: "textos", palenciaCargo: "presidenta de la Real Academia de Bellas Artes de San Telmo, Málaga · texto para la exposición de Palencia, 2025",
     abrir: "leer texto completo", cerrar: "cerrar texto", original: "", traduccion: "", leerTraduccion: "", cerrarTraduccion: "",
   },
-  actualidad: { h1: "actualidad" },
+  actualidad: { h1: "actualidad", grupos: { "en-curso": "en curso", recientes: "recientes", proyectos: "próximos proyectos" } },
   artista: {
     retratoAlt: "Encarnación Hernández trabajando en un relieve clásico durante su formación en Madrid",
     retratoCap: "Trabajando en un relieve clásico durante su formación en Madrid.",
