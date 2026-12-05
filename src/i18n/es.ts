@@ -6,7 +6,7 @@ import { exposicionesConImagenes, otrasExposiciones } from "@/data/exposiciones"
 
 export const ui = {
   noExiste: { title: "Página no encontrada · Encarnación Hernández", heading: "Esta página no existe", text: "Puede que el enlace esté mal escrito o que la página se haya movido.", link: "volver al inicio →" },
-  nav: { obra: "obra", exposiciones: "exposiciones", textos: "textos", actualidad: "actualidad", artista: "la artista", contacto: "contacto" },
+  nav: { inicio: "portada", obra: "obra", exposiciones: "exposiciones", textos: "textos", actualidad: "actualidad", artista: "la artista", contacto: "contacto" },
   header: {
     home: "Encarnación Hernández – Inicio", mainNav: "Navegación principal", mobileNav: "Navegación móvil", menuLabel: "Menú principal",
     menu: "menú", close: "cerrar", dark: "modo oscuro", light: "modo claro", switchTo: "view in English",
@@ -25,7 +25,7 @@ export const ui = {
     trayectoria: { title: "Trayectoria — Encarnación Hernández", description: "Formación, premios y exposiciones de Encarnación Hernández.", og: "Formación, premios y exposiciones." },
   },
   home: {
-    h1: "Encarnación Hernández", heroLabel: "A Núñez Solé", heroAlt: "A Núñez Solé, cabeza de bronce sobre peana",
+    h1: "Encarnación Hernández", heroLabel: "A Núñez Solé", heroAlt: "A Núñez Solé, máscara de bronce",
     lema: "Lema", statement: ["la clásica modernidad", "de encarnación hernández"],
     obra: "obra", textos: "textos", actualidad: "actualidad", expo: "exposiciones", artista: "la artista",
     cita: "Es en la escultura donde su voluntad se afirma.", citaOriginal: "",

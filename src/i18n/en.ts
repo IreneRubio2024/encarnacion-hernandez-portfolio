@@ -6,7 +6,7 @@ import type { SeccionTrayectoria } from "@/data/trayectoria";
 
 export const ui: Ui = {
   noExiste: { title: "Page not found · Encarnación Hernández", heading: "This page does not exist", text: "The link may be mistyped or the page may have moved.", link: "back to home →" },
-  nav: { obra: "work", exposiciones: "exhibitions", textos: "texts", actualidad: "news", artista: "the artist", contacto: "contact" },
+  nav: { inicio: "home", obra: "work", exposiciones: "exhibitions", textos: "texts", actualidad: "news", artista: "the artist", contacto: "contact" },
   header: {
     home: "Encarnación Hernández – Home", mainNav: "Main navigation", mobileNav: "Mobile navigation", menuLabel: "Main menu",
     menu: "menu", close: "close", dark: "dark mode", light: "light mode", switchTo: "ver en español",
@@ -25,7 +25,7 @@ export const ui: Ui = {
     trayectoria: { title: "Career — Encarnación Hernández", description: "Training, awards and exhibitions of Encarnación Hernández.", og: "Training, awards and exhibitions." },
   },
   home: {
-    h1: "Encarnación Hernández", heroLabel: "A Núñez Solé", heroAlt: "A Núñez Solé, bronze head on a plinth",
+    h1: "Encarnación Hernández", heroLabel: "A Núñez Solé", heroAlt: "A Núñez Solé, bronze mask",
     lema: "Motto", statement: ["the classical modernity", "of encarnación hernández"],
     obra: "work", textos: "texts", actualidad: "news", expo: "exhibitions", artista: "the artist",
     cita: "It is in sculpture that her will asserts itself.", citaOriginal: "«Es en la escultura donde su voluntad se afirma.»",

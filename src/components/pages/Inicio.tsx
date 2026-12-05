@@ -1,8 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { textoPalencia } from "@/data/textos";
-import nunez from "@/assets/a-nunez-sole.png.asset.json";
-import nunezOscuro from "@/assets/a-nunez-sole-sin-fondo.png.asset.json";
+// Hero: A Núñez Solé without its rod and plinth, transparent so it works in both themes.
+const portada = "/img/portada-a-nunez-sole.png";
 import cartel from "@/assets/exposicion-las-rozas-cartel.jpg.asset.json";
 import malagaCartel from "@/assets/exposicion-vuelvo-a-malaga-cartel.jpg.asset.json";
 import mitosCartel from "@/assets/exposicion-mitos-cartel.jpg.asset.json";
@@ -37,32 +37,17 @@ export function Inicio() {
     <div className="home-scroll">
       <h1 className="sr-only">{t.h1}</h1>
       <div className="home-section flex flex-col items-center pt-4">
-        <Link to={r.serie} params={{ serie: "escultura" }} aria-label={t.heroLabel} className="intro block">
-          <img src={nunez.url} alt={t.heroAlt} className="dark:hidden h-[min(600px,55vh)] w-auto object-contain" />
-          <img
-            src={nunezOscuro.url}
-            alt={t.heroAlt}
-            className="hidden h-[min(600px,55vh)] w-auto object-contain dark:block"
-          />
-        </Link>
-        <span
-          aria-hidden="true"
-          className="intro mt-10 text-xl text-muted-foreground"
-          style={{ animationDelay: "400ms" }}
-        >
-          ↓
-        </span>
-      </div>
-
-      <section aria-label={t.lema} className={SECTION}>
-        <Reveal>
+        <div className="intro home-hero-frame flex flex-col items-center justify-center gap-[4%] p-[4%]">
+          <Link to={r.serie} params={{ serie: "escultura" }} aria-label={t.heroLabel} className="flex min-h-0 w-full flex-1 items-center justify-center">
+            <img src={portada} alt={t.heroAlt} className="h-full max-h-full w-auto max-w-full object-contain" />
+          </Link>
           <p className="home-statement">
             {t.statement[0]}
             <br />
             {t.statement[1]}
           </p>
-        </Reveal>
-      </section>
+        </div>
+      </div>
 
       <section aria-labelledby="h-obra" className={SECTION}>
         <h2 id="h-obra" className="sr-only">

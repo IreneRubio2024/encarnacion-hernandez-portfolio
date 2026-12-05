@@ -5,7 +5,8 @@ import { Menu as MenuIcon, Moon, Sun, X } from "lucide-react";
 import { NombreFirma } from "@/components/NombreFirma";
 import logo from "@/assets/isotipo.png.asset.json";
 
-const nav = ["obra", "exposiciones", "textos", "actualidad", "artista", "contacto"] as const;
+// Order agreed with the family: home first, then work, the scroll sections and contact.
+const nav = ["inicio", "obra", "exposiciones", "actualidad", "artista", "textos", "contacto"] as const;
 
 function Menu({ onNavigate, className = "" }: { onNavigate?: () => void; className?: string }) {
   const lang = useLang();
@@ -16,7 +17,7 @@ function Menu({ onNavigate, className = "" }: { onNavigate?: () => void; classNa
   return (
     <ul className={className}>
       {nav.map((k) => ({ k, to: rutas[lang][k], label: t[k] })).map((n) => (
-        <li key={n.to}><Link to={n.to} className="nav-link" activeOptions={{ exact: false, includeHash: false, includeSearch: false }} activeProps={{ "aria-current": "page" }} inactiveProps={{ "aria-current": n.k === "artista" && enTrayectoria ? "page" : undefined }} onClick={onNavigate}>{n.label}</Link></li>
+        <li key={n.to}><Link to={n.to} className="nav-link" activeOptions={{ exact: n.k === "inicio", includeHash: false, includeSearch: false }} activeProps={{ "aria-current": "page" }} inactiveProps={{ "aria-current": n.k === "artista" && enTrayectoria ? "page" : undefined }} onClick={onNavigate}>{n.label}</Link></li>
       ))}
     </ul>
   );
