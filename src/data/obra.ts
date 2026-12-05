@@ -518,10 +518,12 @@ export const series: Serie[] = [
       },
       {
         id: "caballero",
-        titulo: "Caballero",
-        descripcion: "Homenaje a Marino Marini.",
-        alt: "Jinete a caballo en bronce sobre un arco de chapa oxidada",
+        titulo: "Caballero – A Marino Marini",
+        descripcion: "",
+        alt: "Jinete a caballo en bronce sobre un arco de platina de hierro",
         imagen: "/img/escultura/caballero.jpg",
+        material: "Bronce sobre platina de hierro",
+        medidas: "28 × 37,5 × 8,3 cm",
       },
       {
         id: "barca-de-caronte",

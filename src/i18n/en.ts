@@ -131,7 +131,7 @@ export const valores: Record<string, string> = {
   "Técnica mixta sobre cartón": "Mixed media on cardboard", "Acrílico sobre cartón pluma": "Acrylic on foam board",
   "Técnica mixta sobre lienzo": "Mixed media on canvas", "Grafito sobre cartulina": "Graphite on card", "Pastel sobre lija": "Pastel on sandpaper",
   "Xilografía": "Woodcut", Aguafuerte: "Etching", "Serigrafía": "Screen print", "Litografía": "Lithograph", "Linóleo": "Linocut",
-  "Punta seca": "Drypoint", "Acrílico sobre papiro español": "Acrylic on Spanish papyrus paper",
+  "Punta seca": "Drypoint", "Bronce sobre platina de hierro": "Bronze on an iron plate", "Acrílico sobre papiro español": "Acrylic on Spanish papyrus paper",
 };
 
 export const piezas: Record<string, { alt: string; descripcion?: string; nota?: string }> = {
@@ -180,7 +180,7 @@ export const piezas: Record<string, { alt: string; descripcion?: string; nota?: 
   polifemo: { alt: "Male head in profile with an elongated neck and a rough surface painted blue" },
   chismes: { alt: "Three elongated bronze figures with rough surfaces standing on a shared base; two lean together as if whispering" },
   arlequin: { alt: "Very slender bronze figure with a rough surface, standing on a black plinth" },
-  caballero: { alt: "Bronze horse and rider on an arch of rusted sheet metal", descripcion: "A tribute to Marino Marini." },
+  caballero: { alt: "Bronze horse and rider on an arch of iron plate" },
   "barca-de-caronte": { alt: "Reclining bronze face shaped like a boat, with a rough surface" },
   "fauno-bronce": { alt: "Bronze mask with a rusty patina and angular features, on an iron pedestal" },
   "mujer-espanola": { alt: "Translucent glass panel with a woman's face in relief, on a black background" },
