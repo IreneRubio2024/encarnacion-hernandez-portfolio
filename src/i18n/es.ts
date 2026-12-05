@@ -60,7 +60,7 @@ export const ui = {
       "santo-domingo": { titulo: "Santo Domingo", lugar: "Imagen para el Colegio de las Madres Dominicas de Palencia.", alt: "Figura de Santo Domingo con hábito y los brazos abiertos" },
       "panteon-navasfrias": { titulo: "Panteón familiar", lugar: "Navasfrías (Salamanca).", alt: "Relieve de una figura de espaldas con un ramo de flores, en piedra oscura" },
     },
-    entradasAlt: { "cabeza-roja": "Cabeza roja, cabeza femenina de bronce con pátina rojiza, de frente", "al-viento": "Al viento, joya con rostro de perfil y cabello al viento sobre fondo oscuro", "juego-de-la-oca": "El juego de la oca, rostro dibujado con pendientes en espiral y el número 48", "a-irene": "A Irene, retrato con tocado gris sobre fondo azul y verde" },
+    entradasAlt: { "cabeza-roja": "Cabeza roja, cabeza femenina de bronce con pátina rojiza y moño, en tres cuartos", "al-viento": "Al viento, joya con rostro de perfil y cabello al viento sobre fondo oscuro", "juego-de-la-oca": "El juego de la oca, rostro dibujado con pendientes en espiral y el número 48", "a-irene": "A Irene, retrato con tocado gris sobre fondo azul y verde" },
   },
   gallery: { detalle: (t: string) => `Ver detalle de ${t}`, anio: "Año", material: "Material", tecnica: "Técnica", medidas: "Medidas", porAnadir: "Por añadir", pendiente: "Imagen pendiente" },
   expo: {

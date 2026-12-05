@@ -1,11 +1,12 @@
 import hoplita from "@/assets/premio-hoplita.jpg.asset.json";
-import cabezaRoja from "@/assets/cabeza-roja.jpg.asset.json";
+// Cabeza roja: same photograph as the catalogue record, served from public/img/escultura.
+const cabezaRoja = { url: "/img/escultura/cabeza-roja.jpg" };
 // Al viento: reframed 4:5 on graphite (#2e2c2a), served from public/img.
 const alViento = { url: "/img/boton-joyas-al-viento.jpg" };
 import oca from "@/assets/entrada-juego-de-la-oca.jpg.asset.json";
 import irene from "@/assets/entrada-a-irene.jpg.asset.json";
 
-// Award photos without overlaid text, from the artist's catalogue spreadsheet, served from public/img/premios.
+// Award photos without overlaid text (studio photographs from the Rectorado de Málaga exhibition), served from public/img/premios.
 const niebla = { url: "/img/premios/niebla.jpg" };
 const africana = { url: "/img/premios/cabeza-africana.jpg" };
 const mascaraIII = { url: "/img/premios/mascara-iii.jpg" };
@@ -13,10 +14,10 @@ const mascaraI = { url: "/img/premios/mascara-i.jpg" };
 
 // Presentation assets do not replace the catalogue's reviewed artwork records.
 export const premiosEscultura = [
-  { id: "niebla", titulo: "Niebla", anio: "1990", imagen: niebla.url, width: 197, height: 415, medidas: "50 × 30 × 20 cm" },
-  { id: "cabeza-africana", titulo: "Cabeza africana", anio: "1989", imagen: africana.url, width: 197, height: 285, medidas: "35 × 25 × 25 cm" },
-  { id: "mascara-iii", titulo: "Máscara III", anio: "1988", imagen: mascaraIII.url, width: 714, height: 898, medidas: "30 × 20 × 15 cm" },
-  { id: "mascara-i", titulo: "Máscara I", anio: "1984", imagen: mascaraI.url, width: 197, height: 285, medidas: "30 × 20 × 15 cm" },
+  { id: "niebla", titulo: "Niebla", anio: "1990", imagen: niebla.url, width: 759, height: 1600, medidas: "50 × 30 × 20 cm" },
+  { id: "cabeza-africana", titulo: "Cabeza africana", anio: "1989", imagen: africana.url, width: 1106, height: 1600, medidas: "35 × 25 × 25 cm" },
+  { id: "mascara-iii", titulo: "Máscara III", anio: "1988", imagen: mascaraIII.url, width: 1093, height: 1600, medidas: "30 × 20 × 15 cm" },
+  { id: "mascara-i", titulo: "Máscara I", anio: "1984", imagen: mascaraI.url, width: 1106, height: 1600, medidas: "30 × 20 × 15 cm" },
   { id: "hoplita", titulo: "Hoplita", anio: "1982", imagen: hoplita.url, width: 614, height: 870, medidas: undefined },
 ];
 

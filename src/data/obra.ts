@@ -57,10 +57,8 @@ import esc_zeus from "@/assets/zeus.jpg.asset.json";
 import esc_cabeza_naranja from "@/assets/cabeza-naranja.jpg.asset.json";
 import esc_hombre_mediterraneo from "@/assets/hombre-mediterraneo.jpg.asset.json";
 import esc_cabeza_en_vidrio_laminado from "@/assets/cabeza-en-vidrio-laminado.jpg.asset.json";
-import esc_poseidon_en_vidrio from "@/assets/poseidon-en-vidrio.jpg.asset.json";
 import esc_la_esperanza from "@/assets/la-esperanza.jpg.asset.json";
 import esc_a_larra from "@/assets/a-larra.jpg.asset.json";
-import esc_reina_de_la_pia from "@/assets/reina-de-la-pia.jpg.asset.json";
 import esc_renacimiento from "@/assets/renacimiento.jpg.asset.json";
 import esc_a_leonardo from "@/assets/a-leonardo.jpg.asset.json";
 import esc_a_joaquin_lobato from "@/assets/a-joaquin-lobato.jpg.asset.json";
@@ -69,7 +67,6 @@ import esc_cabeza_amarilla from "@/assets/cabeza-amarilla.jpg.asset.json";
 import esc_mujer_con_laureles from "@/assets/mujer-con-laureles.jpg.asset.json";
 import esc_negroide from "@/assets/negroide.jpg.asset.json";
 import esc_mujer_con_panuelo from "@/assets/mujer-con-panuelo.jpg.asset.json";
-import esc_cabeza_roja from "@/assets/cabeza-roja.jpg.asset.json";
 import esc_etrusca from "@/assets/etrusca.jpg.asset.json";
 import esc_autorretrato_infantil from "@/assets/autorretrato-infantil.jpg.asset.json";
 import esc_oraculo from "@/assets/oraculo.jpg.asset.json";
@@ -79,11 +76,9 @@ import esc_a_julio_gonzalez from "@/assets/a-julio-gonzalez.jpg.asset.json";
 import esc_torso_femenino from "@/assets/torso-femenino.jpg.asset.json";
 import esc_a_mariano_s_a_del_manzano from "@/assets/a-mariano-s-a-del-manzano.jpg.asset.json";
 import esc_la_clave_del_agua from "@/assets/la-clave-del-agua.jpg.asset.json";
-import esc_mascara_iii from "@/assets/mascara-iii.jpg.asset.json";
 import esc_dama_con_mantilla from "@/assets/dama-con-mantilla.jpg.asset.json";
 import esc_jano from "@/assets/jano.jpg.asset.json";
 import esc_mujer_jirafa from "@/assets/mujer-jirafa.jpg.asset.json";
-import esc_naufragio from "@/assets/naufragio.jpg.asset.json";
 import baco from "@/assets/baco.jpg.asset.json";
 import esc_al_andalus from "@/assets/al-andalus.jpg.asset.json";
 import esc_cabeza_clasica from "@/assets/cabeza-clasica.jpg.asset.json";
@@ -181,7 +176,7 @@ export const series: Serie[] = [
         titulo: "Máscara III",
         descripcion: "Premio Casarrubuelos, 1988",
         alt: "Máscara de bronce de rostro alargado con el borde superior rugoso",
-        imagen: esc_mascara_iii.url,
+        imagen: "/img/escultura/mascara-iii.jpg",
         material: "Bronce",
         medidas: "21 × 14 × 5 cm",
         nota: "Premio Casarrubuelos, 1988",
@@ -218,7 +213,7 @@ export const series: Serie[] = [
         titulo: "Naufragio",
         descripcion: "",
         alt: "Rostro de bronce con pátina verdosa, mitad liso y mitad rugoso",
-        imagen: esc_naufragio.url,
+        imagen: "/img/escultura/naufragio.jpg",
         material: "Bronce",
         medidas: "39 × 30 × 24 cm",
       },
@@ -271,8 +266,8 @@ export const series: Serie[] = [
         id: "cabeza-roja",
         titulo: "Cabeza roja",
         descripcion: "",
-        alt: "Cabeza femenina de bronce con pátina rojiza, de frente",
-        imagen: esc_cabeza_roja.url,
+        alt: "Cabeza femenina de bronce con pátina rojiza y moño, en tres cuartos",
+        imagen: "/img/escultura/cabeza-roja.jpg",
         material: "Bronce",
         medidas: "30 × 20 × 28 cm",
       },
@@ -344,7 +339,7 @@ export const series: Serie[] = [
         titulo: "Poseidón en vidrio",
         descripcion: "",
         alt: "Rostro barbado de vidrio translúcido",
-        imagen: esc_poseidon_en_vidrio.url,
+        imagen: "/img/escultura/poseidon-en-vidrio.jpg",
         anio: "2003",
         material: "Vidrio",
         medidas: "40 × 26 × 8 cm",
@@ -371,8 +366,8 @@ export const series: Serie[] = [
         id: "reina-de-la-pia",
         titulo: "Reina de la pía",
         descripcion: "",
-        alt: "Cabeza de bronce con pátina anaranjada y cabello rizado, de perfil, sobre base de piedra",
-        imagen: esc_reina_de_la_pia.url,
+        alt: "Cabeza de bronce con pátina anaranjada y cabello rizado, en tres cuartos, sobre peana oscura",
+        imagen: "/img/escultura/reina-de-la-pia.jpg",
         material: "Bronce",
         medidas: "16 × 12 × 13 cm",
       },
