@@ -101,6 +101,8 @@ export type Pieza = {
   medidas?: string;
   nota?: string;
   placeholder?: boolean;
+  /** Very wide works (landscape strips) span the whole gallery row. */
+  formato?: "apaisado";
 };
 
 export type Serie = {
@@ -899,6 +901,7 @@ export const series: Serie[] = [
       },
       {
         id: "paisaje-primavera",
+        formato: "apaisado",
         titulo: "Paisaje «Primavera»",
         descripcion: "",
         alt: "Paisaje apaisado de colinas verdes y una arboleda bajo un cielo azul",
@@ -908,6 +911,7 @@ export const series: Serie[] = [
       },
       {
         id: "paisaje-verano",
+        formato: "apaisado",
         titulo: "Paisaje «Verano»",
         descripcion: "",
         alt: "Paisaje apaisado de campos amarillos y verdes bajo un cielo claro",
@@ -917,6 +921,7 @@ export const series: Serie[] = [
       },
       {
         id: "paisaje-otono",
+        formato: "apaisado",
         titulo: "Paisaje «Otoño»",
         descripcion: "",
         alt: "Paisaje apaisado de colinas ocres con una hilera de árboles verdes",
@@ -926,6 +931,7 @@ export const series: Serie[] = [
       },
       {
         id: "paisaje-invierno",
+        formato: "apaisado",
         titulo: "Paisaje «Invierno»",
         descripcion: "",
         alt: "Paisaje apaisado de tonos fríos, violetas y verdes, con unos árboles a lo lejos",
@@ -935,6 +941,7 @@ export const series: Serie[] = [
       },
       {
         id: "4-paisajes-apaisados",
+        formato: "apaisado",
         titulo: "4 Paisajes apaisados",
         descripcion: "",
         alt: "Paisaje apaisado de árboles verdes reflejados en el agua",

@@ -28,12 +28,13 @@ export function MasonryGallery({ items, tone = "light", awards = false, yearLabe
       <ul className={awards ? "grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3" : "grid grid-cols-2 gap-x-6 gap-y-10 md:gap-x-8 lg:grid-cols-4"}>
         {items.map((it) => {
           const p = it.pieza;
+          const ancho = !awards && p.formato === "apaisado";
           return (
-            <li key={p.id}>
+            <li key={p.id} className={ancho ? "col-span-2 lg:col-span-4" : undefined}>
               <DialogTrigger asChild>
                 <Button variant="gallery" size="gallery" onClick={(e) => { opener.current = e.currentTarget; setSel(it); }} aria-label={t.detalle(p.titulo)}>
                   {p.imagen
-                    ? <span className={awards ? "work-frame flex h-[300px] items-center justify-center bg-tile-light p-4" : `work-frame flex aspect-[4/5] items-center justify-center p-4 ${tile}`}><img src={p.imagen} alt={p.alt ?? `${p.titulo}. ${p.descripcion}`} loading="lazy" className={awards ? "block h-auto max-h-full w-auto max-w-full object-contain" : "h-full w-full object-contain"} /></span>
+                    ? <span className={awards ? "work-frame flex h-[300px] items-center justify-center bg-tile-light p-4" : ancho ? `work-frame flex items-center justify-center px-4 py-8 ${tile}` : `work-frame flex aspect-[4/5] items-center justify-center p-4 ${tile}`}><img src={p.imagen} alt={p.alt ?? `${p.titulo}. ${p.descripcion}`} loading="lazy" className={awards ? "block h-auto max-h-full w-auto max-w-full object-contain" : ancho ? "block h-auto w-full object-contain" : "h-full w-full object-contain"} /></span>
                     : <WorkImage p={p} className="aspect-[4/5]" />}
                   <span className={awards ? "mt-4 block whitespace-normal text-[22px] font-semibold leading-snug group-hover:underline" : "mt-3 block whitespace-normal text-sm text-muted-foreground group-hover:underline"}>
                     {p.titulo}{!awards && p.anio && <span className="text-muted-foreground">, {p.anio}</span>}
